@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lcomplex
 #set(LCOMPLEX_VER "origin/master")
-set(LCOMPLEX_VER "v1.1.0")
+set(LCOMPLEX_VER "v1.2.1")
 ExternalProject_Add(lcomplex
   PREFIX ${PROJECT_NAME}/lcomplex
   GIT_REPOSITORY https://github.com/OneLuaPro/lcomplex.git

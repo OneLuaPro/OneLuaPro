@@ -72,6 +72,29 @@ local-lua-dbg - Copyright (c) 2019-2022 Tom Blind
 libyaml       - Copyright (c) 2006-2016 Kirill Simonov
 		Copyright (c) 2017-2020 Ingy doet Net
 		Copyright (c) 2020-2026 The YAML project authors
+LuaSQL        - Copyright (c) 2003-2026 The Kepler Project
+                Copyright (c) 2025-2026 Damin Risho
+                Copyright (c) 2026      The OneLuaPro project authors
+DuckDB        - Copyright (c) 2018-2026 Stichting DuckDB Foundation
+                Includes third-party code under its own licenses, see
+                https://github.com/duckdb/duckdb/tree/main/third_party
+DuckDB extensions (postgres_scanner, mysql_scanner, sqlite_scanner,
+                odbc_scanner, excel, spatial, vss, fts, httpfs, aws, azure)
+              - Copyright (c) Stichting DuckDB Foundation, DuckDB Labs and
+                contributors, see the LICENSE of each repository at
+                https://github.com/duckdb
+GDAL          - Copyright (c) 2000 Frank Warmerdam
+                Copyright (c) 2007-2026 Even Rouault
+                Includes third-party code under its own licenses, see
+                https://github.com/OSGeo/gdal/blob/master/LICENSE.TXT
+PROJ          - Copyright (c) 2000-2026 The PROJ contributors
+                See https://github.com/OSGeo/PROJ/blob/master/COPYING
+expat         - Copyright (c) 1998-2000 Thai Open Source Software Center Ltd
+                              and Clark Cooper
+                Copyright (c) 2001-2026 Expat maintainers
+nlohmann/json - Copyright (c) 2013-2026 Niels Lohmann
+Azure SDK for C++ - Copyright (c) Microsoft Corporation
+wil           - Copyright (c) Microsoft Corporation
 OneLuaPro     - Copyright (c) 2023-2026 The OneLuaPro project authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -95,10 +118,23 @@ SOFTWARE.
 Apache License Version 2.0
 -------------------------------------------------------------------------------
 luv - See https://github.com/luvit/luv/blob/master/LICENSE.txt
+aws-sdk-cpp - Copyright Amazon.com, Inc. or its affiliates.
+              See https://github.com/aws/aws-sdk-cpp (LICENSE, NOTICE)
+arrow-nanoarrow - Copyright The Apache Software Foundation
+              See https://github.com/apache/arrow-nanoarrow (LICENSE.txt,
+              NOTICE.txt)
 
 GNU Lesser General Public License v2.1
 -------------------------------------------------------------------------------
 libusb - See https://github.com/libusb/libusb/blob/master/COPYING
+MariaDB Connector/C - linked statically into luasql.mysql and into the
+         mysql_scanner of luasql.duckdb.
+         See https://github.com/mariadb-corporation/mariadb-connector-c/blob/
+         3.4/COPYING.LIB
+GEOS   - linked statically into luasql.duckdb (spatial).
+         See https://github.com/libgeos/geos/blob/main/COPYING
+The sources and build scripts of OneLuaPro (https://github.com/OneLuaPro)
+allow rebuilding and relinking these modules with a modified library.
 
 wxWindows Library Licence, Version 3.1
 --------------------------------------------------------------------------------
@@ -138,6 +174,41 @@ zlib License
 -------------------------------------------------------------------------------
 zlib-ng - (c) 1995-2024 Jean-loup Gailly and Mark Adler
 See https://github.com/zlib-ng/zlib-ng/blob/develop/LICENSE.md
+minizip-ng - Copyright (C) Nathan Moinvaziri
+See https://github.com/zlib-ng/minizip-ng/blob/develop/LICENSE
+
+PostgreSQL License
+-------------------------------------------------------------------------------
+libpq   - Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group
+          Portions Copyright (c) 1994, The Regents of the University of
+          California
+          Linked statically into luasql.postgres and into the
+          postgres_scanner of luasql.duckdb.
+          See https://www.postgresql.org/about/licence/
+
+libtiff License
+-------------------------------------------------------------------------------
+libtiff - Copyright (c) 1988-1997 Sam Leffler
+          Copyright (c) 1991-1997 Silicon Graphics, Inc.
+          See https://github.com/libsdl-org/libtiff/blob/master/LICENSE.md
+
+Initial Developer's Public License 1.0 / InterBase Public License 1.0
+-------------------------------------------------------------------------------
+Firebird client - Copyright (c) The Firebird Project and its contributors
+          Linked statically into luasql.firebird, built from the commit of
+          the master branch given in packages/firebird.cmake.
+          See https://github.com/FirebirdSQL/firebird (doc/license)
+          The client includes decNumber (ICU License, Copyright (c) IBM
+          Corporation and others) and is linked with libtommath and
+          libtomcrypt (public domain / The Unlicense).
+
+Mozilla Public License 2.0
+-------------------------------------------------------------------------------
+CA certificates (cacert.pem) - extracted from the certificate store of
+          Mozilla by the curl project.
+          See https://curl.se/docs/caextract.html and
+          https://www.mozilla.org/MPL/2.0/
+
 
 LibreSSL License
 -------------------------------------------------------------------------------
@@ -302,3 +373,4 @@ OR OTHER DEALINGS IN THE SOFTWARE.
 Except as contained in this notice, the name of a copyright holder shall not
 be used in advertising or otherwise to promote the sale, use or other dealings
 in this Software without prior written authorization of the copyright holder.
+-------------------------------------------------------------------------------

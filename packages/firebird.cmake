@@ -13,11 +13,11 @@
 # merged into fbclient_static.lib.
 #
 # To move to another commit: change FIREBIRD_COMMIT (the full 40 characters).
-# This commit (master, 10 Oct 2026) is Firebird 6.0.0.2210, version string
-# WI-T6.0.0.2210 ("Firebird 6.0 Initial", a development snapshot, type T), as
+# This commit (master, 14 Nov 2026) is Firebird 6.0.0.2469, version string
+# WI-T6.0.0.2469 ("Firebird 6.0 Initial", a development snapshot, type T), as
 # written in src/jrd/build_no.h. The build number grows with every build, so it
 # also tells whether another snapshot is newer.
-set(FIREBIRD_COMMIT "5976482c2769c5b7d2f066afef0c63ba95eaf4ca")
+set(FIREBIRD_COMMIT "e0ab07421ca9de6392ad595d4d924b6f50da931a")
 find_package(Git REQUIRED)
 
 # fix_fbclient_static.bat needs llvm-ar, llvm-nm and llvm-objcopy in the PATH.

@@ -13,7 +13,7 @@ endif()
 ExternalProject_Add(libyaml
   PREFIX ${PROJECT_NAME}/libyaml
   GIT_REPOSITORY https://github.com/yaml/libyaml.git
-  GIT_TAG "0.2.6-rc.1"
+  GIT_TAG "0.2.7"
   GIT_PROGRESS FALSE
   CMAKE_ARGS
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"

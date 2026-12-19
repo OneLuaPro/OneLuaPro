@@ -5,7 +5,7 @@ set(EXTRA_MARIADB_DEFS
 ExternalProject_Add(mariadb-connector-c
   PREFIX ${PROJECT_NAME}/mariadb-connector-c
   GIT_REPOSITORY https://github.com/mariadb-corporation/mariadb-connector-c.git
-  GIT_TAG "v3.4.10"
+  GIT_TAG "v3.4.11"
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS

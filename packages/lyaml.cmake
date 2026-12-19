@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lyaml
 # set(LYAML_VER "origin/master")
-set(LYAML_VER "v6.2.9-0")
+set(LYAML_VER "v6.2.9-0-27-g391ba8b")
 ExternalProject_Add(lyaml
   PREFIX ${PROJECT_NAME}/lyaml
   GIT_REPOSITORY https://github.com/OneLuaPro/lyaml.git
@@ -20,5 +20,5 @@ ExternalProject_Add(lyaml
 add_dependencies(lyaml lua libyaml ldoc)
 # Help Center registration
 set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lyaml;lyaml/index.html;YAML Encoding and Parsing;📊;Data Processing & Formats;${LYAML_VER}"
+  "lyaml;lyaml/api/index.html;YAML Encoding and Parsing;📊;Data Processing & Formats;${LYAML_VER}"
 )

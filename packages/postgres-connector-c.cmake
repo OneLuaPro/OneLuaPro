@@ -3,7 +3,7 @@
 ExternalProject_Add(postgres-connector-c
   PREFIX ${PROJECT_NAME}/postgres-connector-c
   GIT_REPOSITORY https://github.com/OneLuaPro/postgres-connector-c.git
-  GIT_TAG "v18.6"
+  GIT_TAG "v18.7"
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS

@@ -1,6 +1,7 @@
 # ------------------------------------------------------------------------------
 # luasql - forked from lunarmodules for OneLuaPro
-set(LUASQL_VER "origin/master")
+# set(LUASQL_VER "origin/master")
+set(LUASQL_VER "2.8.1-220-g20e0fae")
 ExternalProject_Add(luasql
   PREFIX ${PROJECT_NAME}/luasql
   GIT_REPOSITORY https://github.com/OneLuaPro/luasql.git
@@ -22,5 +23,5 @@ ExternalProject_Add(luasql
 add_dependencies(luasql lua sqlean mariadb-connector-c postgres-connector-c duckdb firebird luacom instantclient-sdk ldoc)
 # Help Center registration
 set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST
-  "luasql;luasql/index.html;Database Access for Lua;🗄️;Database Interfaces;${LUASQL_VER}"
+  "luasql;luasql/manual/01-introduction.md.html;Database Access for Lua;🗄️;Database Interfaces;${LUASQL_VER}"
 )
