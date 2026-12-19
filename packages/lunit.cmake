@@ -18,7 +18,8 @@ ExternalProject_Add(lunit
   ${GENERATOR_ARGS}
 )
 add_dependencies(lunit lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lunit;lunit/README.html;Unit Testing Framework;🧪;Software Engineering & Testing;${LUNIT_VER}"
-)
+# Package registration
+olp_package(lunit VERSION ${LUNIT_VER}
+  CATEGORY "Software Engineering & Testing")
+olp_doc(lunit PATH lunit/README.html
+  LABEL "Unit Testing Framework")

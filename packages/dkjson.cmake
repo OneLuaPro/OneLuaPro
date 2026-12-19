@@ -18,7 +18,8 @@ ExternalProject_Add(dkjson
   ${GENERATOR_ARGS}
 )
 add_dependencies(dkjson lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "dkjson;dkjson/dkjson.html;Pure Lua JSON Library;📊;Data Processing & Formats;${DKJSON_VER}"
-)
+# Package registration
+olp_package(dkjson VERSION ${DKJSON_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(dkjson PATH dkjson/dkjson.html
+  LABEL "Pure Lua JSON Library")

@@ -18,7 +18,8 @@ ExternalProject_Add(luacrc32c
   ${GENERATOR_ARGS}
 )
 add_dependencies(luacrc32c lua crc32c)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luacrc32c;luacrc32c/luacrc32c.html;Hardware-Accelerated CRC32C;📊;Data Processing & Formats;${LUACRC32C_VER}"
-)
+# Package registration
+olp_package(luacrc32c VERSION ${LUACRC32C_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(luacrc32c PATH luacrc32c/luacrc32c.html
+  LABEL "Hardware-Accelerated CRC32C")

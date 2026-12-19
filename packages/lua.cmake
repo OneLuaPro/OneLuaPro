@@ -39,7 +39,8 @@ ExternalProject_Add_Step(lua post_install
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${ONELUAPRO_BUILDROOT}/share/doc/lua
   ${ONELUAPRO_PREFIX}/share/doc/lua
 )
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "Lua;lua/contents.html;Lua Core Reference;💎;Core & Language;${LUA_VER}"
-)
+# Package registration
+olp_package(Lua VERSION ${LUA_VER}
+  CATEGORY "Core & Language")
+olp_doc(Lua PATH lua/contents.html
+  LABEL "Lua Core Reference")

@@ -17,7 +17,8 @@ ExternalProject_Add(argparse
   ${GENERATOR_ARGS}
 )
 add_dependencies(argparse lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-    "argparse;argparse/index.html;Command Line Parser;🛠️;Development Tools;${ARGPARSE_VER}"
-)
+# Package registration
+olp_package(argparse VERSION ${ARGPARSE_VER}
+  CATEGORY "Development Tools")
+olp_doc(argparse PATH argparse/index.html
+  LABEL "Command Line Parser")

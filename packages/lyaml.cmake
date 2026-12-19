@@ -18,7 +18,8 @@ ExternalProject_Add(lyaml
   ${GENERATOR_ARGS}
 )
 add_dependencies(lyaml lua libyaml ldoc)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lyaml;lyaml/api/index.html;YAML Encoding and Parsing;📊;Data Processing & Formats;${LYAML_VER}"
-)
+# Package registration
+olp_package(lyaml VERSION ${LYAML_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(lyaml PATH lyaml/api/index.html
+  LABEL "YAML Encoding and Parsing")

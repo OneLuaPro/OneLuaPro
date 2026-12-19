@@ -17,7 +17,8 @@ ExternalProject_Add(lsqlite3
   ${GENERATOR_ARGS}
 )
 add_dependencies(lsqlite3 lua sqlean)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lsqlite3;lsqlite3/lsqlite3.html;SQLite Database Interface;🗄️;Database Interfaces;${LSQLITE3_VER}"
-)
+# Package registration
+olp_package(lsqlite3 VERSION ${LSQLITE3_VER}
+  CATEGORY "Database Interfaces")
+olp_doc(lsqlite3 PATH lsqlite3/lsqlite3.html
+  LABEL "SQLite Database Interface")

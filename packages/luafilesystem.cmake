@@ -19,7 +19,8 @@ ExternalProject_Add(luafilesystem
   ${GENERATOR_ARGS}
 )
 add_dependencies(luafilesystem lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "LuaFileSystem;luafilesystem/index.html;File System Operations;🔌;Hardware & System Interfaces;${LUAFILESYSTEM_VER}"
-)
+# Package registration
+olp_package(LuaFileSystem VERSION ${LUAFILESYSTEM_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(LuaFileSystem PATH luafilesystem/index.html
+  LABEL "File System Operations")

@@ -20,7 +20,8 @@ ExternalProject_Add(luasocket
   ${GENERATOR_ARGS}
 )
 add_dependencies(luasocket lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luasocket;luasocket/index.html;Network Support (TCP/UDP/HTTP);🌐;Networking & Security;${LUASOCKET_VER}"
-)
+# Package registration
+olp_package(luasocket VERSION ${LUASOCKET_VER}
+  CATEGORY "Networking & Security")
+olp_doc(luasocket PATH luasocket/index.html
+  LABEL "Network Support (TCP/UDP/HTTP)")

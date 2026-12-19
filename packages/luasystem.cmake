@@ -17,7 +17,8 @@ ExternalProject_Add(luasystem
   ${GENERATOR_ARGS}
 )
 add_dependencies(luasystem lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luasystem;luasystem/api/index.html;System Discovery & Time;💎;Core & Language;${LUASYSTEM_VER}"
-)
+# Package registration
+olp_package(luasystem VERSION ${LUASYSTEM_VER}
+  CATEGORY "Core & Language")
+olp_doc(luasystem PATH luasystem/api/index.html
+  LABEL "System Discovery & Time")

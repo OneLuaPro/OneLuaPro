@@ -439,6 +439,19 @@ OneLuaPro  Copyright (C) 2023-2026 The OneLuaPro project authors
 C:\Users\John Doe>
 ```
 
+### Package Files
+
+Every package is described by one file `packages/<name>.cmake`. It downloads and builds the package with `ExternalProject_Add`, declares its build order with `add_dependencies` and registers itself with `olp_package()`, each of its Help Center cards with `olp_doc()`. Help Center and other generated content read this registry, see `cmake/PackageRegistry.cmake`.
+
+```cmake
+olp_package(wxLua VERSION ${WXLUA_VER}
+  CATEGORY "GUI Development")
+olp_doc(wxLua PATH wxLua/wxlua.html
+  LABEL "wxLua User Manual")
+```
+
+A partial build with `-DBUILD_ONLY="<package>,<package>,..."` builds the named packages and everything they depend on, see `cmake/PackageSelection.cmake`.
+
 ## License
 
 See `https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt`.

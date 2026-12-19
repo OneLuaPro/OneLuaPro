@@ -18,7 +18,8 @@ ExternalProject_Add(busted
   ${GENERATOR_ARGS}
 )
 add_dependencies(busted lua Penlight luassert say cliargs mediator_lua luasystem lua-term dkjson)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "busted;busted/index.html;Unit Testing Framework;🧪;Software Engineering & Testing;${BUSTED_VER}"
-)
+# Package registration
+olp_package(busted VERSION ${BUSTED_VER}
+  CATEGORY "Software Engineering & Testing")
+olp_doc(busted PATH busted/index.html
+  LABEL "Unit Testing Framework")

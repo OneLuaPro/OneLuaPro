@@ -18,7 +18,8 @@ ExternalProject_Add(lsleep
   ${GENERATOR_ARGS}
 )
 add_dependencies(lsleep lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lsleep;lsleep/topics/readme.md.html;High Resolution Sleep;💎;Core & Language;${LSLEEP_VER}"
-)
+# Package registration
+olp_package(lsleep VERSION ${LSLEEP_VER}
+  CATEGORY "Core & Language")
+olp_doc(lsleep PATH lsleep/topics/readme.md.html
+  LABEL "High Resolution Sleep")

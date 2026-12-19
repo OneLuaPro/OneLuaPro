@@ -29,7 +29,8 @@ ExternalProject_Add_Step(lua-openssl generate_install_docs
   # Generate docs and direcly install to desired location
   COMMAND ${LDOC_EXE} src -d "${DOC_INST_DIR}" -s .ldoc.css
 )
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-openssl;lua-openssl/topics/readme.md.html;Cryptography & SSL/TLS Toolkit;🌐;Networking & Security;${LUA_OPENSSL_VER}"
-)
+# Package registration
+olp_package(lua-openssl VERSION ${LUA_OPENSSL_VER}
+  CATEGORY "Networking & Security")
+olp_doc(lua-openssl PATH lua-openssl/topics/readme.md.html
+  LABEL "Cryptography & SSL/TLS Toolkit")

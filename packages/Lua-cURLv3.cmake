@@ -21,7 +21,8 @@ ExternalProject_Add(Lua-cURLv3
   ${GENERATOR_ARGS}
 )
 add_dependencies(Lua-cURLv3 lua curl ldoc)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "Lua-cURLv3;Lua-cURLv3/doc/manual/readme.md.html;Client-side URL transfer library (cURL);🌐;Networking & Security;${LUA_CURLV3_VER}"
-)
+# Package registration
+olp_package(Lua-cURLv3 VERSION ${LUA_CURLV3_VER}
+  CATEGORY "Networking & Security")
+olp_doc(Lua-cURLv3 PATH Lua-cURLv3/doc/manual/readme.md.html
+  LABEL "Client-side URL transfer library (cURL)")

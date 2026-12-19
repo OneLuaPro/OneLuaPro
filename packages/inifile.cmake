@@ -18,7 +18,8 @@ ExternalProject_Add(inifile
   ${GENERATOR_ARGS}
 )
 add_dependencies(inifile lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "inifile;inifile/README.html;INI Configuration Parser;📊;Data Processing & Formats;${INIFILE_VER}"
-)
+# Package registration
+olp_package(inifile VERSION ${INIFILE_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(inifile PATH inifile/README.html
+  LABEL "INI Configuration Parser")

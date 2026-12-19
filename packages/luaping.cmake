@@ -18,8 +18,9 @@ ExternalProject_Add(luaping
   ${GENERATOR_ARGS}
 )
 add_dependencies(luaping lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luaping;luaping/luaping.html;ICMP Ping Interface;🌐;Networking & Security;${LUAPING_VER}"
-)
+# Package registration
+olp_package(luaping VERSION ${LUAPING_VER}
+  CATEGORY "Networking & Security")
+olp_doc(luaping PATH luaping/luaping.html
+  LABEL "ICMP Ping Interface")
 

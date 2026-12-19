@@ -21,7 +21,8 @@ ExternalProject_Add(luasql
   ${GENERATOR_ARGS}
 )
 add_dependencies(luasql lua sqlean mariadb-connector-c postgres-connector-c duckdb firebird luacom instantclient-sdk ldoc)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST
-  "luasql;luasql/manual/01-introduction.md.html;Database Access for Lua;🗄️;Database Interfaces;${LUASQL_VER}"
-)
+# Package registration
+olp_package(luasql VERSION ${LUASQL_VER}
+  CATEGORY "Database Interfaces")
+olp_doc(luasql PATH luasql/manual/01-introduction.md.html
+  LABEL "Database Access for Lua")

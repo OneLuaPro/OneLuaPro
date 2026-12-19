@@ -18,8 +18,9 @@ ExternalProject_Add(luautf8
   ${GENERATOR_ARGS}
 )
 add_dependencies(luautf8 lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-utf8;lua-utf8/README.html;UTF-8 Support for Lua;💎;Core & Language;${LUA_UTF8_VER}"
-)
+# Package registration
+olp_package(lua-utf8 VERSION ${LUA_UTF8_VER}
+  CATEGORY "Core & Language")
+olp_doc(lua-utf8 PATH lua-utf8/README.html
+  LABEL "UTF-8 Support for Lua")
 

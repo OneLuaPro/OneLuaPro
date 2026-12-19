@@ -31,7 +31,8 @@ ExternalProject_Add_Step(sqlean post_install
   ${ONELUAPRO_BUILDROOT}/share/doc/sqlean
   ${ONELUAPRO_PREFIX}/share/doc/sqlean
 )
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "sqlean;sqlean/sqlean.html;SQLite Database Interface Extras;🗄️;Database Interfaces;${SQLEAN_VER}"
-)
+# Package registration
+olp_package(sqlean VERSION ${SQLEAN_VER}
+  CATEGORY "Database Interfaces")
+olp_doc(sqlean PATH sqlean/sqlean.html
+  LABEL "SQLite Database Interface Extras")

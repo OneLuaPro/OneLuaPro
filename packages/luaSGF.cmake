@@ -19,7 +19,8 @@ ExternalProject_Add(luaSGF
   ${GENERATOR_ARGS}
 )
 add_dependencies(luaSGF lua Savitzky-Golay-Filter ldoc)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luaSGF;luaSGF/topics/readme.md.html;Savitzky-Golay Signal Filter;📊;Data Processing & Formats;${LUASGF_VER}"
-)
+# Package registration
+olp_package(luaSGF VERSION ${LUASGF_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(luaSGF PATH luaSGF/topics/readme.md.html
+  LABEL "Savitzky-Golay Signal Filter")

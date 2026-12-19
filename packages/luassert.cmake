@@ -18,7 +18,8 @@ ExternalProject_Add(luassert
   ${GENERATOR_ARGS}
 )
 add_dependencies(luassert lua say)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luassert;luassert/README.html;Assertion Library for Testing;🧪;Software Engineering & Testing;${LUASSERT_VER}"
-)
+# Package registration
+olp_package(luassert VERSION ${LUASSERT_VER}
+  CATEGORY "Software Engineering & Testing")
+olp_doc(luassert PATH luassert/README.html
+  LABEL "Assertion Library for Testing")

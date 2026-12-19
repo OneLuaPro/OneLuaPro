@@ -18,7 +18,8 @@ ExternalProject_Add(lua4882
   ${GENERATOR_ARGS}
 )
 add_dependencies(lua4882 lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua4882;lua4882/lua4882.html;GPIB Instrumentation Interface;🔌;Hardware & System Interfaces;${LUA4882_VER}"
-)
+# Package registration
+olp_package(lua4882 VERSION ${LUA4882_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(lua4882 PATH lua4882/lua4882.html
+  LABEL "GPIB Instrumentation Interface")

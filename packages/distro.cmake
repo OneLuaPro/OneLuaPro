@@ -24,11 +24,10 @@ ExternalProject_Add(distro
   ${GENERATOR_ARGS}
 )
 add_dependencies(distro lua wxLua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "distro;distro/README.html;Distribution Management Module;🛡️;Maintenance & System;${DISTRO_VER}"
-)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "DistroCheck;distro/README.html;Distribution Integrity Checker;🛡️;Maintenance & System;${DISTRO_VER}"
-)
+# Package registration
+olp_package(distro VERSION ${DISTRO_VER}
+  CATEGORY "Maintenance & System")
+olp_doc(distro PATH distro/README.html
+  LABEL "Distribution Management Module")
+olp_doc(distro PATH distro/README.html
+  LABEL "Distribution Integrity Checker" NAME DistroCheck)

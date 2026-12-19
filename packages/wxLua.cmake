@@ -51,20 +51,14 @@ ExternalProject_Add_Step(wxLua post_install
   ${ONELUAPRO_BUILDROOT}/samples
   ${ONELUAPRO_PREFIX}/share/doc/wxLua/samples
 )
-# Help Center registration
-# 1. User Manual
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "wxLua;wxLua/wxlua.html;wxLua User Manual;🖥️;GUI Development;${WXLUA_VER}"
-)
-# 2. Reference Manual
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "wxLua;wxLua/wxluaref.html;wxLua API Reference;🖥️;GUI Development;${WXLUA_VER}"
-)
-# 3. Binding Guide
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "wxLua;wxLua/binding.html;Writing & Generating Bindings;🖥️;GUI Development;${WXLUA_VER}"
-)
-# 4. FAQ
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "wxLua;wxLua/FAQ.html;wxLua Frequently Asked Questions;🖥️;GUI Development;${WXLUA_VER}"
-)
+# Package registration
+olp_package(wxLua VERSION ${WXLUA_VER}
+  CATEGORY "GUI Development")
+olp_doc(wxLua PATH wxLua/wxlua.html
+  LABEL "wxLua User Manual")
+olp_doc(wxLua PATH wxLua/wxluaref.html
+  LABEL "wxLua API Reference")
+olp_doc(wxLua PATH wxLua/binding.html
+  LABEL "Writing & Generating Bindings")
+olp_doc(wxLua PATH wxLua/FAQ.html
+  LABEL "wxLua Frequently Asked Questions")

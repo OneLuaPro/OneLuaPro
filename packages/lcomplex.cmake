@@ -18,7 +18,8 @@ ExternalProject_Add(lcomplex
   ${GENERATOR_ARGS}
 )
 add_dependencies(lcomplex lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lcomplex;lcomplex/lcomplex.html;Complex Number Arithmetic;📊;Data Processing & Formats;${LCOMPLEX_VER}"
-)
+# Package registration
+olp_package(lcomplex VERSION ${LCOMPLEX_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(lcomplex PATH lcomplex/lcomplex.html
+  LABEL "Complex Number Arithmetic")

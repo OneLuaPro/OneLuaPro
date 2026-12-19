@@ -21,7 +21,8 @@ ExternalProject_Add(luacom
   ${GENERATOR_ARGS}
 )
 add_dependencies(luacom lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "LuaCOM;luacom/luacom.html;Component Object Model (COM) Bindings;🤖;Process Communication & Automation;${LUACOM_VER}"
-)
+# Package registration
+olp_package(LuaCOM VERSION ${LUACOM_VER}
+  CATEGORY "Process Communication & Automation")
+olp_doc(LuaCOM PATH luacom/luacom.html
+  LABEL "Component Object Model (COM) Bindings")

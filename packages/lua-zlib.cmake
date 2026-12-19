@@ -18,7 +18,8 @@ ExternalProject_Add(lua-zlib
   ${GENERATOR_ARGS}
 )
 add_dependencies(lua-zlib lua zlib-ng)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-zlib;lua-zlib/lua-zlib.html;Zlib Streaming & Compression;📊;Data Processing & Formats;${LUA_ZLIB_VER}"
-)
+# Package registration
+olp_package(lua-zlib VERSION ${LUA_ZLIB_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(lua-zlib PATH lua-zlib/lua-zlib.html
+  LABEL "Zlib Streaming & Compression")

@@ -18,7 +18,8 @@ ExternalProject_Add(luasec
   ${GENERATOR_ARGS}
 )
 add_dependencies(luasec lua luasocket libressl)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luasec;luasec/luasec.html;TLS/SSL Communication;🌐;Networking & Security;${LUASEC_VER}"
-)
+# Package registration
+olp_package(luasec VERSION ${LUASEC_VER}
+  CATEGORY "Networking & Security")
+olp_doc(luasec PATH luasec/luasec.html
+  LABEL "TLS/SSL Communication")

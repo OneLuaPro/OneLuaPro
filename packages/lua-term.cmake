@@ -18,7 +18,8 @@ ExternalProject_Add(lua-term
   ${GENERATOR_ARGS}
 )
 add_dependencies(lua-term lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-term;term/README.html;Terminal & Console Control;🔌;Hardware & System Interfaces;${LUA_TERM_VER}"
-)
+# Package registration
+olp_package(lua-term VERSION ${LUA_TERM_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(lua-term PATH term/README.html
+  LABEL "Terminal & Console Control")

@@ -19,7 +19,8 @@ ExternalProject_Add(wxLanesBridge
   ${GENERATOR_ARGS}
 )
 add_dependencies(wxLanesBridge lua ldoc lanes wxLua wxWidgets)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "wxLanesBridge;wxLanesBridge/topics/readme.md.html;GUI & Multi-Threading Bridge;🖥️;GUI Development;${WXLANESBRIDGE_VER}"
-)
+# Package registration
+olp_package(wxLanesBridge VERSION ${WXLANESBRIDGE_VER}
+  CATEGORY "GUI Development")
+olp_doc(wxLanesBridge PATH wxLanesBridge/topics/readme.md.html
+  LABEL "GUI & Multi-Threading Bridge")

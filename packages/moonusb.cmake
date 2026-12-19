@@ -18,7 +18,8 @@ ExternalProject_Add(moonusb
   ${GENERATOR_ARGS}
 )
 add_dependencies(moonusb lua libusb)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "moonusb;moonusb/index.html;USB Device Interface (libusb);🔌;Hardware & System Interfaces;${MOONUSB_VER}"
-)
+# Package registration
+olp_package(moonusb VERSION ${MOONUSB_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(moonusb PATH moonusb/index.html
+  LABEL "USB Device Interface (libusb)")

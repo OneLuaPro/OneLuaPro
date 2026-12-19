@@ -18,7 +18,8 @@ ExternalProject_Add(luacheck
   ${GENERATOR_ARGS}
 )
 add_dependencies(luacheck lua argparse luafilesystem lanes)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luacheck;luacheck/index.html;Static Analysis & Linter;🛠️;Development Tools;${LUACHECK_VER}"
-)
+# Package registration
+olp_package(luacheck VERSION ${LUACHECK_VER}
+  CATEGORY "Development Tools")
+olp_doc(luacheck PATH luacheck/index.html
+  LABEL "Static Analysis & Linter")

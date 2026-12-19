@@ -18,7 +18,8 @@ ExternalProject_Add(say
   ${GENERATOR_ARGS}
 )
 add_dependencies(say lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "say;say/README.html;String Localization Library;💎;Core & Language;${SAY_VER}"
-)
+# Package registration
+olp_package(say VERSION ${SAY_VER}
+  CATEGORY "Core & Language")
+olp_doc(say PATH say/README.html
+  LABEL "String Localization Library")

@@ -19,7 +19,8 @@ ExternalProject_Add(lua-ffi
   ${GENERATOR_ARGS}
 )
 add_dependencies(lua-ffi libffi winflexbison dlfcn-win32)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-ffi;lua-ffi/USAGE.html;C Foreign Function Interface;🔌;Hardware & System Interfaces;${LUA_FFI_VER}"
-)
+# Package registration
+olp_package(lua-ffi VERSION ${LUA_FFI_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(lua-ffi PATH lua-ffi/USAGE.html
+  LABEL "C Foreign Function Interface")

@@ -18,7 +18,8 @@ ExternalProject_Add(lanes
   ${GENERATOR_ARGS}
 )
 add_dependencies(lanes lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "Lanes;lanes/index.html;Parallel Execution Framework;🧪;Software Engineering & Testing;${LANES_VER}"
-)
+# Package registration
+olp_package(Lanes VERSION ${LANES_VER}
+  CATEGORY "Software Engineering & Testing")
+olp_doc(Lanes PATH lanes/index.html
+  LABEL "Parallel Execution Framework")

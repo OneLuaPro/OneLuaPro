@@ -12,7 +12,8 @@ ExternalProject_Add(cliargs
   ${GENERATOR_ARGS}
 )
 add_dependencies(cliargs lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "cliargs;cliargs/README.html;Command-Line Argument Parsing;🛠️;Development Tools;${CLIARGS_VER}"
-)
+# Package registration
+olp_package(cliargs VERSION ${CLIARGS_VER}
+  CATEGORY "Development Tools")
+olp_doc(cliargs PATH cliargs/README.html
+  LABEL "Command-Line Argument Parsing")

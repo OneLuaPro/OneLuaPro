@@ -18,7 +18,8 @@ ExternalProject_Add(mediator_lua
   ${GENERATOR_ARGS}
 )
 add_dependencies(mediator_lua lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "mediator;mediator/README.html;Publisher/Subscriber Event Aggregator;🧪;Software Engineering & Testing;${MEDIATOR_VER}"
-)
+# Package registration
+olp_package(mediator VERSION ${MEDIATOR_VER}
+  CATEGORY "Software Engineering & Testing")
+olp_doc(mediator PATH mediator/README.html
+  LABEL "Publisher/Subscriber Event Aggregator")

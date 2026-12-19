@@ -19,7 +19,8 @@ ExternalProject_Add(ldoc
   ${GENERATOR_ARGS}
 )
 add_dependencies(ldoc lua Penlight luafilesystem)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "ldoc;ldoc/manual.html;Lua Documentation Generator;🛠️;Development Tools;${LDOC_VER}"
-)
+# Package registration
+olp_package(ldoc VERSION ${LDOC_VER}
+  CATEGORY "Development Tools")
+olp_doc(ldoc PATH ldoc/manual.html
+  LABEL "Lua Documentation Generator")

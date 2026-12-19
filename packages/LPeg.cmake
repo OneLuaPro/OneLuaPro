@@ -18,10 +18,10 @@ ExternalProject_Add(LPeg
   ${GENERATOR_ARGS}
 )
 add_dependencies(LPeg lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "LPeg;lpeg/index.html;Parsing Expression Grammars;📊;Data Processing & Formats;${LPEG_VER}"
-)
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "re;lpeg/re.html;Regex Syntax for LPeg;📊;Data Processing & Formats;${LPEG_VER}"
-)
+# Package registration
+olp_package(LPeg VERSION ${LPEG_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(LPeg PATH lpeg/index.html
+  LABEL "Parsing Expression Grammars")
+olp_doc(LPeg PATH lpeg/re.html
+  LABEL "Regex Syntax for LPeg" NAME re)

@@ -20,7 +20,8 @@ ExternalProject_Add(luv
   ${GENERATOR_ARGS}
 )
 add_dependencies(luv lua libuv)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luv;luv/docs.html;Asynchronous I/O (libuv);🔌;Hardware & System Interfaces;${LUV_VER}"
-)
+# Package registration
+olp_package(luv VERSION ${LUV_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(luv PATH luv/docs.html
+  LABEL "Asynchronous I/O (libuv)")

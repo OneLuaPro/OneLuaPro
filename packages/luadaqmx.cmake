@@ -18,7 +18,8 @@ ExternalProject_Add(luadaqmx
   ${GENERATOR_ARGS}
 )
 add_dependencies(luadaqmx lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "luadaqmx;luadaqmx/luadaqmx.html;NI-DAQmx Hardware Interface;🔌;Hardware & System Interfaces;${LUADAQMX_VER}"
-)
+# Package registration
+olp_package(luadaqmx VERSION ${LUADAQMX_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(luadaqmx PATH luadaqmx/luadaqmx.html
+  LABEL "NI-DAQmx Hardware Interface")

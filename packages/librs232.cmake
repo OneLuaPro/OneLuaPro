@@ -18,7 +18,8 @@ ExternalProject_Add(librs232
   ${GENERATOR_ARGS}
 )
 add_dependencies(librs232 lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "librs232;librs232/librs232.html;Serial Communication (RS-232);🔌;Hardware & System Interfaces;${LIBRS232_VER}"
-)
+# Package registration
+olp_package(librs232 VERSION ${LIBRS232_VER}
+  CATEGORY "Hardware & System Interfaces")
+olp_doc(librs232 PATH librs232/librs232.html
+  LABEL "Serial Communication (RS-232)")

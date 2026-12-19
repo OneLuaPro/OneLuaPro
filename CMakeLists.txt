@@ -152,7 +152,8 @@ set(CMAKE_VERBOSE_MAKEFILE OFF)
 # ------------------------------------------------------------------------------
 # Scan for package files in subdir and include them
 include(ExternalProject)
-set_property(GLOBAL PROPERTY ONELUAPRO_DOC_LIST "")
+# Package registry: olp_package() and olp_doc() in the package files
+include(PackageRegistry)
 file(GLOB ONELUAPRO_PACKAGES "packages/*.cmake")
 # Partial build: -DBUILD_ONLY="pkg1;pkg2" builds these packages and everything they
 # depend on, an unknown name aborts. Empty (default) builds everything.
@@ -288,91 +289,8 @@ file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/logo/lua-logo-olp-dist.png"
   DESTINATION "${ONELUAPRO_PREFIX}/share/doc/assets")
 file(COPY "${CMAKE_SOURCE_DIR}/cmake/doc-gen/oneluapro.css" 
   DESTINATION "${ONELUAPRO_PREFIX}/share/doc/assets")
-# Generate Dashboard Content
-get_property(OLP_DOCS GLOBAL PROPERTY ONELUAPRO_DOC_LIST)
-list(LENGTH OLP_DOCS _doc_count)
-if(_doc_count GREATER 0)
-  # 1. Collect all categories
-  set(_categories "")
-  math(EXPR _doc_max "${_doc_count} - 1")
-  foreach(_i RANGE 0 ${_doc_max} 6)
-    math(EXPR _cat_idx "${_i} + 4")
-    list(GET OLP_DOCS ${_cat_idx} _cat)
-    list(APPEND _categories ${_cat})
-  endforeach()
-  list(REMOVE_DUPLICATES _categories)
-  list(SORT _categories)
-
-  # 2. Generate HTML per Category
-  set(HUB_CONTENT "")
-  foreach(_current_cat IN LISTS _categories)
-    string(APPEND HUB_CONTENT "<h2 class='category-title'>${_current_cat}</h2>\n<div class='grid'>\n")
-
-    # Collect all entries for the current category to sort them individually
-    set(_entries_in_cat "")
-    foreach(_i RANGE 0 ${_doc_max} 6)
-      math(EXPR _cat_idx "${_i} + 4")
-      list(GET OLP_DOCS ${_cat_idx} _cat)
-      
-      if(_cat STREQUAL _current_cat)
-        math(EXPR _l_idx "${_i} + 2")
-        list(GET OLP_DOCS ${_l_idx} _label)
-        
-        # Use a custom separator (e.g., '###') to avoid CMake list splitting
-        list(APPEND _entries_in_cat "${_label}###${_i}")
-      endif()
-    endforeach()
-
-    # Sort entries alphabetically by label, ignoring case
-    list(SORT _entries_in_cat CASE INSENSITIVE)
-
-    # Move "Lua" entry to the top if it exists
-    set(_lua_entry "")
-    foreach(_entry IN LISTS _entries_in_cat)
-      # Check for exact prefix "Lua###"
-      if(_entry MATCHES "^Lua Core Reference###")
-        set(_lua_entry "${_entry}")
-        break()
-      endif()
-    endforeach()
-    if(_lua_entry)
-      list(REMOVE_ITEM _entries_in_cat "${_lua_entry}")
-      list(INSERT _entries_in_cat 0 "${_lua_entry}")
-    endif()
-
-    # Generate HTML from the sorted temporary list
-    foreach(_entry IN LISTS _entries_in_cat)
-      # Extract the original index by getting everything after the last '###'
-      string(REGEX REPLACE ".*###" "" _i "${_entry}")      
-
-      list(GET OLP_DOCS ${_i} _name)
-      math(EXPR _p "${_i} + 1")
-      list(GET OLP_DOCS ${_p} _path)
-      math(EXPR _l "${_i} + 2")
-      list(GET OLP_DOCS ${_l} _label)
-      math(EXPR _ic "${_i} + 3")
-      list(GET OLP_DOCS ${_ic} _icon)
-      math(EXPR _v  "${_i} + 5")
-      list(GET OLP_DOCS ${_v} _version)
-
-      string(APPEND HUB_CONTENT 
-        "<div class='card'>\n"
-        "  <a href='${_path}' class='card-link' target='_blank' rel='noopener noreferrer'>\n"
-        "    <span class='icon'>${_icon}</span>\n"
-        "    <div class='info'>\n"
-        "      <strong>${_label}</strong>\n"
-        "      <small>${_name} <span class='version-tag'>${_version}</span></small>\n"
-        "    </div>\n"
-        "  </a>\n"
-        "  <button class='copy-btn' onclick=\"copyToClipboard(event, '${_path}')\" title='Copy folder path to clipboard'>\n"
-        "    <span class='btn-icon'>📁</span>\n"
-        "  </button>\n"
-        "</div>\n")
-    endforeach()
-    
-    string(APPEND HUB_CONTENT "</div>\n")
-  endforeach()
-endif()
+# Generate Dashboard Content from the cards registered with olp_doc()
+olp_help_center_cards(HUB_CONTENT)
 
 # Create Documentation Launch Pad
 configure_file(cmake/doc-gen/hub.html.in

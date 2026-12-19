@@ -19,7 +19,8 @@ ExternalProject_Add(Penlight
   ${GENERATOR_ARGS}
 )
 add_dependencies(Penlight lua luafilesystem)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "Penlight;Penlight/index.html;Penlight Utility Collection;💎;Core & Language;${PENLIGHT_VER}"
-)
+# Package registration
+olp_package(Penlight VERSION ${PENLIGHT_VER}
+  CATEGORY "Core & Language")
+olp_doc(Penlight PATH Penlight/index.html
+  LABEL "Penlight Utility Collection")

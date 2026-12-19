@@ -20,10 +20,10 @@ ExternalProject_Add(lua-cjson
   ${GENERATOR_ARGS}
 )
 add_dependencies(lua-cjson lua)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-cjson;lua-cjson/lua-cjson-manual.html;High-Performance JSON Parser;📊;Data Processing & Formats;${LUA_CJSON_VER}"
-)
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST 
-  "lua-cjson;lua-cjson/lua-cjson-manual-extras.html;High-Performance JSON Parser (Extras);📊;Data Processing & Formats;${LUA_CJSON_VER}"
-)
+# Package registration
+olp_package(lua-cjson VERSION ${LUA_CJSON_VER}
+  CATEGORY "Data Processing & Formats")
+olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual.html
+  LABEL "High-Performance JSON Parser")
+olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual-extras.html
+  LABEL "High-Performance JSON Parser (Extras)")

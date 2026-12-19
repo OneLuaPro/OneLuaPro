@@ -20,7 +20,8 @@ ExternalProject_Add(lcloud
   ${GENERATOR_ARGS}
 )
 add_dependencies(lcloud lua Lua-cURLv3 lua-openssl ldoc)
-# Help Center registration
-set_property(GLOBAL APPEND PROPERTY ONELUAPRO_DOC_LIST
-  "lcloud;lcloud/index.html;Cloud Storage Access;🌐;Networking & Security;${LCLOUD_VER}"
-)
+# Package registration
+olp_package(lcloud VERSION ${LCLOUD_VER}
+  CATEGORY "Networking & Security")
+olp_doc(lcloud PATH lcloud/index.html
+  LABEL "Cloud Storage Access")
