@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # libtiff - unaltered, original
+set(LIBTIFF_VER "v4.7.2")
 ExternalProject_Add(libtiff
   PREFIX ${PROJECT_NAME}/libtiff
   GIT_REPOSITORY https://github.com/libsdl-org/libtiff.git
-  GIT_TAG "v4.7.2"
+  GIT_TAG ${LIBTIFF_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   PATCH_COMMAND ${CMAKE_COMMAND} -DGIT=git "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/libtiff.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
@@ -29,3 +30,6 @@ ExternalProject_Add(libtiff
   ${GENERATOR_ARGS}
 )
 add_dependencies(libtiff zlib-ng minizip-ng zstd)
+# Package registration
+olp_package(libtiff VERSION ${LIBTIFF_VER}
+  KIND DEPENDENCY LICENSE libtiff)

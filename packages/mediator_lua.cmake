@@ -20,6 +20,7 @@ ExternalProject_Add(mediator_lua
 add_dependencies(mediator_lua lua)
 # Package registration
 olp_package(mediator VERSION ${MEDIATOR_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing")
 olp_doc(mediator PATH mediator/README.html
   LABEL "Publisher/Subscriber Event Aggregator")

@@ -21,6 +21,7 @@ ExternalProject_Add(luaSGF
 add_dependencies(luaSGF lua Savitzky-Golay-Filter ldoc)
 # Package registration
 olp_package(luaSGF VERSION ${LUASGF_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(luaSGF PATH luaSGF/topics/readme.md.html
   LABEL "Savitzky-Golay Signal Filter")

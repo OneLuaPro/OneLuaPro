@@ -19,6 +19,7 @@ ExternalProject_Add(lsqlite3
 add_dependencies(lsqlite3 lua sqlean)
 # Package registration
 olp_package(lsqlite3 VERSION ${LSQLITE3_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Database Interfaces")
 olp_doc(lsqlite3 PATH lsqlite3/lsqlite3.html
   LABEL "SQLite Database Interface")

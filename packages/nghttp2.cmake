@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # nghttp2 - unaltered, original
+set(NGHTTP2_VER "v1.70.0")
 ExternalProject_Add(nghttp2
   PREFIX ${PROJECT_NAME}/nghttp2
   GIT_REPOSITORY https://github.com/nghttp2/nghttp2.git
-  GIT_TAG "v1.70.0"
+  GIT_TAG ${NGHTTP2_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -21,3 +22,6 @@ ExternalProject_Add(nghttp2
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(nghttp2 VERSION ${NGHTTP2_VER}
+  KIND DEPENDENCY LICENSE MIT)

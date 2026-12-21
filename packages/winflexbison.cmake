@@ -4,10 +4,11 @@
 #
 # NOTICE Use MSVC at all cost here, as IntelLLVM is not able to compile
 #
+set(WINFLEXBISON_VER "v2.5.25")
 ExternalProject_Add(winflexbison
   PREFIX ${PROJECT_NAME}/winflexbison
   GIT_REPOSITORY https://github.com/lexxmark/winflexbison.git
-  GIT_TAG "v2.5.25"
+  GIT_TAG ${WINFLEXBISON_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS
   "-Wno-dev"
@@ -18,3 +19,6 @@ ExternalProject_Add(winflexbison
   "-DCMAKE_C_FLAGS=/O2 /Ob2 /DNDEBUG" 
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(winflexbison VERSION ${WINFLEXBISON_VER}
+  KIND BUILD_TOOL)

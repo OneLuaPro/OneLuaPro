@@ -1,10 +1,11 @@
 # ------------------------------------------------------------------------------
 # libusb
+set(LIBUSB_VER "v1.0.30-168-g0d6c6748")
 ExternalProject_Add(libusb
   PREFIX ${PROJECT_NAME}/libusb
   GIT_REPOSITORY https://github.com/OneLuaPro/libusb.git
   # GIT_TAG "origin/master"
-  GIT_TAG "v1.0.30-168-g0d6c6748"
+  GIT_TAG ${LIBUSB_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
   "-G${CMAKE_GENERATOR}"
@@ -15,3 +16,6 @@ ExternalProject_Add(libusb
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(libusb VERSION ${LIBUSB_VER}
+  KIND DEPENDENCY LICENSE LGPL-2.1-or-later)

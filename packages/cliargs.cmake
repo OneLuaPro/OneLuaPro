@@ -14,6 +14,7 @@ ExternalProject_Add(cliargs
 add_dependencies(cliargs lua)
 # Package registration
 olp_package(cliargs VERSION ${CLIARGS_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Development Tools")
 olp_doc(cliargs PATH cliargs/README.html
   LABEL "Command-Line Argument Parsing")

@@ -21,6 +21,7 @@ ExternalProject_Add(lua-ffi
 add_dependencies(lua-ffi libffi winflexbison dlfcn-win32)
 # Package registration
 olp_package(lua-ffi VERSION ${LUA_FFI_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces")
 olp_doc(lua-ffi PATH lua-ffi/USAGE.html
   LABEL "C Foreign Function Interface")

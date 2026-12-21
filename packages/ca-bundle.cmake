@@ -15,3 +15,6 @@ ExternalProject_Add(ca-bundle
   INSTALL_COMMAND ${CMAKE_COMMAND} -E make_directory "${ONELUAPRO_PREFIX}/etc/ssl"
   COMMAND ${CMAKE_COMMAND} -E copy <DOWNLOADED_FILE> "${ONELUAPRO_PREFIX}/etc/ssl/cert.pem"
 )
+# Package registration
+olp_package(ca-bundle VERSION ${CA_BUNDLE_DATE}
+  KIND DEPENDENCY LICENSE MPL-2.0)

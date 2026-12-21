@@ -12,10 +12,11 @@
 #
 # Consumers (duckdb, luasql) find the package in ONELUAPRO_BUILDROOT
 # (lib/cmake/AWSSDK) via CMAKE_INSTALL_PREFIX, no CMAKE_PREFIX_PATH needed.
+set(AWS_SDK_CPP_VER "1.11.906")
 ExternalProject_Add(aws-sdk-cpp
   PREFIX ${PROJECT_NAME}/aws-sdk-cpp
   GIT_REPOSITORY https://github.com/aws/aws-sdk-cpp.git
-  GIT_TAG "1.11.906"
+  GIT_TAG ${AWS_SDK_CPP_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   # placeholder so ';'-separated CMAKE_ARGS values (BUILD_ONLY) survive intact;
@@ -58,3 +59,6 @@ ExternalProject_Add(aws-sdk-cpp
 )
 # zlib must be built first if it is a package of this superbuild, e.g.
 add_dependencies(aws-sdk-cpp zlib-ng)
+# Package registration
+olp_package(aws-sdk-cpp VERSION ${AWS_SDK_CPP_VER}
+  KIND DEPENDENCY LICENSE Apache-2.0)

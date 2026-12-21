@@ -19,6 +19,7 @@ ExternalProject_Add(luasystem
 add_dependencies(luasystem lua)
 # Package registration
 olp_package(luasystem VERSION ${LUASYSTEM_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language")
 olp_doc(luasystem PATH luasystem/api/index.html
   LABEL "System Discovery & Time")

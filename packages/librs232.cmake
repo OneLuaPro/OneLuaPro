@@ -20,6 +20,7 @@ ExternalProject_Add(librs232
 add_dependencies(librs232 lua)
 # Package registration
 olp_package(librs232 VERSION ${LIBRS232_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces")
 olp_doc(librs232 PATH librs232/librs232.html
   LABEL "Serial Communication (RS-232)")

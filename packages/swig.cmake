@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # swig - unaltered, original
+set(SWIG_VER "v4.5.1")
 ExternalProject_Add(swig
   PREFIX ${PROJECT_NAME}/swig
   GIT_REPOSITORY https://github.com/swig/swig.git
-  GIT_TAG "v4.5.1"
+  GIT_TAG ${SWIG_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -21,3 +22,6 @@ ExternalProject_Add(swig
   ${GENERATOR_ARGS}
 )
 add_dependencies(swig winflexbison)
+# Package registration
+olp_package(swig VERSION ${SWIG_VER}
+  KIND BUILD_TOOL)

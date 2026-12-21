@@ -1,27 +1,54 @@
 # ------------------------------------------------------------------------------
 # PackageRegistry.cmake - central registration of the packages of the superbuild
 #
-# Every package file (packages/*.cmake) registers itself once, and each of its
-# Help Center cards separately. Help Center, license file and project page all
-# read this registry, so the data of a package is maintained in one place.
+# Every package file (packages/*.cmake) registers each package it builds once,
+# and each of its Help Center cards separately. Help Center, license file and
+# project page all read this registry, so the data of a package is maintained
+# in one place. A package file that registers nothing stops the configure step.
 #
-#   olp_package(<name> VERSION <version> [CATEGORY <category>])
+#   olp_package(<name> VERSION <version>
+#               KIND <COMPONENT|DEPENDENCY|BUILD_TOOL>
+#               [LICENSE <spdx-expression>] [CATEGORY <category>])
 #
-#     <name>    Display name of the package, e.g. "LuaFileSystem". It is the key
-#               for all other data of the package and must be unique.
-#     VERSION   The version that is built, normally ${<PKG>_VER}.
-#     CATEGORY  Help Center category. Required for packages with cards. Must be
-#               one of the categories of the table below, which also gives the
-#               emoji of the category.
+#     <name>    Name of the package. It is the key for all other data of the
+#               package and must be unique and stable across releases. Packages
+#               with Help Center cards use their display name ("LuaFileSystem"),
+#               all others the name of their package file or target ("curl").
+#     VERSION   The version that is built, normally ${<PKG>_VER}, which is also
+#               the GIT_TAG of the package.
+#     KIND      COMPONENT   used directly by the user: Lua modules, programs,
+#                           tools. Listed as component.
+#               DEPENDENCY  library that is linked or compiled into a component
+#                           (also statically or header-only) or a file shipped
+#                           with it. Listed as dependency.
+#               BUILD_TOOL  only runs during the build, nothing of it is
+#                           shipped (swig, winflexbison). Not listed anywhere.
+#     LICENSE   License of the code the package brings into the distribution,
+#               as SPDX license expression (https://spdx.org/licenses/), e.g.
+#               MIT, Apache-2.0, "BSD-3-Clause OR GPL-2.0-only". For a build
+#               wrapper (postgres-connector-c) this is the license of the
+#               wrapped library, not of the wrapper. Third-party code bundled
+#               inside a package is not part of it. Licenses without SPDX
+#               identifier are written as LicenseRef-<name>. Required for
+#               COMPONENT and DEPENDENCY, not allowed for BUILD_TOOL.
+#     CATEGORY  Help Center category. Required for COMPONENT, optional for a
+#               DEPENDENCY with Help Center cards (sqlean), not allowed for
+#               BUILD_TOOL. Must be one of the categories of the table below,
+#               which also gives the emoji of the category.
 #
 #   olp_doc(<package> PATH <path> LABEL <label> [NAME <name>])
 #
 #     Adds a card to the Help Center. Version and category come from the
-#     package, which must be registered before with olp_package().
+#     package, which must be registered before with olp_package() and have
+#     a CATEGORY.
 #     PATH      Document, relative to share/doc of the distribution.
 #     LABEL     Title of the card.
 #     NAME      Name shown on the card, if it differs from the package name
 #               (e.g. "re" for a second card of LPeg).
+#
+#   olp_package_summary()
+#
+#     Prints the number of registered packages per kind.
 #
 #   olp_help_center_cards(<var>)
 #
@@ -30,12 +57,16 @@
 #     "Lua Core Reference" comes first in its category.
 #
 # Example:
-#   olp_package(wxLua VERSION ${WXLUA_VER} CATEGORY "GUI Development")
+#   olp_package(wxLua VERSION ${WXLUA_VER}
+#     KIND COMPONENT LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
+#     CATEGORY "GUI Development")
 #   olp_doc(wxLua PATH wxLua/wxlua.html    LABEL "wxLua User Manual")
 #   olp_doc(wxLua PATH wxLua/wxluaref.html LABEL "wxLua API Reference")
+#   olp_package(curl VERSION ${CURL_VER} KIND DEPENDENCY LICENSE curl)
 #
-# Errors (FATAL_ERROR): a package registered twice, a missing VERSION, an
-# unknown category, a card without category, a card of an unregistered package.
+# Errors (FATAL_ERROR): a package registered twice, a missing VERSION, a missing
+# or unknown KIND, a missing or malformed LICENSE, a missing or unknown
+# category, a card of an unregistered package or of a package without category.
 #
 # With BUILD_ONLY only the selected package files are included, so only the
 # selected packages are registered.
@@ -73,7 +104,7 @@ endfunction()
 
 # ------------------------------------------------------------------------------
 function(olp_package name)
-  cmake_parse_arguments(ARG "" "VERSION;CATEGORY" "" ${ARGN})
+  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY" "" ${ARGN})
   if(ARG_UNPARSED_ARGUMENTS)
     message(FATAL_ERROR "olp_package(${name}): unknown arguments: ${ARG_UNPARSED_ARGUMENTS}")
   endif()
@@ -84,15 +115,43 @@ function(olp_package name)
   if("${ARG_VERSION}" STREQUAL "")
     message(FATAL_ERROR "olp_package(${name}): VERSION is missing or empty")
   endif()
-  if(DEFINED ARG_CATEGORY)
+  if(NOT "${ARG_KIND}" MATCHES "^(COMPONENT|DEPENDENCY|BUILD_TOOL)$")
+    message(FATAL_ERROR "olp_package(${name}): KIND must be COMPONENT, DEPENDENCY "
+            "or BUILD_TOOL, got '${ARG_KIND}'")
+  endif()
+  if(ARG_KIND STREQUAL "BUILD_TOOL")
+    if(NOT "${ARG_LICENSE}" STREQUAL "")
+      message(FATAL_ERROR "olp_package(${name}): a BUILD_TOOL is not shipped, "
+              "remove LICENSE")
+    endif()
+  elseif("${ARG_LICENSE}" STREQUAL "")
+    message(FATAL_ERROR "olp_package(${name}): LICENSE is missing, every shipped "
+            "package needs its SPDX license expression")
+  else()
+    # SPDX license expression: identifiers joined by AND, OR, WITH, with
+    # optional parentheses, e.g. "(MIT OR Apache-2.0) AND BSD-3-Clause"
+    set(id "[A-Za-z0-9][A-Za-z0-9.+-]*")
+    set(term "[(]*${id}[)]*")
+    if(NOT "${ARG_LICENSE}" MATCHES "^${term}( (AND|OR|WITH) ${term})*$")
+      message(FATAL_ERROR "olp_package(${name}): LICENSE '${ARG_LICENSE}' is not "
+              "an SPDX license expression")
+    endif()
+  endif()
+  if(ARG_KIND STREQUAL "BUILD_TOOL")
+    if(NOT "${ARG_CATEGORY}" STREQUAL "")
+      message(FATAL_ERROR "olp_package(${name}): a BUILD_TOOL has no CATEGORY")
+    endif()
+  elseif(ARG_KIND STREQUAL "COMPONENT" OR NOT "${ARG_CATEGORY}" STREQUAL "")
     _olp_category_emoji("${ARG_CATEGORY}" emoji)
     if("${emoji}" STREQUAL "")
-      message(FATAL_ERROR "olp_package(${name}): unknown CATEGORY '${ARG_CATEGORY}', "
-              "add it to the table in cmake/PackageRegistry.cmake")
+      message(FATAL_ERROR "olp_package(${name}): missing or unknown CATEGORY "
+              "'${ARG_CATEGORY}', add it to the table in cmake/PackageRegistry.cmake")
     endif()
   endif()
   set_property(GLOBAL APPEND PROPERTY OLP_PACKAGES "${name}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_VERSION "${ARG_VERSION}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_KIND "${ARG_KIND}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_LICENSE "${ARG_LICENSE}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_CATEGORY "${ARG_CATEGORY}")
 endfunction()
 
@@ -112,7 +171,8 @@ function(olp_doc package)
   endif()
   get_property(category GLOBAL PROPERTY OLP_PKG_${package}_CATEGORY)
   if("${category}" STREQUAL "")
-    message(FATAL_ERROR "olp_doc(${package}): the package has no CATEGORY")
+    message(FATAL_ERROR "olp_doc(${package}): the package has no CATEGORY, "
+            "add one to olp_package(${package} ...)")
   endif()
   if(NOT DEFINED ARG_NAME)
     set(ARG_NAME "${package}")
@@ -127,6 +187,21 @@ function(olp_doc package)
   set_property(GLOBAL PROPERTY OLP_DOC_${count}_LABEL "${ARG_LABEL}")
   math(EXPR count "${count} + 1")
   set_property(GLOBAL PROPERTY OLP_DOC_COUNT ${count})
+endfunction()
+
+# ------------------------------------------------------------------------------
+function(olp_package_summary)
+  get_property(packages GLOBAL PROPERTY OLP_PACKAGES)
+  set(n_COMPONENT 0)
+  set(n_DEPENDENCY 0)
+  set(n_BUILD_TOOL 0)
+  foreach(pkg IN LISTS packages)
+    get_property(kind GLOBAL PROPERTY OLP_PKG_${pkg}_KIND)
+    math(EXPR n_${kind} "${n_${kind}} + 1")
+  endforeach()
+  list(LENGTH packages total)
+  message(STATUS "Registered packages: ${total} (${n_COMPONENT} components, "
+          "${n_DEPENDENCY} dependencies, ${n_BUILD_TOOL} build tools)")
 endfunction()
 
 # ------------------------------------------------------------------------------

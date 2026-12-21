@@ -22,3 +22,7 @@ ExternalProject_Add(vscode-lua-cmake
   "-DCMAKE_SHARED_LINKER_FLAGS=${SUPERBUILD_SHARED_LINKER_FLAGS} ${SUPERBUILD_IPO_OPTS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(vscode-lua-cmake VERSION ${VSCODE_LUA_CMAKE_VER}
+  KIND COMPONENT LICENSE MIT
+  CATEGORY "Development Tools")

@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # nghttp3 - unaltered, original
+set(NGHTTP3_VER "v1.18.0")
 ExternalProject_Add(nghttp3
   PREFIX ${PROJECT_NAME}/nghttp3
   GIT_REPOSITORY https://github.com/ngtcp2/nghttp3.git
-  GIT_TAG "v1.18.0"
+  GIT_TAG ${NGHTTP3_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -22,3 +23,6 @@ ExternalProject_Add(nghttp3
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(nghttp3 VERSION ${NGHTTP3_VER}
+  KIND DEPENDENCY LICENSE MIT)

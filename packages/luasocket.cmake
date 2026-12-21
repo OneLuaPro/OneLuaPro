@@ -22,6 +22,7 @@ ExternalProject_Add(luasocket
 add_dependencies(luasocket lua)
 # Package registration
 olp_package(luasocket VERSION ${LUASOCKET_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Networking & Security")
 olp_doc(luasocket PATH luasocket/index.html
   LABEL "Network Support (TCP/UDP/HTTP)")

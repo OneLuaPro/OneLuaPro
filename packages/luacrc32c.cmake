@@ -20,6 +20,7 @@ ExternalProject_Add(luacrc32c
 add_dependencies(luacrc32c lua crc32c)
 # Package registration
 olp_package(luacrc32c VERSION ${LUACRC32C_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(luacrc32c PATH luacrc32c/luacrc32c.html
   LABEL "Hardware-Accelerated CRC32C")

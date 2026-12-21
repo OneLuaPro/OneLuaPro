@@ -144,3 +144,14 @@ ExternalProject_Add(azure-storage-files-datalake-cpp
   INSTALL_COMMAND ${AZURE_INSTALL_COMMAND}
 )
 add_dependencies(azure-storage-files-datalake-cpp azure-storage-blobs-cpp)
+# Package registration (one package per target, all from azure-sdk-for-cpp)
+olp_package(azure-core-cpp VERSION ${AZURE_CORE_TAG}
+  KIND DEPENDENCY LICENSE MIT)
+olp_package(azure-identity-cpp VERSION ${AZURE_IDENTITY_TAG}
+  KIND DEPENDENCY LICENSE MIT)
+olp_package(azure-storage-common-cpp VERSION ${AZURE_COMMON_TAG}
+  KIND DEPENDENCY LICENSE MIT)
+olp_package(azure-storage-blobs-cpp VERSION ${AZURE_BLOBS_TAG}
+  KIND DEPENDENCY LICENSE MIT)
+olp_package(azure-storage-files-datalake-cpp VERSION ${AZURE_DATALAKE_TAG}
+  KIND DEPENDENCY LICENSE MIT)

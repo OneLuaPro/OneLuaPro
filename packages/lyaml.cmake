@@ -20,6 +20,7 @@ ExternalProject_Add(lyaml
 add_dependencies(lyaml lua libyaml ldoc)
 # Package registration
 olp_package(lyaml VERSION ${LYAML_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(lyaml PATH lyaml/api/index.html
   LABEL "YAML Encoding and Parsing")

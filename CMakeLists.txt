@@ -152,7 +152,8 @@ set(CMAKE_VERBOSE_MAKEFILE OFF)
 # ------------------------------------------------------------------------------
 # Scan for package files in subdir and include them
 include(ExternalProject)
-# Package registry: olp_package() and olp_doc() in the package files
+# Package registry: olp_package() and olp_doc() in the package files, each
+# package file must register at least one package
 include(PackageRegistry)
 file(GLOB ONELUAPRO_PACKAGES "packages/*.cmake")
 # Partial build: -DBUILD_ONLY="pkg1;pkg2" builds these packages and everything they
@@ -163,8 +164,15 @@ olp_select_packages(FILES ONELUAPRO_PACKAGES TARGETS ONELUAPRO_PACKAGE_TARGETS O
 foreach(PKG ${ONELUAPRO_PACKAGES})
   get_filename_component(BASENAME ${PKG} NAME_WE)
   message(STATUS "Adding OneLuaPro package : ${BASENAME}")
+  get_property(_olp_before GLOBAL PROPERTY OLP_PACKAGES)
   include(${PKG})
+  get_property(_olp_after GLOBAL PROPERTY OLP_PACKAGES)
+  if("${_olp_after}" STREQUAL "${_olp_before}")
+    message(FATAL_ERROR "packages/${BASENAME}.cmake does not register a package, "
+            "add olp_package() (see cmake/PackageRegistry.cmake)")
+  endif()
 endforeach()
+olp_package_summary()
 
 # ------------------------------------------------------------------------------
 if (CODE_SIGN_ID)

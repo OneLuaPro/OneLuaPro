@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # postgres-connector-c
+set(POSTGRES_CONNECTOR_C_VER "v18.7")
 ExternalProject_Add(postgres-connector-c
   PREFIX ${PROJECT_NAME}/postgres-connector-c
   GIT_REPOSITORY https://github.com/OneLuaPro/postgres-connector-c.git
-  GIT_TAG "v18.7"
+  GIT_TAG ${POSTGRES_CONNECTOR_C_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -20,3 +21,6 @@ ExternalProject_Add(postgres-connector-c
   ${GENERATOR_ARGS}
 )
 add_dependencies(postgres-connector-c libressl)
+# Package registration
+olp_package(postgres-connector-c VERSION ${POSTGRES_CONNECTOR_C_VER}
+  KIND DEPENDENCY LICENSE PostgreSQL)

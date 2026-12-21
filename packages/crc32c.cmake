@@ -1,10 +1,11 @@
 # ------------------------------------------------------------------------------
 # crc32c
+set(CRC32C_VER "1.1.2-12-g10693bf")
 ExternalProject_Add(crc32c
   PREFIX ${PROJECT_NAME}/crc32c
   GIT_REPOSITORY https://github.com/OneLuaPro/crc32c.git
   # GIT_TAG "origin/main"
-  GIT_TAG "1.1.2-12-g10693bf"
+  GIT_TAG ${CRC32C_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
@@ -23,3 +24,6 @@ ExternalProject_Add(crc32c
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(crc32c VERSION ${CRC32C_VER}
+  KIND DEPENDENCY LICENSE BSD-3-Clause)

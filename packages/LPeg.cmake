@@ -20,6 +20,7 @@ ExternalProject_Add(LPeg
 add_dependencies(LPeg lua)
 # Package registration
 olp_package(LPeg VERSION ${LPEG_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(LPeg PATH lpeg/index.html
   LABEL "Parsing Expression Grammars")

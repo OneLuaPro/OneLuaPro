@@ -18,3 +18,6 @@ ExternalProject_Add(instantclient-sdk
 ExternalProject_Get_Property(instantclient-sdk SOURCE_DIR)
 set(INSTANTCLIENT_SDK_ROOT "${SOURCE_DIR}/instantclient_23_26/sdk")
 unset(SOURCE_DIR)
+# Package registration
+olp_package(instantclient-sdk VERSION ${INSTANTCLIENT_VER}
+  KIND DEPENDENCY LICENSE LicenseRef-Oracle-FDHUT)

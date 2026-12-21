@@ -22,6 +22,7 @@ ExternalProject_Add(lua-cjson
 add_dependencies(lua-cjson lua)
 # Package registration
 olp_package(lua-cjson VERSION ${LUA_CJSON_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual.html
   LABEL "High-Performance JSON Parser")

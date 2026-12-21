@@ -21,6 +21,7 @@ ExternalProject_Add(ldoc
 add_dependencies(ldoc lua Penlight luafilesystem)
 # Package registration
 olp_package(ldoc VERSION ${LDOC_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Development Tools")
 olp_doc(ldoc PATH ldoc/manual.html
   LABEL "Lua Documentation Generator")

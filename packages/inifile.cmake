@@ -20,6 +20,7 @@ ExternalProject_Add(inifile
 add_dependencies(inifile lua)
 # Package registration
 olp_package(inifile VERSION ${INIFILE_VER}
+  KIND COMPONENT LICENSE BSD-2-Clause-Views
   CATEGORY "Data Processing & Formats")
 olp_doc(inifile PATH inifile/README.html
   LABEL "INI Configuration Parser")

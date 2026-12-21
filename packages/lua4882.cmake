@@ -20,6 +20,7 @@ ExternalProject_Add(lua4882
 add_dependencies(lua4882 lua)
 # Package registration
 olp_package(lua4882 VERSION ${LUA4882_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces")
 olp_doc(lua4882 PATH lua4882/lua4882.html
   LABEL "GPIB Instrumentation Interface")

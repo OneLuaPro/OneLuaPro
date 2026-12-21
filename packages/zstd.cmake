@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # zstd - unaltered, original
+set(ZSTD_VER "v1.5.7")
 ExternalProject_Add(zstd
   PREFIX ${PROJECT_NAME}/zstd
   GIT_REPOSITORY https://github.com/facebook/zstd.git
-  GIT_TAG "v1.5.7"
+  GIT_TAG ${ZSTD_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   SOURCE_SUBDIR "build/cmake"
@@ -19,3 +20,6 @@ ExternalProject_Add(zstd
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(zstd VERSION ${ZSTD_VER}
+  KIND DEPENDENCY LICENSE "BSD-3-Clause OR GPL-2.0-only")

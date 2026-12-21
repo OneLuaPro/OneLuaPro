@@ -21,6 +21,7 @@ ExternalProject_Add(wxLanesBridge
 add_dependencies(wxLanesBridge lua ldoc lanes wxLua wxWidgets)
 # Package registration
 olp_package(wxLanesBridge VERSION ${WXLANESBRIDGE_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "GUI Development")
 olp_doc(wxLanesBridge PATH wxLanesBridge/topics/readme.md.html
   LABEL "GUI & Multi-Threading Bridge")

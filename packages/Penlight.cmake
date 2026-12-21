@@ -21,6 +21,7 @@ ExternalProject_Add(Penlight
 add_dependencies(Penlight lua luafilesystem)
 # Package registration
 olp_package(Penlight VERSION ${PENLIGHT_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language")
 olp_doc(Penlight PATH Penlight/index.html
   LABEL "Penlight Utility Collection")

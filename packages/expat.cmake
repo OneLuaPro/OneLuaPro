@@ -5,10 +5,11 @@
 #   XML_STATIC      - otherwise expat.h declares all functions as dllimport
 #   XML_LARGE_SIZE  - must match EXPAT_LARGE_SIZE=ON below (changes the
 #                     XML_Index/XML_Size types visible in the header)
+set(EXPAT_VER "R_2_8_5")
 ExternalProject_Add(expat
   PREFIX ${PROJECT_NAME}/expat
   GIT_REPOSITORY https://github.com/libexpat/libexpat.git
-  GIT_TAG "R_2_8_5"
+  GIT_TAG ${EXPAT_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   SOURCE_SUBDIR expat
@@ -35,3 +36,6 @@ ExternalProject_Add(expat
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(expat VERSION ${EXPAT_VER}
+  KIND DEPENDENCY LICENSE MIT)

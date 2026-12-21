@@ -23,6 +23,7 @@ ExternalProject_Add(luacom
 add_dependencies(luacom lua)
 # Package registration
 olp_package(LuaCOM VERSION ${LUACOM_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Process Communication & Automation")
 olp_doc(LuaCOM PATH luacom/luacom.html
   LABEL "Component Object Model (COM) Bindings")

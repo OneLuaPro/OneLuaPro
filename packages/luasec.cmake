@@ -20,6 +20,7 @@ ExternalProject_Add(luasec
 add_dependencies(luasec lua luasocket libressl)
 # Package registration
 olp_package(luasec VERSION ${LUASEC_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Networking & Security")
 olp_doc(luasec PATH luasec/luasec.html
   LABEL "TLS/SSL Communication")

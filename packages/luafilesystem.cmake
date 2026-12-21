@@ -21,6 +21,7 @@ ExternalProject_Add(luafilesystem
 add_dependencies(luafilesystem lua)
 # Package registration
 olp_package(LuaFileSystem VERSION ${LUAFILESYSTEM_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces")
 olp_doc(LuaFileSystem PATH luafilesystem/index.html
   LABEL "File System Operations")

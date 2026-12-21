@@ -20,6 +20,7 @@ ExternalProject_Add(dkjson
 add_dependencies(dkjson lua)
 # Package registration
 olp_package(dkjson VERSION ${DKJSON_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(dkjson PATH dkjson/dkjson.html
   LABEL "Pure Lua JSON Library")

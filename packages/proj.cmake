@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # PROJ - slightly patched
+set(PROJ_VER "9.9.0")
 ExternalProject_Add(proj
   PREFIX ${PROJECT_NAME}/proj
   GIT_REPOSITORY https://github.com/OSGeo/PROJ.git
-  GIT_TAG "9.9.0"
+  GIT_TAG ${PROJ_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   PATCH_COMMAND ${CMAKE_COMMAND} -DGIT=git "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/proj.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
@@ -26,3 +27,6 @@ ExternalProject_Add(proj
   ${GENERATOR_ARGS}
 )
 add_dependencies(proj sqlean nlohmann_json libtiff curl)
+# Package registration
+olp_package(proj VERSION ${PROJ_VER}
+  KIND DEPENDENCY LICENSE MIT)

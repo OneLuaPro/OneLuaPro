@@ -15,3 +15,7 @@ ExternalProject_Add(local-lua-debugger-vscode
   "-G${CMAKE_GENERATOR}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(local-lua-debugger-vscode VERSION ${LOCAL_LUA_DEBUGGER_VSCODE_VER}
+  KIND COMPONENT LICENSE MIT
+  CATEGORY "Development Tools")

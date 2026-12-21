@@ -10,10 +10,11 @@
 #
 # Header-only, so the compiler is irrelevant for the result; cl.exe like the
 # packages that use it.
+set(WIL_VER "v1.0.250325.1")
 ExternalProject_Add(wil
   PREFIX ${PROJECT_NAME}/wil
   GIT_REPOSITORY https://github.com/microsoft/wil.git
-  GIT_TAG "v1.0.250325.1"
+  GIT_TAG ${WIL_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -29,3 +30,6 @@ ExternalProject_Add(wil
   "-DCMAKE_CXX_COMPILER=cl.exe"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(wil VERSION ${WIL_VER}
+  KIND DEPENDENCY LICENSE MIT)

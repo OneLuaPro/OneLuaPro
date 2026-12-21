@@ -11,10 +11,11 @@ if(CMAKE_C_COMPILER_ID STREQUAL "IntelLLVM")
 else()
   set(EXTRA_INTEL_FLAGS "")
 endif()
+set(LIBUV_VER "v1.52.1")
 ExternalProject_Add(libuv
   PREFIX ${PROJECT_NAME}/libuv
   GIT_REPOSITORY https://github.com/libuv/libuv.git
-  GIT_TAG "v1.52.1"
+  GIT_TAG ${LIBUV_VER}
   GIT_PROGRESS FALSE
   PATCH_COMMAND ${CMAKE_COMMAND} -DGIT=git "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/libuv.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
   CMAKE_ARGS
@@ -29,3 +30,6 @@ ExternalProject_Add(libuv
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(libuv VERSION ${LIBUV_VER}
+  KIND DEPENDENCY LICENSE MIT)

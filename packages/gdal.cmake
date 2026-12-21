@@ -109,10 +109,11 @@ foreach(_drv IN LISTS GDAL_OGR_DRIVERS)
 endforeach()
 unset(_drv)
 #
+set(GDAL_VER "v3.9.3")
 ExternalProject_Add(gdal
   PREFIX ${PROJECT_NAME}/gdal
   GIT_REPOSITORY https://github.com/OSGeo/gdal.git
-  GIT_TAG "v3.9.3"
+  GIT_TAG ${GDAL_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_CACHE_ARGS ${GDAL_CACHE_ARGS}
@@ -131,3 +132,6 @@ ExternalProject_Add(gdal
   ${GENERATOR_ARGS}
 )
 add_dependencies(gdal proj geos sqlean curl expat libtiff winflexbison swig)
+# Package registration
+olp_package(gdal VERSION ${GDAL_VER}
+  KIND DEPENDENCY LICENSE MIT)

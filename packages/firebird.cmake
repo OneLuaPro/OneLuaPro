@@ -91,3 +91,6 @@ ExternalProject_Add(firebird
   "<SOURCE_DIR>/extern/libtommath/lib/x64/Release/tommath.lib"
   "${ONELUAPRO_BUILDROOT}/lib"
 )
+# Package registration
+olp_package(firebird VERSION ${FIREBIRD_COMMIT}
+  KIND DEPENDENCY LICENSE "Interbase-1.0 AND LicenseRef-IDPL-1.0")

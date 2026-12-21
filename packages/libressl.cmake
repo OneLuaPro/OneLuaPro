@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # libressl
+set(LIBRESSL_VER "v4.3.2")
 ExternalProject_Add(libressl
   PREFIX ${PROJECT_NAME}/libressl
   GIT_REPOSITORY https://github.com/OneLuaPro/libressl.git
-  GIT_TAG "v4.3.2"
+  GIT_TAG ${LIBRESSL_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
@@ -33,3 +34,6 @@ ExternalProject_Add_Step(libressl post_install
   ${ONELUAPRO_BUILDROOT}/bin/ocspcheck.exe
   ${ONELUAPRO_PREFIX}/share/doc/luasec/samples/certs/
 )
+# Package registration
+olp_package(libressl VERSION ${LIBRESSL_VER}
+  KIND DEPENDENCY LICENSE "OpenSSL AND ISC")

@@ -1,10 +1,11 @@
 # ------------------------------------------------------------------------------
 # ZeroBraneStudio
+set(ZEROBRANESTUDIO_VER "2.01-12-g14b97a19")
 ExternalProject_Add(ZeroBraneStudio
   PREFIX ${PROJECT_NAME}/ZeroBraneStudio
   GIT_REPOSITORY https://github.com/OneLuaPro/ZeroBraneStudio.git
   # GIT_TAG "origin/master"
-  GIT_TAG "2.01-12-g14b97a19"
+  GIT_TAG ${ZEROBRANESTUDIO_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS "-DLUA_HINTS=${ONELUAPRO_BUILDROOT}"
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_PREFIX}"
@@ -19,3 +20,7 @@ ExternalProject_Add(ZeroBraneStudio
   ${GENERATOR_ARGS}
 )
 add_dependencies(ZeroBraneStudio lua wxLua)
+# Package registration
+olp_package(ZeroBraneStudio VERSION ${ZEROBRANESTUDIO_VER}
+  KIND COMPONENT LICENSE MIT
+  CATEGORY "Development Tools")

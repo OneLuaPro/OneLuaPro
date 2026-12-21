@@ -13,10 +13,11 @@
 # built as well and are linked without matching linker flags.
 # CMP0091 NEW: the project requires an old CMake only, so
 # CMAKE_MSVC_RUNTIME_LIBRARY would be silently ignored otherwise.
+set(ARROW_NANOARROW_VER "apache-arrow-nanoarrow-0.9.0")
 ExternalProject_Add(arrow-nanoarrow
   PREFIX ${PROJECT_NAME}/arrow-nanoarrow
   GIT_REPOSITORY https://github.com/apache/arrow-nanoarrow.git
-  GIT_TAG "apache-arrow-nanoarrow-0.9.0"
+  GIT_TAG ${ARROW_NANOARROW_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -34,3 +35,6 @@ ExternalProject_Add(arrow-nanoarrow
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(arrow-nanoarrow VERSION ${ARROW_NANOARROW_VER}
+  KIND DEPENDENCY LICENSE Apache-2.0)

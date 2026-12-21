@@ -20,6 +20,7 @@ ExternalProject_Add(moonusb
 add_dependencies(moonusb lua libusb)
 # Package registration
 olp_package(moonusb VERSION ${MOONUSB_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces")
 olp_doc(moonusb PATH moonusb/index.html
   LABEL "USB Device Interface (libusb)")

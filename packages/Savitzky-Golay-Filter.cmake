@@ -1,11 +1,12 @@
 # ------------------------------------------------------------------------------
 # Savitzky-Golay-Filter
 # Build prerequisite for luaSGF
+set(SAVITZKY_GOLAY_FILTER_VER "v2.0-16-gabed543")
 ExternalProject_Add(Savitzky-Golay-Filter
   PREFIX ${PROJECT_NAME}/Savitzky-Golay-Filter
   GIT_REPOSITORY https://github.com/OneLuaPro/Savitzky-Golay-Filter.git
   # GIT_TAG "origin/main"
-  GIT_TAG "v2.0-16-gabed543"
+  GIT_TAG ${SAVITZKY_GOLAY_FILTER_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
   "-DUSE_PARALLEL_SAVGOL=OFF"
@@ -19,3 +20,6 @@ ExternalProject_Add(Savitzky-Golay-Filter
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(Savitzky-Golay-Filter VERSION ${SAVITZKY_GOLAY_FILTER_VER}
+  KIND DEPENDENCY LICENSE MIT)

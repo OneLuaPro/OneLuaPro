@@ -3,10 +3,11 @@
 #
 # NOTICE: All compiler and linker flags are set inside wxWidgets
 #
+set(WXWIDGETS_VER "v3.2.11")
 ExternalProject_Add(wxWidgets
   PREFIX ${PROJECT_NAME}/wxWidgets
   GIT_REPOSITORY https://github.com/wxWidgets/wxWidgets.git
-  GIT_TAG "v3.2.11"
+  GIT_TAG ${WXWIDGETS_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   PATCH_COMMAND ${CMAKE_COMMAND} -DGIT=git "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/wxWidgets.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
@@ -64,3 +65,6 @@ ExternalProject_Add_Step(wxWidgets post_install
   COMMAND ${CMAKE_COMMAND} -E rm -rf ${ONELUAPRO_BUILDROOT}/lib/vc_ARM_lib/mswud
   COMMAND ${CMAKE_COMMAND} -E rm -rf ${ONELUAPRO_BUILDROOT}/lib/vc_ARM64_lib/mswud
 )
+# Package registration
+olp_package(wxWidgets VERSION ${WXWIDGETS_VER}
+  KIND DEPENDENCY LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1")

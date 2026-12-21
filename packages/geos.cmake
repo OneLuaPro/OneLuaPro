@@ -9,10 +9,11 @@ else()
   set(EXTRA_INTEL_FLAGS "")
 endif()
 #
+set(GEOS_VER "3.15.0")
 ExternalProject_Add(geos
   PREFIX ${PROJECT_NAME}/geos
   GIT_REPOSITORY https://github.com/libgeos/geos.git
-  GIT_TAG "3.15.0"
+  GIT_TAG ${GEOS_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -31,3 +32,6 @@ ExternalProject_Add(geos
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(geos VERSION ${GEOS_VER}
+  KIND DEPENDENCY LICENSE LGPL-2.1-only)

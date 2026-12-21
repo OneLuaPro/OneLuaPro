@@ -20,6 +20,7 @@ ExternalProject_Add(lanes
 add_dependencies(lanes lua)
 # Package registration
 olp_package(Lanes VERSION ${LANES_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing")
 olp_doc(Lanes PATH lanes/index.html
   LABEL "Parallel Execution Framework")

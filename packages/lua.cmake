@@ -41,6 +41,7 @@ ExternalProject_Add_Step(lua post_install
 )
 # Package registration
 olp_package(Lua VERSION ${LUA_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language")
 olp_doc(Lua PATH lua/contents.html
   LABEL "Lua Core Reference")

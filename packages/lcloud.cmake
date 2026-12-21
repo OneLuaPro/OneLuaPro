@@ -22,6 +22,7 @@ ExternalProject_Add(lcloud
 add_dependencies(lcloud lua Lua-cURLv3 lua-openssl ldoc)
 # Package registration
 olp_package(lcloud VERSION ${LCLOUD_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Networking & Security")
 olp_doc(lcloud PATH lcloud/index.html
   LABEL "Cloud Storage Access")

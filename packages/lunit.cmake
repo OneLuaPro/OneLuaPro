@@ -20,6 +20,7 @@ ExternalProject_Add(lunit
 add_dependencies(lunit lua)
 # Package registration
 olp_package(lunit VERSION ${LUNIT_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing")
 olp_doc(lunit PATH lunit/README.html
   LABEL "Unit Testing Framework")

@@ -10,10 +10,11 @@ if(CMAKE_C_COMPILER_ID STREQUAL "IntelLLVM")
 else()
   set(EXTRA_INTEL_FLAGS "")
 endif()
+set(LIBYAML_VER "0.2.7")
 ExternalProject_Add(libyaml
   PREFIX ${PROJECT_NAME}/libyaml
   GIT_REPOSITORY https://github.com/yaml/libyaml.git
-  GIT_TAG "0.2.7"
+  GIT_TAG ${LIBYAML_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
@@ -27,3 +28,6 @@ ExternalProject_Add(libyaml
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(libyaml VERSION ${LIBYAML_VER}
+  KIND DEPENDENCY LICENSE MIT)

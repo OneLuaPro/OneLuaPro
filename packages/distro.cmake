@@ -26,6 +26,7 @@ ExternalProject_Add(distro
 add_dependencies(distro lua wxLua)
 # Package registration
 olp_package(distro VERSION ${DISTRO_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Maintenance & System")
 olp_doc(distro PATH distro/README.html
   LABEL "Distribution Management Module")

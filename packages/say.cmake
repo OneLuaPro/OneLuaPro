@@ -20,6 +20,7 @@ ExternalProject_Add(say
 add_dependencies(say lua)
 # Package registration
 olp_package(say VERSION ${SAY_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language")
 olp_doc(say PATH say/README.html
   LABEL "String Localization Library")

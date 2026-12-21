@@ -20,6 +20,7 @@ ExternalProject_Add(luautf8
 add_dependencies(luautf8 lua)
 # Package registration
 olp_package(lua-utf8 VERSION ${LUA_UTF8_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language")
 olp_doc(lua-utf8 PATH lua-utf8/README.html
   LABEL "UTF-8 Support for Lua")

@@ -4,10 +4,11 @@ set(EXTRA_DUCKDB_DEFS
   "/DCURL_STATICLIB /DDUCKDB_STATIC_BUILD /D_CRT_NONSTDC_NO_WARNINGS /DXML_STATIC /DXML_LARGE_SIZE /D_CRT_SECURE_NO_WARNINGS /clang:-Wno-pass-failed")
 # using SUPERBUILD_LIGHT_CXX_FLAGS from top-level CMake
 # using SUPERBUILD_LIGHT_C_FLAGS from top-level CMake
+set(DUCKDB_VER "v1.5.6")
 ExternalProject_Add(duckdb
   PREFIX ${PROJECT_NAME}/duckdb
   GIT_REPOSITORY https://github.com/duckdb/duckdb.git
-  GIT_TAG "v1.5.6"
+  GIT_TAG ${DUCKDB_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   # Apply core patch to be able to build duckdb for OneLuaPro
@@ -107,3 +108,6 @@ ExternalProject_Add(duckdb
   ${GENERATOR_ARGS}
 )
 add_dependencies(duckdb curl mariadb-connector-c postgres-connector-c sqlean expat minizip-ng aws-sdk-cpp azure-core-cpp azure-identity-cpp azure-storage-common-cpp azure-storage-blobs-cpp azure-storage-files-datalake-cpp gdal proj geos)
+# Package registration
+olp_package(duckdb VERSION ${DUCKDB_VER}
+  KIND DEPENDENCY LICENSE MIT)

@@ -9,10 +9,11 @@ if(WIN32)
 else()
   set(EXTRA_MINIZIP_DEFS "")
 endif()
+set(MINIZIP_NG_VER "4.2.2")
 ExternalProject_Add(minizip-ng
   PREFIX ${PROJECT_NAME}/minizip-ng
   GIT_REPOSITORY https://github.com/zlib-ng/minizip-ng.git
-  GIT_TAG "4.2.2"
+  GIT_TAG ${MINIZIP_NG_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -39,3 +40,6 @@ ExternalProject_Add(minizip-ng
   ${GENERATOR_ARGS}
 )
 add_dependencies(minizip-ng libressl zlib-ng zstd)
+# Package registration
+olp_package(minizip-ng VERSION ${MINIZIP_NG_VER}
+  KIND DEPENDENCY LICENSE Zlib)

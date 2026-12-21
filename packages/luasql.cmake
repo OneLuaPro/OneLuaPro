@@ -23,6 +23,7 @@ ExternalProject_Add(luasql
 add_dependencies(luasql lua sqlean mariadb-connector-c postgres-connector-c duckdb firebird luacom instantclient-sdk ldoc)
 # Package registration
 olp_package(luasql VERSION ${LUASQL_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Database Interfaces")
 olp_doc(luasql PATH luasql/manual/01-introduction.md.html
   LABEL "Database Access for Lua")

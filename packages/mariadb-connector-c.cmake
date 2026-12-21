@@ -2,10 +2,11 @@
 # mariadb-connector-c - unaltered, original, fully static build
 set(EXTRA_MARIADB_DEFS
   "/DCURL_STATICLIB")
+set(MARIADB_CONNECTOR_C_VER "v3.4.11")
 ExternalProject_Add(mariadb-connector-c
   PREFIX ${PROJECT_NAME}/mariadb-connector-c
   GIT_REPOSITORY https://github.com/mariadb-corporation/mariadb-connector-c.git
-  GIT_TAG "v3.4.11"
+  GIT_TAG ${MARIADB_CONNECTOR_C_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -36,3 +37,6 @@ ExternalProject_Add(mariadb-connector-c
   ${GENERATOR_ARGS}
 )
 add_dependencies(mariadb-connector-c curl)
+# Package registration
+olp_package(mariadb-connector-c VERSION ${MARIADB_CONNECTOR_C_VER}
+  KIND DEPENDENCY LICENSE LGPL-2.1-or-later)

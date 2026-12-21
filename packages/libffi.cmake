@@ -1,10 +1,11 @@
 # ------------------------------------------------------------------------------
 # libffi
+set(LIBFFI_VER "v3.8.0-28-g25787509")
 ExternalProject_Add(libffi
   PREFIX ${PROJECT_NAME}/libffi
   GIT_REPOSITORY https://github.com/OneLuaPro/libffi.git
   # GIT_TAG "origin/master"
-  GIT_TAG "v3.8.0-28-g25787509"
+  GIT_TAG ${LIBFFI_VER}
   GIT_PROGRESS FALSE
   CMAKE_ARGS "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
   "-G${CMAKE_GENERATOR}"
@@ -15,3 +16,6 @@ ExternalProject_Add(libffi
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(libffi VERSION ${LIBFFI_VER}
+  KIND DEPENDENCY LICENSE MIT)

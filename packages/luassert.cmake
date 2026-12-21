@@ -20,6 +20,7 @@ ExternalProject_Add(luassert
 add_dependencies(luassert lua say)
 # Package registration
 olp_package(luassert VERSION ${LUASSERT_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing")
 olp_doc(luassert PATH luassert/README.html
   LABEL "Assertion Library for Testing")

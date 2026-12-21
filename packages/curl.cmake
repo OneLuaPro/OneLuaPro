@@ -2,10 +2,11 @@
 # curl - unaltered, original
 set(EXTRA_CURL_DEFS
   "/DCURL_STATICLIB /DNGHTTP2_STATICLIB /DNGHTTP3_STATICLIB /DNGTCP2_STATICLIB")
+set(CURL_VER "curl-8_21_0")
 ExternalProject_Add(curl
   PREFIX ${PROJECT_NAME}/curl
   GIT_REPOSITORY https://github.com/curl/curl.git
-  GIT_TAG "curl-8_21_0"
+  GIT_TAG ${CURL_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -39,3 +40,6 @@ ExternalProject_Add(curl
   ${GENERATOR_ARGS}
 )
 add_dependencies(curl zlib-ng libressl brotli zstd nghttp2 ngtcp2 nghttp3 ca-bundle)
+# Package registration
+olp_package(curl VERSION ${CURL_VER}
+  KIND DEPENDENCY LICENSE curl)

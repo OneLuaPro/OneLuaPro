@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # ngtcp2 - unaltered, original
+set(NGTCP2_VER "v1.25.0")
 ExternalProject_Add(ngtcp2
   PREFIX ${PROJECT_NAME}/ngtcp2
   GIT_REPOSITORY https://github.com/ngtcp2/ngtcp2.git
-  GIT_TAG "v1.25.0"
+  GIT_TAG ${NGTCP2_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -21,3 +22,6 @@ ExternalProject_Add(ngtcp2
   ${GENERATOR_ARGS}
 )
 add_dependencies(ngtcp2 libressl)
+# Package registration
+olp_package(ngtcp2 VERSION ${NGTCP2_VER}
+  KIND DEPENDENCY LICENSE MIT)

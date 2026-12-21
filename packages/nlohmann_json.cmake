@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # nlohmann_json - unaltered, original
+set(NLOHMANN_JSON_VER "v3.12.0")
 ExternalProject_Add(nlohmann_json
   PREFIX ${PROJECT_NAME}/nlohmann_json
   GIT_REPOSITORY https://github.com/nlohmann/json.git
-  GIT_TAG "v3.12.0"
+  GIT_TAG ${NLOHMANN_JSON_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -20,3 +21,6 @@ ExternalProject_Add(nlohmann_json
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(nlohmann_json VERSION ${NLOHMANN_JSON_VER}
+  KIND DEPENDENCY LICENSE MIT)

@@ -20,6 +20,7 @@ ExternalProject_Add(lcomplex
 add_dependencies(lcomplex lua)
 # Package registration
 olp_package(lcomplex VERSION ${LCOMPLEX_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats")
 olp_doc(lcomplex PATH lcomplex/lcomplex.html
   LABEL "Complex Number Arithmetic")

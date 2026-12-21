@@ -1,9 +1,10 @@
 # ------------------------------------------------------------------------------
 # brotli - unaltered, original
+set(BROTLI_VER "v1.2.0")
 ExternalProject_Add(brotli
   PREFIX ${PROJECT_NAME}/brotli
   GIT_REPOSITORY https://github.com/google/brotli.git
-  GIT_TAG "v1.2.0"
+  GIT_TAG ${BROTLI_VER}
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   CMAKE_ARGS
@@ -17,3 +18,6 @@ ExternalProject_Add(brotli
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
+# Package registration
+olp_package(brotli VERSION ${BROTLI_VER}
+  KIND DEPENDENCY LICENSE MIT)

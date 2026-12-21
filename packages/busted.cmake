@@ -20,6 +20,7 @@ ExternalProject_Add(busted
 add_dependencies(busted lua Penlight luassert say cliargs mediator_lua luasystem lua-term dkjson)
 # Package registration
 olp_package(busted VERSION ${BUSTED_VER}
+  KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing")
 olp_doc(busted PATH busted/index.html
   LABEL "Unit Testing Framework")

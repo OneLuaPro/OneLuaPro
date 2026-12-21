@@ -441,14 +441,22 @@ C:\Users\John Doe>
 
 ### Package Files
 
-Every package is described by one file `packages/<name>.cmake`. It downloads and builds the package with `ExternalProject_Add`, declares its build order with `add_dependencies` and registers itself with `olp_package()`, each of its Help Center cards with `olp_doc()`. Help Center and other generated content read this registry, see `cmake/PackageRegistry.cmake`.
+Every package is described by one file `packages/<name>.cmake`. It downloads and builds the package with `ExternalProject_Add`, declares its build order with `add_dependencies` and registers itself with `olp_package()`, each of its Help Center cards with `olp_doc()`. A package file that registers nothing stops the configure step. Help Center and other generated content read this registry, see `cmake/PackageRegistry.cmake`.
 
 ```cmake
 olp_package(wxLua VERSION ${WXLUA_VER}
+  KIND COMPONENT LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
   CATEGORY "GUI Development")
 olp_doc(wxLua PATH wxLua/wxlua.html
   LABEL "wxLua User Manual")
+olp_package(curl VERSION ${CURL_VER}
+  KIND DEPENDENCY LICENSE curl)
 ```
+
+- `KIND` is `COMPONENT` for everything the user works with directly (Lua modules, programs, tools), `DEPENDENCY` for libraries linked or compiled into a component (also statically or header-only) and files shipped with it, and `BUILD_TOOL` for tools that only run during the build (swig, winflexbison). `CATEGORY` is required for a `COMPONENT`; a `DEPENDENCY` only gets one if it has Help Center cards (sqlean, part of lsqlite3 and luasql).
+- `LICENSE` is the [SPDX license expression](https://spdx.org/licenses/) of the code the package brings into the distribution, required for every shipped package. For a build wrapper such as `postgres-connector-c` it is the license of the wrapped library. Licenses without SPDX identifier are written as `LicenseRef-<name>`.
+- The package name is the key of the package across releases: the display name for packages with Help Center cards, otherwise the name of the package file or target.
+- The version is normally kept in one variable `<PKG>_VER` that is used both for `GIT_TAG` and `VERSION`.
 
 A partial build with `-DBUILD_ONLY="<package>,<package>,..."` builds the named packages and everything they depend on, see `cmake/PackageSelection.cmake`.
 
