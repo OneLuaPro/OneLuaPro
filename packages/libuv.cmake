@@ -35,3 +35,4 @@ olp_package(libuv VERSION ${LIBUV_VER}
   KIND DEPENDENCY LICENSE MIT
   URL https://github.com/libuv/libuv
   DESCRIPTION "Asynchronous I/O")
+olp_license_files(libuv LICENSE LICENSE-extra)

@@ -28,3 +28,4 @@ olp_package(nghttp3 VERSION ${NGHTTP3_VER}
   KIND DEPENDENCY LICENSE MIT
   URL https://github.com/ngtcp2/nghttp3
   DESCRIPTION "HTTP/3")
+olp_license_files(nghttp3 COPYING lib/sfparse/COPYING)

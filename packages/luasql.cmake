@@ -28,5 +28,6 @@ olp_package(luasql VERSION ${LUASQL_VER}
   URL https://github.com/OneLuaPro/luasql
   DESCRIPTION "ODBC, ADO, Oracle, MySQL/MariaDB,"
     "PostgreSQL, SQLite, DuckDB, Firebird")
+olp_license_files(luasql LICENSE AUTHORS)
 olp_doc(luasql PATH luasql/manual/01-introduction.md.html
   LABEL "Database Access for Lua")

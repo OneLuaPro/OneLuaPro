@@ -114,3 +114,14 @@ olp_package(duckdb VERSION ${DUCKDB_VER}
   TITLE "DuckDB"
   URL https://github.com/duckdb/duckdb
   DESCRIPTION "In-process analytical SQL database")
+olp_license_files(duckdb
+  LICENSE
+  src/include/duckdb/storage/compression/*/algorithm/LICENSE
+  third_party/*/LICENSE
+  third_party/tdigest/NOTICES
+  third_party/thrift/thrift/LICENSE
+  <BINARY_DIR>/_deps/*_extension_fc-src/LICENSE
+  <BINARY_DIR>/_deps/excel_extension_fc-src/src/excel/numformat/LICENSE
+  <BINARY_DIR>/_deps/odbc_scanner_extension_fc-src/third_party/utf8cpp/LICENSE
+  <BINARY_DIR>/_deps/spatial_extension_fc-src/src/third_party/*/LICENSE*
+  <BINARY_DIR>/_deps/vss_extension_fc-src/src/include/*/LICENSE)

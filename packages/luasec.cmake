@@ -24,5 +24,6 @@ olp_package(luasec VERSION ${LUASEC_VER}
   CATEGORY "Networking & Security"
   URL https://github.com/OneLuaPro/luasec
   DESCRIPTION "TLS for LuaSocket")
+olp_license_files(luasec LICENSE src/luasocket/LICENSE)
 olp_doc(luasec PATH luasec/luasec.html
   LABEL "TLS/SSL Communication")

@@ -38,3 +38,4 @@ olp_package(geos VERSION ${GEOS_VER}
   TITLE "GEOS"
   URL https://github.com/libgeos/geos
   DESCRIPTION "Geometry engine")
+olp_license_files(geos COPYING src/deps/ryu/LICENSE*)

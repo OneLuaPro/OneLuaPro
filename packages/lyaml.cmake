@@ -24,5 +24,6 @@ olp_package(lyaml VERSION ${LYAML_VER}
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/lyaml
   DESCRIPTION "YAML encoding and parsing")
+olp_license_files(lyaml LICENSE AUTHORS)
 olp_doc(lyaml PATH lyaml/api/index.html
   LABEL "YAML Encoding and Parsing")

@@ -150,23 +150,36 @@ olp_package(azure-core-cpp VERSION ${AZURE_CORE_TAG}
   TITLE "Azure Core"
   URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/core/azure-core
   DESCRIPTION "Azure SDK: common base")
+olp_license_files(azure-core-cpp LICENSE.txt sdk/core/azure-core/NOTICE.txt)
 olp_package(azure-identity-cpp VERSION ${AZURE_IDENTITY_TAG}
   KIND DEPENDENCY LICENSE MIT
   TITLE "Azure Identity"
   URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/identity/azure-identity
   DESCRIPTION "Azure SDK: authentication")
+olp_license_files(azure-identity-cpp
+  LICENSE.txt
+  sdk/identity/azure-identity/NOTICE.txt)
 olp_package(azure-storage-common-cpp VERSION ${AZURE_COMMON_TAG}
   KIND DEPENDENCY LICENSE MIT
   TITLE "Azure Storage Common"
   URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-common
   DESCRIPTION "Azure SDK: storage base")
+olp_license_files(azure-storage-common-cpp
+  LICENSE.txt
+  sdk/storage/azure-storage-common/NOTICE.txt)
 olp_package(azure-storage-blobs-cpp VERSION ${AZURE_BLOBS_TAG}
   KIND DEPENDENCY LICENSE MIT
   TITLE "Azure Storage Blobs"
   URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-blobs
   DESCRIPTION "Azure SDK: Blob Storage")
+olp_license_files(azure-storage-blobs-cpp
+  LICENSE.txt
+  sdk/storage/azure-storage-blobs/NOTICE.txt)
 olp_package(azure-storage-files-datalake-cpp VERSION ${AZURE_DATALAKE_TAG}
   KIND DEPENDENCY LICENSE MIT
   TITLE "Azure Data Lake"
   URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-files-datalake
   DESCRIPTION "Azure SDK: Data Lake Storage")
+olp_license_files(azure-storage-files-datalake-cpp
+  LICENSE.txt
+  sdk/storage/azure-storage-files-datalake/NOTICE.txt)

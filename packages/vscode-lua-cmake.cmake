@@ -29,3 +29,12 @@ olp_package(vscode-lua-cmake VERSION ${VSCODE_LUA_CMAKE_VER}
   TITLE "Lua Language Server"
   URL https://github.com/OneLuaPro/vscode-lua-cmake
   DESCRIPTION "VS Code: completion, diagnostics")
+olp_license_files(vscode-lua-cmake
+  LICENSE
+  resources/LICENSE.txt
+  <BINARY_DIR>/vscode-lua/LICENSE
+  <BINARY_DIR>/vscode-lua/client/web/dist/3rdpartylicenses.txt
+  <BINARY_DIR>/vscode-lua/server/LICENSE
+  <BINARY_DIR>/vscode-lua/server/3rd/*/LICENSE
+  <BINARY_DIR>/vscode-lua/server/3rd/EmmyLuaCodeStyle/3rd/wildcards/LICENSE_1_0.txt
+  <BINARY_DIR>/vscode-lua/server/meta/3rd/*/LICENSE)

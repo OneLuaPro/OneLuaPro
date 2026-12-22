@@ -21,3 +21,4 @@ olp_package(libffi VERSION ${LIBFFI_VER}
   KIND DEPENDENCY LICENSE MIT
   URL https://github.com/OneLuaPro/libffi
   DESCRIPTION "Foreign function interface")
+olp_license_files(libffi LICENSE)

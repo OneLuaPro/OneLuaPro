@@ -264,17 +264,31 @@ ExternalProject_Add(finalize_install
   INSTALL_COMMAND ""
   DEPENDS ${ALL_EXTERNAL_PROJECTS}
 )
-# Add first step to dummy project to create the SHA256 checksums and to compile
+# Add first step to dummy project to collect the license texts of all packages in
+# share/licenses and THIRD-PARTY-NOTICES.txt. Runs before the checksums are
+# created, so that these files are covered by them.
+set(LICENSE_MANIFEST "${CMAKE_CURRENT_BINARY_DIR}/license-manifest.cmake")
+olp_license_manifest("${LICENSE_MANIFEST}")
+ExternalProject_Add_Step(finalize_install collect_licenses
+  COMMAND ${CMAKE_COMMAND} -DMANIFEST=${LICENSE_MANIFEST}
+  -DTARGET_DIR=${ONELUAPRO_PREFIX}
+  -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/CollectLicenses.cmake"
+  DEPENDEES install
+  DEPENDS "${LICENSE_MANIFEST}"
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/CollectLicenses.cmake"
+  COMMENT "Collecting the license texts of all packages ..."
+)
+# Add second step to dummy project to create the SHA256 checksums and to compile
 # them into a DLL
 ExternalProject_Add_Step(finalize_install generate_checksums
   COMMAND ${CMAKE_COMMAND} -DTARGET_DIR=${ONELUAPRO_PREFIX}
   -DSAVETO_DIR=${CMAKE_CURRENT_BINARY_DIR}
   -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/GenerateHashes.cmake"
-  DEPENDEES install
+  DEPENDEES collect_licenses
   COMMENT "Generating SHA256 checksums for all installed data ..."
 )
 if (CODE_SIGN_ID)
-  # Add second step to dummy project for signing the created DLL containing all
+  # Add third step to dummy project for signing the created DLL containing all
   # checksums
   ExternalProject_Add_Step(finalize_install sign_checksum
     COMMAND ${CMAKE_COMMAND}

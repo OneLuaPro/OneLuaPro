@@ -27,3 +27,5 @@ olp_package(postgres-connector-c VERSION ${POSTGRES_CONNECTOR_C_VER}
   TITLE "PostgreSQL client"
   URL https://github.com/OneLuaPro/postgres-connector-c
   DESCRIPTION "PostgreSQL client library (libpq)")
+olp_license_files(postgres-connector-c
+  <BINARY_DIR>/_deps/postgres_source-src/COPYRIGHT)

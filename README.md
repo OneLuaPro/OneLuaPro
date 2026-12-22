@@ -455,10 +455,12 @@ olp_package(curl VERSION ${CURL_VER}
   KIND DEPENDENCY LICENSE curl
   URL https://github.com/curl/curl
   DESCRIPTION "URL transfer library")
+olp_license_files(curl COPYING LICENSES/*)
 ```
 
 - `KIND` is `COMPONENT` for everything the user works with directly (Lua modules, programs, tools), `DEPENDENCY` for libraries linked or compiled into a component (also statically or header-only) and files shipped with it, and `BUILD_TOOL` for tools that only run during the build (swig, winflexbison). `CATEGORY` is required for a `COMPONENT`; a `DEPENDENCY` only gets one if it has Help Center cards (sqlean, part of lsqlite3 and luasql).
 - `LICENSE` is the [SPDX license expression](https://spdx.org/licenses/) of the code the package brings into the distribution, required for every shipped package. For a build wrapper such as `postgres-connector-c` it is the license of the wrapped library. Licenses without SPDX identifier are written as `LicenseRef-<name>`.
+- The original license texts of all shipped packages are collected at the end of the build by `cmake/CollectLicenses.cmake`: unchanged copies in `share/licenses/<package>/` and one file `THIRD-PARTY-NOTICES.txt` with an overview and all texts. By default all license files in the top folder of the source tree are taken (`LICENSE*`, `COPYING*`, `COPYRIGHT*`, `NOTICE*`, ...). `olp_license_files()` names them instead if they are elsewhere, if bundled third-party code has its own ones, or if one does not apply. Texts for code that comes without a license file are kept in `packages/licenses`. A missing license file stops the build, so a change upstream is noticed. After an update of a package that bundles third-party code, check whether its list still fits.
 - `URL` and `DESCRIPTION` are required for every shipped package and feed the tables of the project page. `URL` is normally the repository the package is built from, without `.git`. `DESCRIPTION` says in a few words what the package is for, at most 38 characters; a longer text is split into several arguments, one per line of the table cell (luasql). `TITLE` is the name shown on the project page, only needed if it differs from the package name (ZeroBrane Studio).
 - The package name is the key of the package across releases: the display name for packages with Help Center cards, otherwise the name of the package file or target.
 - The version is normally kept in one variable `<PKG>_VER` that is used both for `GIT_TAG` and `VERSION`.
@@ -467,4 +469,4 @@ A partial build with `-DBUILD_ONLY="<package>,<package>,..."` builds the named p
 
 ## License
 
-See `https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt`.
+See `https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt`. The original license texts of all packages are part of every distribution, see `THIRD-PARTY-NOTICES.txt` and `share/licenses` there.

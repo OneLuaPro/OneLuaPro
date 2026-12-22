@@ -45,3 +45,4 @@ olp_package(curl VERSION ${CURL_VER}
   KIND DEPENDENCY LICENSE curl
   URL https://github.com/curl/curl
   DESCRIPTION "URL transfer library")
+olp_license_files(curl COPYING LICENSES/*)

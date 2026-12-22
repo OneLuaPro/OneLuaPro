@@ -24,5 +24,6 @@ olp_package(moonusb VERSION ${MOONUSB_VER}
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/moonusb
   DESCRIPTION "USB devices via libusb")
+olp_license_files(moonusb LICENSE thirdparty/*-license)
 olp_doc(moonusb PATH moonusb/index.html
   LABEL "USB Device Interface (libusb)")

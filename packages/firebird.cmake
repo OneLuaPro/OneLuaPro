@@ -97,3 +97,9 @@ olp_package(firebird VERSION ${FIREBIRD_COMMIT}
   TITLE "Firebird client"
   URL https://github.com/FirebirdSQL/firebird
   DESCRIPTION "Firebird client library")
+olp_license_files(firebird
+  builds/install/misc/IPLicense.txt
+  builds/install/misc/IDPLicense.txt
+  extern/decNumber/ICU-license.html
+  extern/libtomcrypt/LICENSE
+  extern/libtommath/LICENSE)

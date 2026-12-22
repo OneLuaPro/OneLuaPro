@@ -24,3 +24,4 @@ olp_package(instantclient-sdk VERSION ${INSTANTCLIENT_VER}
   TITLE "Oracle Instant Client"
   URL https://www.oracle.com/database/technologies/instant-client.html
   DESCRIPTION "Oracle client SDK, without runtime")
+olp_license_files(instantclient-sdk instantclient_*/SDK_LICENSE)

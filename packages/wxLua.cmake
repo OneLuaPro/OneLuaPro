@@ -57,6 +57,7 @@ olp_package(wxLua VERSION ${WXLUA_VER}
   CATEGORY "GUI Development"
   URL https://github.com/OneLuaPro/wxlua
   DESCRIPTION "Native Windows GUIs with wxWidgets")
+olp_license_files(wxLua wxLua/docs/licence.txt)
 olp_doc(wxLua PATH wxLua/wxlua.html
   LABEL "wxLua User Manual")
 olp_doc(wxLua PATH wxLua/wxluaref.html

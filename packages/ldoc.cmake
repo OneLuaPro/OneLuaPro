@@ -25,5 +25,6 @@ olp_package(ldoc VERSION ${LDOC_VER}
   CATEGORY "Development Tools"
   URL https://github.com/OneLuaPro/ldoc
   DESCRIPTION "Documentation generator for Lua and C")
+olp_license_files(ldoc COPYRIGHT logo/LICENSE.txt)
 olp_doc(ldoc PATH ldoc/manual.html
   LABEL "Lua Documentation Generator")

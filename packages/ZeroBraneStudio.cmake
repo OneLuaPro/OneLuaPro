@@ -27,3 +27,4 @@ olp_package(ZeroBraneStudio VERSION ${ZEROBRANESTUDIO_VER}
   TITLE "ZeroBrane Studio"
   URL https://github.com/OneLuaPro/ZeroBraneStudio
   DESCRIPTION "Lightweight Lua IDE with debugger")
+olp_license_files(ZeroBraneStudio LICENSE zbstudio/res/*/LICENSE)

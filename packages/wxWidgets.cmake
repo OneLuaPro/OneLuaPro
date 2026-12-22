@@ -70,3 +70,14 @@ olp_package(wxWidgets VERSION ${WXWIDGETS_VER}
   KIND DEPENDENCY LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
   URL https://github.com/wxWidgets/wxWidgets
   DESCRIPTION "Cross-platform GUI framework")
+olp_license_files(wxWidgets
+  docs/licence.txt
+  docs/lgpl.txt
+  3rdparty/nanosvg/LICENSE.txt
+  3rdparty/pcre/LICENCE
+  src/expat/expat/COPYING
+  src/jpeg/README
+  src/png/LICENSE
+  src/stc/scintilla/License.txt
+  src/tiff/COPYRIGHT
+  src/zlib/LICENSE)

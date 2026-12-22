@@ -27,3 +27,4 @@ olp_package(nlohmann_json VERSION ${NLOHMANN_JSON_VER}
   TITLE "nlohmann/json"
   URL https://github.com/nlohmann/json
   DESCRIPTION "JSON for C++")
+olp_license_files(nlohmann_json LICENSE.MIT LICENSES/Apache-2.0.txt)

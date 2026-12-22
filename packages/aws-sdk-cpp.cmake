@@ -65,3 +65,11 @@ olp_package(aws-sdk-cpp VERSION ${AWS_SDK_CPP_VER}
   TITLE "AWS SDK for C++"
   URL https://github.com/aws/aws-sdk-cpp
   DESCRIPTION "AWS sign-in and credentials")
+olp_license_files(aws-sdk-cpp
+  LICENSE*
+  NOTICE.txt
+  crt/aws-crt-cpp/LICENSE
+  crt/aws-crt-cpp/NOTICE
+  crt/aws-crt-cpp/crt/aws-c*/LICENSE
+  crt/aws-crt-cpp/crt/aws-c*/NOTICE
+  crt/aws-crt-cpp/crt/aws-c-common/THIRD-PARTY-LICENSES.txt)

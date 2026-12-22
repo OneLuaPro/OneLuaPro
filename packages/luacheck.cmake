@@ -24,5 +24,9 @@ olp_package(luacheck VERSION ${LUACHECK_VER}
   CATEGORY "Development Tools"
   URL https://github.com/OneLuaPro/luacheck
   DESCRIPTION "Static analyzer and linter")
+olp_license_files(luacheck
+  LICENSE
+  src/luacheck/vendor/sha1/LICENSE
+  logo/LICENSE.txt)
 olp_doc(luacheck PATH luacheck/index.html
   LABEL "Static Analysis & Linter")

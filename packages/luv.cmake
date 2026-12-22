@@ -26,5 +26,6 @@ olp_package(luv VERSION ${LUV_VER}
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/luv
   DESCRIPTION "Asynchronous I/O with libuv")
+olp_license_files(luv LICENSE.txt deps/lua-compat-5.3/LICENSE)
 olp_doc(luv PATH luv/docs.html
   LABEL "Asynchronous I/O (libuv)")

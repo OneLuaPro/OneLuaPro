@@ -49,6 +49,25 @@
 #               Required for COMPONENT and DEPENDENCY, not allowed for
 #               BUILD_TOOL.
 #
+#   olp_license_files(<package> <pattern>...)
+#
+#     Names the files with the original license texts of a package, which are
+#     shipped unchanged below share/licenses/<package>. Not needed for most
+#     packages: without it, all files in the top folder of the source tree are
+#     taken whose name starts with LICENSE, LICENCE, UNLICENSE, COPYING,
+#     COPYRIGHT, NOTICE or THIRD-PARTY (any case). The call replaces this
+#     default. It is needed if the texts are elsewhere, if third-party code
+#     inside the package has its own license files, or if a text in the top
+#     folder does not apply (COPYING of zstd). Wildcards are those of
+#     file(GLOB), each pattern must match a file:
+#       docs/licence.txt    relative to the source tree
+#       <BINARY_DIR>/...    in the build tree of the package, for sources it
+#                           downloads while it is configured (FetchContent
+#                           puts them into _deps/<name>-src)
+#       absolute path       text kept in packages/licenses, for code that comes
+#                           without a license file
+#     The package must be registered before and must not be a BUILD_TOOL.
+#
 #   olp_doc(<package> PATH <path> LABEL <label> [NAME <name>])
 #
 #     Adds a card to the Help Center. Version and category come from the
@@ -58,6 +77,12 @@
 #     LABEL     Title of the card.
 #     NAME      Name shown on the card, if it differs from the package name
 #               (e.g. "re" for a second card of LPeg).
+#
+#   olp_license_manifest(<file>)
+#
+#     Writes the license data of all shipped packages to <file>, the input of
+#     cmake/CollectLicenses.cmake, which copies the license texts at the end of
+#     the build. <file> only changes if the data changes.
 #
 #   olp_package_summary()
 #
@@ -81,11 +106,14 @@
 #     KIND DEPENDENCY LICENSE curl
 #     URL https://github.com/curl/curl
 #     DESCRIPTION "URL transfer library")
+#   olp_license_files(curl COPYING LICENSES/*)
 #
 # Errors (FATAL_ERROR): a package registered twice, a missing VERSION, a missing
 # or unknown KIND, a missing or malformed LICENSE, a missing or unknown
 # category, a missing or malformed URL, a missing or too long DESCRIPTION, a card
-# of an unregistered package or of a package without category.
+# of an unregistered package or of a package without category, license files
+# of an unregistered package or a build tool or named twice, an absolute path of
+# a license file that does not exist, a shipped package without target.
 #
 # With BUILD_ONLY only the selected package files are included, so only the
 # selected packages are registered.
@@ -199,14 +227,47 @@ function(olp_package name)
   if("${ARG_TITLE}" STREQUAL "")
     set(ARG_TITLE "${name}")
   endif()
+  # Target of the package: its name or, if the package has a display name, the
+  # name of the package file (LuaFileSystem is built by luafilesystem)
+  set(target "${name}")
+  if(NOT TARGET "${target}")
+    get_filename_component(target "${CMAKE_CURRENT_LIST_FILE}" NAME_WE)
+  endif()
   set_property(GLOBAL APPEND PROPERTY OLP_PACKAGES "${name}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_VERSION "${ARG_VERSION}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_KIND "${ARG_KIND}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_LICENSE "${ARG_LICENSE}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_TARGET "${target}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_CATEGORY "${ARG_CATEGORY}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_TITLE "${ARG_TITLE}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_URL "${ARG_URL}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_DESCRIPTION "${ARG_DESCRIPTION}")
+endfunction()
+
+# ------------------------------------------------------------------------------
+function(olp_license_files package)
+  get_property(packages GLOBAL PROPERTY OLP_PACKAGES)
+  if(NOT package IN_LIST packages)
+    message(FATAL_ERROR "olp_license_files(${package}): package is not "
+            "registered, call olp_package(${package} ...) first")
+  endif()
+  get_property(kind GLOBAL PROPERTY OLP_PKG_${package}_KIND)
+  if(kind STREQUAL "BUILD_TOOL")
+    message(FATAL_ERROR "olp_license_files(${package}): a BUILD_TOOL is not shipped")
+  endif()
+  get_property(files GLOBAL PROPERTY OLP_PKG_${package}_LICENSE_FILES)
+  if(NOT "${files}" STREQUAL "")
+    message(FATAL_ERROR "olp_license_files(${package}): called twice")
+  endif()
+  if("${ARGN}" STREQUAL "")
+    message(FATAL_ERROR "olp_license_files(${package}): no files given")
+  endif()
+  foreach(pattern IN LISTS ARGN)
+    if(IS_ABSOLUTE "${pattern}" AND NOT EXISTS "${pattern}")
+      message(FATAL_ERROR "olp_license_files(${package}): ${pattern} does not exist")
+    endif()
+  endforeach()
+  set_property(GLOBAL PROPERTY OLP_PKG_${package}_LICENSE_FILES "${ARGN}")
 endfunction()
 
 # ------------------------------------------------------------------------------
@@ -241,6 +302,41 @@ function(olp_doc package)
   set_property(GLOBAL PROPERTY OLP_DOC_${count}_LABEL "${ARG_LABEL}")
   math(EXPR count "${count} + 1")
   set_property(GLOBAL PROPERTY OLP_DOC_COUNT ${count})
+endfunction()
+
+# ------------------------------------------------------------------------------
+function(olp_license_manifest file)
+  set(shipped "")
+  set(content "")
+  get_property(packages GLOBAL PROPERTY OLP_PACKAGES)
+  foreach(pkg IN LISTS packages)
+    get_property(kind GLOBAL PROPERTY OLP_PKG_${pkg}_KIND)
+    if(kind STREQUAL "BUILD_TOOL")
+      continue()
+    endif()
+    get_property(target GLOBAL PROPERTY OLP_PKG_${pkg}_TARGET)
+    if(NOT TARGET "${target}")
+      message(FATAL_ERROR "olp_license_manifest(): package ${pkg} has no target, "
+              "neither '${pkg}' nor '${target}' (its package file) exists")
+    endif()
+    get_property(title GLOBAL PROPERTY OLP_PKG_${pkg}_TITLE)
+    list(APPEND shipped "${title}|${pkg}")
+    foreach(field TITLE VERSION LICENSE URL LICENSE_FILES)
+      get_property(value GLOBAL PROPERTY OLP_PKG_${pkg}_${field})
+      string(APPEND content "set(${pkg}_${field} [==[${value}]==])\n")
+    endforeach()
+    ExternalProject_Get_Property(${target} SOURCE_DIR BINARY_DIR)
+    string(APPEND content "set(${pkg}_SOURCE_DIR [==[${SOURCE_DIR}]==])\n"
+                          "set(${pkg}_BINARY_DIR [==[${BINARY_DIR}]==])\n")
+  endforeach()
+  # Sort by the displayed name
+  list(SORT shipped COMPARE STRING CASE INSENSITIVE)
+  list(TRANSFORM shipped REPLACE "^.*[|]" "")
+  # file(GENERATE) keeps the time stamp of an unchanged file
+  file(GENERATE OUTPUT "${file}" CONTENT
+    "# Generated by olp_license_manifest(), read by cmake/CollectLicenses.cmake
+set(PACKAGES [==[${shipped}]==])
+${content}")
 endfunction()
 
 # ------------------------------------------------------------------------------

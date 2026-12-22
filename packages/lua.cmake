@@ -45,5 +45,6 @@ olp_package(Lua VERSION ${LUA_VER}
   CATEGORY "Core & Language"
   URL https://github.com/OneLuaPro/lua
   DESCRIPTION "The Lua 5.5 programming language")
+olp_license_files(Lua LICENSE logo/LICENSE.txt)
 olp_doc(Lua PATH lua/contents.html
   LABEL "Lua Core Reference")

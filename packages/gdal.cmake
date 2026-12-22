@@ -138,3 +138,11 @@ olp_package(gdal VERSION ${GDAL_VER}
   TITLE "GDAL"
   URL https://github.com/OSGeo/gdal
   DESCRIPTION "Geospatial data formats")
+olp_license_files(gdal
+  LICENSE.TXT
+  ogr/ogrsf_frmts/flatgeobuf/LICENSE
+  ogr/ogrsf_frmts/flatgeobuf/flatbuffers/LICENSE
+  ogr/ogrsf_frmts/geojson/libjson/COPYING
+  ogr/ogrsf_frmts/pmtiles/pmtiles/LICENSE
+  port/LICENCE_minizip
+  third_party/fast_float/LICENSE-MIT)

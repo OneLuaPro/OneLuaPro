@@ -37,5 +37,10 @@ olp_package(sqlean VERSION ${SQLEAN_VER}
   CATEGORY "Database Interfaces"
   URL https://github.com/OneLuaPro/sqlean
   DESCRIPTION "Large set of SQLite extensions")
+olp_license_files(sqlean
+  LICENSE
+  src/regexp/pcre2/LICENSE
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/SQLite.txt"
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/xxHash.txt")
 olp_doc(sqlean PATH sqlean/sqlean.html
   LABEL "SQLite Database Interface Extras")

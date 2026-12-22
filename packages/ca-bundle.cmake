@@ -21,3 +21,5 @@ olp_package(ca-bundle VERSION ${CA_BUNDLE_DATE}
   TITLE "CA bundle"
   URL https://curl.se/docs/caextract.html
   DESCRIPTION "Mozilla root certificates")
+olp_license_files(ca-bundle
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/MPL-2.0.txt")

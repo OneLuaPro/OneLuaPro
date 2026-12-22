@@ -25,3 +25,4 @@ olp_package(zstd VERSION ${ZSTD_VER}
   KIND DEPENDENCY LICENSE "BSD-3-Clause OR GPL-2.0-only"
   URL https://github.com/facebook/zstd
   DESCRIPTION "Zstandard compression")
+olp_license_files(zstd LICENSE)

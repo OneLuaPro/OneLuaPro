@@ -35,5 +35,6 @@ olp_package(lua-openssl VERSION ${LUA_OPENSSL_VER}
   CATEGORY "Networking & Security"
   URL https://github.com/OneLuaPro/lua-openssl
   DESCRIPTION "Cryptography, certificates and TLS")
+olp_license_files(lua-openssl LICENSE deps/lua-compat/LICENSE)
 olp_doc(lua-openssl PATH lua-openssl/topics/readme.md.html
   LABEL "Cryptography & SSL/TLS Toolkit")

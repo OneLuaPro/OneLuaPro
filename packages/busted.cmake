@@ -24,5 +24,6 @@ olp_package(busted VERSION ${BUSTED_VER}
   CATEGORY "Software Engineering & Testing"
   URL https://github.com/OneLuaPro/busted
   DESCRIPTION "Unit testing framework")
+olp_license_files(busted LICENSE logo/LICENSE.txt)
 olp_doc(busted PATH busted/index.html
   LABEL "Unit Testing Framework")

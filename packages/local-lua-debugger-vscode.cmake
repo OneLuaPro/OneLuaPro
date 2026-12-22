@@ -22,3 +22,7 @@ olp_package(local-lua-debugger-vscode VERSION ${LOCAL_LUA_DEBUGGER_VSCODE_VER}
   TITLE "Local Lua Debugger"
   URL https://github.com/OneLuaPro/local-lua-debugger-vscode
   DESCRIPTION "VS Code: debugging")
+olp_license_files(local-lua-debugger-vscode
+  LICENSE
+  node_modules/@vscode/debug*/License.txt
+  node_modules/@vscode/debugadapter/thirdpartynotices.txt)
