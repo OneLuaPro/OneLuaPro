@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # ZeroBraneStudio
-set(ZEROBRANESTUDIO_VER "2.01-12-g14b97a19")
+set(ZEROBRANESTUDIO_VER "2.01-15-g24fc4fbf")
 ExternalProject_Add(ZeroBraneStudio
   PREFIX ${PROJECT_NAME}/ZeroBraneStudio
   GIT_REPOSITORY https://github.com/OneLuaPro/ZeroBraneStudio.git

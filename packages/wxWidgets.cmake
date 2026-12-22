@@ -3,7 +3,7 @@
 #
 # NOTICE: All compiler and linker flags are set inside wxWidgets
 #
-set(WXWIDGETS_VER "v3.2.11")
+set(WXWIDGETS_VER "v3.2.12")
 ExternalProject_Add(wxWidgets
   PREFIX ${PROJECT_NAME}/wxWidgets
   GIT_REPOSITORY https://github.com/wxWidgets/wxWidgets.git
