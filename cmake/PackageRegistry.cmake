@@ -5,6 +5,7 @@
 # and each of its Help Center cards separately. Help Center, license file and
 # project page all read this registry, so the data of a package is maintained
 # in one place. A package file that registers nothing stops the configure step.
+# How to add a package, step by step: docs/packages.md
 #
 #   olp_package(<name> VERSION <version>
 #               KIND <COMPONENT|DEPENDENCY|BUILD_TOOL>
