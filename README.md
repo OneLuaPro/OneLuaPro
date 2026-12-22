@@ -443,6 +443,10 @@ C:\Users\John Doe>
 
 Every package of the distribution is described by one file `packages/<name>.cmake`. See [docs/packages.md](docs/packages.md) for how to add, update and remove packages, how their license texts are collected and how to build only some of them.
 
+### Project Page
+
+The page https://github.com/OneLuaPro is generated from the registered packages with `cmake --build . --target profile`, see [docs/project-page.md](docs/project-page.md).
+
 ## License
 
 OneLuaPro itself is under the MIT license, see [LICENSE.txt](LICENSE.txt). The packages of the distribution have their own licenses. `LICENSE.txt` in the distribution, which the installers also show, lists them, and the original license texts are in `THIRD-PARTY-NOTICES.txt` and `share/licenses` there.

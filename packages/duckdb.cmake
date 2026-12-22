@@ -5,6 +5,11 @@ set(EXTRA_DUCKDB_DEFS
 # using SUPERBUILD_LIGHT_CXX_FLAGS from top-level CMake
 # using SUPERBUILD_LIGHT_C_FLAGS from top-level CMake
 set(DUCKDB_VER "v1.5.6")
+# Built-in extensions, also listed on the project page (NOTE in luasql.cmake)
+set(DUCKDB_EXTENSIONS core_functions parquet json postgres_scanner mysql_scanner
+  sqlite_scanner odbc_scanner httpfs excel fts aws azure vss spatial)
+# "|" separates list elements in CMAKE_ARGS, see LIST_SEPARATOR below
+list(JOIN DUCKDB_EXTENSIONS "|" DUCKDB_EXTENSIONS_ARG)
 ExternalProject_Add(duckdb
   PREFIX ${PROJECT_NAME}/duckdb
   GIT_REPOSITORY https://github.com/duckdb/duckdb.git
@@ -91,7 +96,7 @@ ExternalProject_Add(duckdb
   "-DCURL_LIBRARY=${ONELUAPRO_BUILDROOT}/lib/libcurl.lib"
   "-DZLIB_INCLUDE_DIR=${ONELUAPRO_BUILDROOT}/include"
   "-DZLIB_LIBRARY=${ONELUAPRO_BUILDROOT}/lib/zlibstatic.lib"
-  "-DBUILD_EXTENSIONS=core_functions|parquet|json|postgres_scanner|mysql_scanner|sqlite_scanner|odbc_scanner|httpfs|excel|fts|aws|azure|vss|spatial"
+  "-DBUILD_EXTENSIONS=${DUCKDB_EXTENSIONS_ARG}"
   
   "-G${CMAKE_GENERATOR}"
   # Compiler settings

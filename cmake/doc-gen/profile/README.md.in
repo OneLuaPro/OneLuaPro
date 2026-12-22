@@ -1,0 +1,104 @@
+# OneLuaPro
+
+[![Latest release](https://img.shields.io/github/v/release/OneLuaPro/OneLuaPro)](https://github.com/OneLuaPro/OneLuaPro/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt)
+
+**OneLuaPro** is a batteries-included Lua distribution for Windows: Lua 5.5 with more than @OLP_LIBRARY_COUNT@ curated libraries, IDE integration and complete offline documentation. Every executable and DLL is code-signed, and it is ready to use without a package manager or Internet access.
+
+## Why OneLuaPro
+
+- **Nothing to build or download:** every library on this page comes prebuilt for Windows, with all its DLLs and dependencies, tested together and ready to `require`. No compiler, no package manager, no hunting for missing DLLs.
+- **Code-signed:** binaries and installers are accepted by SmartScreen and corporate software policies.
+- **Fast:** built with the Intel oneAPI compiler, switching automatically to AVX, AVX2 or AVX-512 depending on the CPU.
+- **No admin rights needed:** install from ZIP or with the per-user installer; all documentation is available offline in the Help Center.
+- **Work in an IDE:** write, run and debug Lua in Visual Studio Code with the OneLuaPro extensions, or in the included ZeroBrane Studio right after installation; luacheck and LDoc check and document your code.
+- **Control instruments and Windows applications:** talk to measurement devices over Ethernet, GPIB, USB or serial ports, acquire data with NI-DAQmx, and drive Excel, Word or any other COM application, straight from a Lua script.
+
+## Quick Start
+
+Download the latest release from [GitHub Releases](https://github.com/OneLuaPro/OneLuaPro/releases/latest) and choose one of three packages:
+
+| Package       | Admin rights | Start menu and PATH | Best for                            |
+| ------------- | ------------ | ------------------- | ----------------------------------- |
+| MSI package   | required     | automatic           | company-wide or scripted deployment |
+| Setup (.exe)  | not required | automatic           | single user                         |
+| ZIP archive   | not required | set PATH manually   | portable use                        |
+
+With the ZIP archive, add the `bin` folder of the installation to `PATH`, e.g. `C:\Apps\OneLuaPro-<VERSION>-x64\bin`.
+
+<details>
+<summary>Unattended installation and removal with the MSI package</summary>
+
+Run from an elevated command prompt to avoid the User Account Control prompt:
+
+```cmd
+:: Install into C:\Program Files\OneLuaPro
+msiexec.exe /i OneLuaPro-<VERSION>-x64.msi /qb
+
+:: Install into C:\Apps\OneLuaPro
+msiexec.exe /i OneLuaPro-<VERSION>-x64.msi /qb INSTALL_ROOT="C:\Apps\OneLuaPro"
+
+:: Remove from the default installation path
+msiexec.exe /x OneLuaPro-<VERSION>-x64.msi /qb
+
+:: Remove from a custom installation path
+msiexec.exe /x OneLuaPro-<VERSION>-x64.msi /qb INSTALL_ROOT="C:\Apps\OneLuaPro"
+```
+
+</details>
+
+### Working in an IDE
+
+You do not need the command line: two IDEs are ready to use, both with code completion, run and step-by-step debugging.
+
+- **Visual Studio Code:** install the OneLuaPro extensions (Lua language server and Lua debugger) from the [VS Code Marketplace](https://marketplace.visualstudio.com/search?term=oneluapro&target=VSCode&category=All%20categories&sortBy=Relevance) or from `<INSTALL_PATH>\opt\vscode`. They are code-signed and pre-configured; they only expect `lua.exe` in `PATH`.
+- **ZeroBrane Studio** is also included and needs no setup. Start *Lua IDE - ZeroBrane Studio* from the Start menu, or with the ZIP archive `opt\ZeroBraneStudio\zbstudio.exe`.
+
+<p align="center">
+  <img src="./assets/olp-vscode-integration.png" alt="OneLuaPro in Visual Studio Code">
+</p>
+
+## System Requirements
+
+- Windows 7 SP1, 10 or 11, 64-bit.
+- A CPU with AVX: Intel Core 2nd generation or AMD FX (both 2011) or newer. Older CPUs stop with an "Illegal Instruction" error.
+
+## What's Inside
+
+Versions are shown as `v[Base]-[Commits]-[Hash]`: the stable base version, the number of changes since then, and the short hash of the exact source code. Missing a library? Tell us in the [Discussions](https://github.com/orgs/OneLuaPro/discussions).
+
+@OLP_COMPONENTS@
+
+### Dependencies
+
+The components above contain these libraries, built from source or linked in.
+
+<details>
+<summary>Show all dependencies</summary>
+
+@OLP_DEPENDENCIES@
+
+</details>
+
+SQLite itself is part of sqlean. Three packages need software that is not included and must be installed separately: luadaqmx the driver [NI-DAQmx](https://www.ni.com/en/support/downloads/drivers/download.ni-daq-mx.html), lua4882 the driver [NI-488.2](https://www.ni.com/en/support/downloads/drivers/download.ni-488-2.html), and luasql, only for Oracle databases, the [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html) (the table lists its SDK, which is only used for the build).
+
+### Licenses
+
+Most of these packages are under the MIT license. The others, grouped by license:
+
+@OLP_LICENSES@
+
+The original license texts of all packages are installed with OneLuaPro, in the file `THIRD-PARTY-NOTICES.txt` and in the folder `share\licenses`.
+
+## Help and Feedback
+
+- **Help Center:** all manuals are installed with OneLuaPro; open it from the Start menu or at `<INSTALL_PATH>\share\doc\index.html`.
+- **Questions and suggestions:** [Discussions](https://github.com/orgs/OneLuaPro/discussions)
+- **Bugs:** [Issues](https://github.com/OneLuaPro/OneLuaPro/issues)
+
+## Building from Source
+
+See the [OneLuaPro head repository](https://github.com/OneLuaPro/OneLuaPro).
+
+## License
+
+OneLuaPro itself is MIT-licensed. For the components see [Licenses](#licenses) above.

@@ -18,7 +18,7 @@ Every package is described by one file `packages/<name>.cmake`. The top-level `C
 
 1. It downloads, builds and installs the package with [`ExternalProject_Add`](https://cmake.org/cmake/help/latest/module/ExternalProject.html).
 2. It declares with `add_dependencies` which packages must be built before.
-3. It registers the package with `olp_package()`, its license files with `olp_license_files()` (only if needed) and its Help Center cards with `olp_doc()`. Help Center and license files are generated from this data.
+3. It registers the package with `olp_package()`, its license files with `olp_license_files()` (only if needed) and its Help Center cards with `olp_doc()`. Help Center, license files and [project page](project-page.md) are generated from this data.
 
 These folders exist in the build directory:
 
@@ -124,6 +124,7 @@ Every package file must register at least one package, otherwise the configure s
 | `URL` | Repository the package is built from, without `.git`. |
 | `DESCRIPTION` | A few words, at most 38 characters per line. |
 | `TITLE` | Name on the project page, only if it differs from the package name. |
+| `NOTE` | Optional paragraph below the table on the project page, only for a `COMPONENT` (luasql). |
 
 Each `olp_doc()` adds a card to the Help Center. `PATH` is relative to `share/doc` of the distribution, `LABEL` is the title of the card. A package can have several cards.
 

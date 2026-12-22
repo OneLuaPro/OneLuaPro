@@ -320,6 +320,18 @@ configure_file(cmake/doc-gen/hub.html.in
   @ONLY)
 
 # ------------------------------------------------------------------------------
+# Project page https://github.com/OneLuaPro, created on demand with
+#   cmake --build . --target profile
+# Must stay below finalize_install, which depends on all targets created before.
+set(OLP_PROFILE_DIR "" CACHE PATH
+  "Folder 'profile' in a clone of OneLuaPro/.github, the project page is copied to it")
+include(ProjectPage)
+olp_project_page(profile
+  TEMPLATE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cmake/doc-gen/profile"
+  OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/profile"
+  PUBLISH_DIR "${OLP_PROFILE_DIR}")
+
+# ------------------------------------------------------------------------------
 # NSIS Packager
 # https://cmake.org/cmake/help/latest/module/CPack.html
 

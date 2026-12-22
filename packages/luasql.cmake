@@ -21,13 +21,15 @@ ExternalProject_Add(luasql
   ${GENERATOR_ARGS}
 )
 add_dependencies(luasql lua sqlean mariadb-connector-c postgres-connector-c duckdb firebird luacom instantclient-sdk ldoc)
-# Package registration
+# Package registration. DUCKDB_EXTENSIONS is set in duckdb.cmake
+list(JOIN DUCKDB_EXTENSIONS "`, `" LUASQL_DUCKDB_EXTENSIONS)
 olp_package(luasql VERSION ${LUASQL_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Database Interfaces"
   URL https://github.com/OneLuaPro/luasql
   DESCRIPTION "ODBC, ADO, Oracle, MySQL/MariaDB,"
-    "PostgreSQL, SQLite, DuckDB, Firebird")
+    "PostgreSQL, SQLite, DuckDB, Firebird"
+  NOTE "The DuckDB driver of luasql has these DuckDB extensions built in, so they work without Internet access: `${LUASQL_DUCKDB_EXTENSIONS}`.")
 olp_license_files(luasql LICENSE AUTHORS)
 olp_doc(luasql PATH luasql/manual/01-introduction.md.html
   LABEL "Database Access for Lua")

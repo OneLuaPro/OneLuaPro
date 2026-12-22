@@ -10,7 +10,8 @@
 #   olp_package(<name> VERSION <version>
 #               KIND <COMPONENT|DEPENDENCY|BUILD_TOOL>
 #               [LICENSE <spdx-expression>] [CATEGORY <category>]
-#               [TITLE <title>] [URL <url>] [DESCRIPTION <line>...])
+#               [TITLE <title>] [URL <url>] [DESCRIPTION <line>...]
+#               [NOTE <text>])
 #
 #     <name>    Name of the package. It is the key for all other data of the
 #               package and must be unique and stable across releases. Packages
@@ -49,6 +50,9 @@
 #               OLP_DESCRIPTION_MAX characters, so that all tables fit the page.
 #               Required for COMPONENT and DEPENDENCY, not allowed for
 #               BUILD_TOOL.
+#     NOTE      Optional paragraph in Markdown, shown on the project page below
+#               the table with the package, for details that are too long for
+#               DESCRIPTION. Only allowed for COMPONENT.
 #
 #   olp_license_files(<package> <pattern>...)
 #
@@ -120,9 +124,10 @@
 # Errors (FATAL_ERROR): a package registered twice, a missing VERSION, a missing
 # or unknown KIND, a missing or malformed LICENSE, a missing or unknown
 # category, a missing or malformed URL, a missing or too long DESCRIPTION, a card
-# of an unregistered package or of a package without category, license files
-# of an unregistered package or a build tool or named twice, an absolute path of
-# a license file that does not exist, a shipped package without target.
+# of an unregistered package or of a package without category, a NOTE of a
+# package that is not a COMPONENT, license files of an unregistered package or a
+# build tool or named twice, an absolute path of a license file that does not
+# exist, a shipped package without target.
 #
 # With BUILD_ONLY only the selected package files are included, so only the
 # selected packages are registered.
@@ -163,7 +168,7 @@ endfunction()
 
 # ------------------------------------------------------------------------------
 function(olp_package name)
-  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY;TITLE;URL" "DESCRIPTION" ${ARGN})
+  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY;TITLE;URL;NOTE" "DESCRIPTION" ${ARGN})
   if(ARG_UNPARSED_ARGUMENTS)
     message(FATAL_ERROR "olp_package(${name}): unknown arguments: ${ARG_UNPARSED_ARGUMENTS}")
   endif()
@@ -233,6 +238,9 @@ function(olp_package name)
       endif()
     endforeach()
   endif()
+  if(NOT "${ARG_NOTE}" STREQUAL "" AND NOT ARG_KIND STREQUAL "COMPONENT")
+    message(FATAL_ERROR "olp_package(${name}): NOTE is only allowed for a COMPONENT")
+  endif()
   if("${ARG_TITLE}" STREQUAL "")
     set(ARG_TITLE "${name}")
   endif()
@@ -251,6 +259,7 @@ function(olp_package name)
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_TITLE "${ARG_TITLE}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_URL "${ARG_URL}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_DESCRIPTION "${ARG_DESCRIPTION}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_NOTE "${ARG_NOTE}")
 endfunction()
 
 # ------------------------------------------------------------------------------
