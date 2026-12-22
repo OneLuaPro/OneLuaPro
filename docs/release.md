@@ -46,12 +46,18 @@ Always build a release in a new, empty build directory, so that nothing from ear
    OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\win-dependency-check.lua OneLuaPro-5.5.1.1-x64
    ```
 
-2. Install the setup program and the MSI one after the other. After each, in a new command prompt:
+2. Send a packet of data through the modules, see [roundtrip.md](roundtrip.md). The script must end with `0 failed`:
+
+   ```cmd
+   OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\roundtrip.lua
+   ```
+
+3. Install the setup program and the MSI one after the other. After each, in a new command prompt:
    - `lua -v` shows the right version.
    - DistroCheck in the Start menu reports no differences.
    - The Help Center in the Start menu opens, and its version is right.
    - The uninstaller removes the program and its entry in `PATH`.
-3. Unpack the ZIP archive and start `bin\lua.exe` and DistroCheck.
+4. Unpack the ZIP archive and start `bin\lua.exe` and DistroCheck.
 
 If something has to be changed, commit it and start again with step 2.
 
