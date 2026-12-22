@@ -17,6 +17,7 @@ olp_package(cliargs VERSION ${CLIARGS_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Development Tools"
   URL https://github.com/OneLuaPro/lua_cliargs
+  REQUIRE cliargs
   DESCRIPTION "Command-line argument parsing")
 olp_doc(cliargs PATH cliargs/README.html
   LABEL "Command-Line Argument Parsing")

@@ -23,7 +23,8 @@ olp_package(luadaqmx VERSION ${LUADAQMX_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/luadaqmx
-  DESCRIPTION "Data acquisition via NI-DAQmx")
+  REQUIRE luadaqmx
+  DESCRIPTION "Digital I/O via NI-DAQmx")
 # licenses/NI-DAQmx.txt: copyright notice that the license of NI-DAQmx asks for.
 olp_license_files(luadaqmx
   LICENSE

@@ -23,6 +23,7 @@ olp_package(LPeg VERSION ${LPEG_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/LPeg
+  REQUIRE lpeg re
   DESCRIPTION "Parsing Expression Grammars")
 olp_doc(LPeg PATH lpeg/index.html
   LABEL "Parsing Expression Grammars")

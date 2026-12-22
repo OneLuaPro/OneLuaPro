@@ -56,6 +56,7 @@ olp_package(wxLua VERSION ${WXLUA_VER}
   KIND COMPONENT LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
   CATEGORY "GUI Development"
   URL https://github.com/OneLuaPro/wxlua
+  REQUIRE wx
   DESCRIPTION "Native Windows GUIs with wxWidgets")
 olp_license_files(wxLua wxLua/docs/licence.txt)
 olp_doc(wxLua PATH wxLua/wxlua.html

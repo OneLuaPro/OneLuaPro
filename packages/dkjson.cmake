@@ -23,6 +23,7 @@ olp_package(dkjson VERSION ${DKJSON_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/dkjson
+  REQUIRE dkjson
   DESCRIPTION "JSON in pure Lua")
 olp_doc(dkjson PATH dkjson/dkjson.html
   LABEL "Pure Lua JSON Library")

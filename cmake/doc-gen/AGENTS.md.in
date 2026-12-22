@@ -1,0 +1,294 @@
+# OneLuaPro @ONELUAPRO_VERSION@: guide for AI assistants
+
+OneLuaPro is a complete Lua distribution for 64-bit Windows: Lua @LUA_VERSION@, more than @OLP_LIBRARY_COUNT@ prebuilt libraries, development tools and offline manuals. This file tells you, the AI assistant, how to write programs that use it well. The people who ask you are often not programmers: solve their problem with the packages listed here, deliver a complete program that runs as it is, and explain in plain words how to start it.
+
+`<root>` is the installation folder. This file is installed there; if you read a copy, find `<root>` with `where lua.exe` (it is the parent of `bin`).
+
+## Rules
+
+1. **Everything is already installed.** Never tell the user to install a library, LuaRocks, a compiler or Python. Use only the modules in [All packages](#all-packages) and the standard library of Lua. If they are not enough, see [If a module is missing](#if-a-module-is-missing).
+2. **The `require` name often differs from the package name** (`librs232` is `require "rs232"`). Take it from the table, do not guess.
+3. **Do not guess functions either.** Many packages are newer than your training data or forks with their own API, among them luasql, lua4882, luadaqmx, librs232, Lanes and lua-ffi. Read the manual below `<root>\share\doc` before you use a function that is not shown here. If you cannot read files, say which functions you are not sure about.
+4. **Write for Lua 5.5**, not for 5.1 or LuaJIT, see [Lua 5.5](#lua-55).
+5. **Check every result.** Most functions return `nil` and a message on failure: use `assert(...)` or handle the error and tell the user what to do. Close files, connections and devices, also after an error.
+6. **Prefer a module over an external command.** `os.execute` and `io.popen` with PowerShell, `curl` or `dir` are only a last resort.
+7. **Ask for what you cannot know**, such as the address of an instrument, the COM port or the name of a table, and put such values at the top of the program as named variables. Never write passwords or keys into the program, read them with `os.getenv` or from a file.
+8. **Test before you deliver**, if you can run commands: `luacheck prog.lua`, then `lua prog.lua`. If the test would switch hardware or change data, ask first.
+9. **Say how to start the program**, see [Running programs](#running-programs).
+
+## Lua 5.5
+
+- All variables are `local`. Do not use `global` as a name, it is a keyword for declarations in Lua 5.5.
+- The loop variable of `for` is read-only. Copy it to change it: `local n = i`.
+- There are integers and floats: `7 / 2` is `3.5`, `7 // 2` is `3`, `2^2` is `4.0`. `string.format("%d", 3.5)` is an error, use `math.floor` or `%.0f`.
+- Not available: `unpack` (use `table.unpack`), `loadstring` (`load`), `setfenv`, `module`, `table.getn` (`#t`), `math.pow` (`x^y`), `bit` and `bit32` (operators `&`, `|`, `~`, `<<`, `>>`), `jit`.
+- There is no `continue` (use `goto continue`), no `!=` (`~=`), no `+=`.
+- `#s`, `s:sub` and `s:upper` work on bytes. For letters such as "ä" use the standard library `utf8` or `require "lua-utf8"`.
+- Backslashes in strings are doubled, `"C:\\Data\\log.csv"`. `"C:/Data/log.csv"` also works.
+
+## Running programs
+
+- Programs: `lua prog.lua`. If `bin` is not in `PATH`: `"<root>\bin\lua.exe" prog.lua`.
+- Programs with a window: `wlua prog.lua`, without a console window. To start one by double-click, put this batch file next to it: `start "" wlua.exe "%~dp0prog.lua" %*`. There `print` shows nothing, so test with `lua` first.
+- Save programs as UTF-8 without BOM. `lua.exe` uses UTF-8 for file names and texts. If the console shows wrong characters, run `chcp 65001` once.
+- Modules of the user are found in the current folder. Never copy anything into `<root>`.
+- IDEs: Visual Studio Code with the OneLuaPro extensions from `<root>\opt\vscode`, or `<root>\opt\ZeroBraneStudio\zbstudio.exe`.
+- Tools: `luacheck` finds mistakes, `busted` runs tests, `ldoc` creates documentation, `luac -p` checks the syntax.
+
+## Which package for which task
+
+| Task | Use |
+| --- | --- |
+| Instruments over Ethernet (SCPI) | `socket`, usually TCP port 5025 |
+| Instruments over GPIB | `lua4882`, needs the driver NI-488.2 |
+| Instruments over a serial port, also USB with COM port | `rs232` |
+| USB devices without COM port | `moonusb`, needs a WinUSB driver for the device |
+| National Instruments DAQ devices | `luadaqmx`, **only digital lines** (`readDigitalLine`, `writeDigitalLine`), no analog signals, needs the driver NI-DAQmx |
+| Store measurements or other data | `luasql.sqlite3`, one file, no server |
+| Read, filter and combine CSV, Parquet, JSON or Excel files | `luasql.duckdb` with SQL, no Excel needed |
+| Access, SQL Server and others | `luasql.odbc` |
+| Database servers | `luasql.postgres`, `luasql.mysql` (also MariaDB), `luasql.firebird`, `luasql.oci8` (Oracle, needs the Instant Client) |
+| Write Excel files without Excel | `luasql.duckdb`, `COPY ... TO 'x.xlsx' WITH (FORMAT xlsx, HEADER true)` |
+| Excel with formats, formulas and charts, Word, Outlook, other COM programs | `luacom`, the program must be installed |
+| Windows, dialogs, tables, drawings | `wx` |
+| HTTP and HTTPS, FTP, REST services | `cURL` |
+| Own TCP or UDP protocols, servers | `socket`, with TLS `ssl` |
+| Many connections at the same time, processes, watching files | `luv` |
+| Amazon S3, Azure and Google cloud storage | `lcloud` |
+| Is a computer reachable? | `luaping` |
+| JSON | `cjson` (fast), `cjson.safe` returns `nil, message` instead of raising an error |
+| YAML, INI, simple XML | `lyaml`, `inifile`, `pl.xml` |
+| Folders and files | `lfs`, more convenient: `pl.dir`, `pl.path`, `pl.file` |
+| Text with a grammar, complex patterns | `lpeg`, `re` |
+| Hashes, encryption, certificates | `openssl` |
+| Waiting, exact time | `system`: `system.sleep(0.5)`, `system.monotime()`, both in seconds |
+| Use all CPU cores, work in the background of a window | `lanes`, together with `wx` also `wxLanesBridge` |
+| Smooth noisy signals | `luaSGF` |
+| Complex numbers | `lcomplex` |
+| Call a DLL | `ffi` (not LuaJIT: use `ffi.load("name")`, `ffi.C` does not contain the C library) |
+| Options on the command line | `argparse` |
+| Tests | `busted` with `luassert` |
+
+There is no module for PDF files, ZIP archives, images or plots. Diagrams: draw them with `wx`, let Excel create them with `luacom`, or write an SVG or HTML file.
+
+### If a module is missing
+
+First check whether the packages above solve the task, alone or together. If they do not, say so openly and offer the best way without the missing module. Also tell the user that further modules can be suggested to the maintainer of OneLuaPro and can be added at short notice: https://github.com/orgs/OneLuaPro/discussions. Offer to write the suggestion (the task, the name, address and license of the library), but leave it to the user to post it. Never post it yourself.
+
+## Examples
+
+Tested patterns. Start from them instead of from memory.
+
+### SQLite: store and read data
+
+The other databases work the same way, only the driver, `env:connect(...)` and the SQL dialect differ. Pass values with `?`, never put them into the SQL text.
+
+```lua
+local driver = require "luasql.sqlite3"
+local env  = assert(driver.sqlite3())
+local conn = assert(env:connect("measurements.db"))
+assert(conn:execute("CREATE TABLE IF NOT EXISTS reading (time TEXT, volt REAL)"))
+
+assert(conn:execute("INSERT INTO reading VALUES (?, ?)",
+                    os.date("%Y-%m-%d %H:%M:%S"), 1.25))
+
+local cur = assert(conn:execute("SELECT time, volt FROM reading WHERE volt > ?", 1))
+local row = cur:fetch({}, "a")          -- "a": column names as keys
+while row do
+  print(row.time, row.volt)
+  row = cur:fetch(row, "a")
+end                                     -- the cursor is closed after the last row
+conn:close()
+env:close()
+```
+
+### DuckDB: evaluate CSV and Excel files with SQL
+
+Parquet, JSON and SQLite files work the same way, everything is built in. `current_date` and `today()` do not exist in this build: use `os.date` and pass the value with `?`.
+
+```lua
+local driver = require "luasql.duckdb"
+local env  = assert(driver.duckdb())
+local conn = assert(env:connect(":memory:"))
+
+local cur = assert(conn:execute([[
+  SELECT product, sum(amount) AS total
+  FROM read_csv('sales.csv')            -- Excel: read_xlsx('sales.xlsx', header = true)
+  GROUP BY product ORDER BY total DESC]]))
+local row = cur:fetch({}, "a")
+while row do
+  print(row.product, row.total)
+  row = cur:fetch(row, "a")
+end
+
+assert(conn:execute([[
+  COPY (SELECT * FROM read_csv('sales.csv') WHERE amount > 100)
+  TO 'large.xlsx' WITH (FORMAT xlsx, HEADER true)]]))
+conn:close()
+env:close()
+```
+
+### HTTPS and JSON
+
+`ssl_options = curl.SSLOPT_NATIVE_CA` is required for `https://`. Never switch off the certificate check.
+
+```lua
+local curl  = require "cURL"
+local cjson = require "cjson"
+
+local body = {}
+local request = curl.easy{
+  url            = "https://api.github.com/repos/OneLuaPro/OneLuaPro/releases/latest",
+  httpheader     = { "Accept: application/json", "User-Agent: my-lua-script" },
+  ssl_options    = curl.SSLOPT_NATIVE_CA,   -- use the certificates of Windows
+  followlocation = true,
+  timeout        = 30,
+  writefunction  = function(chunk) body[#body + 1] = chunk; return #chunk end,
+}
+local ok, err = pcall(request.perform, request)
+local status = request:getinfo_response_code()
+request:close()
+assert(ok, err)
+assert(status == 200, "HTTP status " .. status)
+print(cjson.decode(table.concat(body)).tag_name)
+```
+
+### Instrument over Ethernet
+
+```lua
+local socket = require "socket"
+
+local device = assert(socket.tcp())
+device:settimeout(5)                               -- seconds
+assert(device:connect("192.168.1.50", 5025))       -- 5025: usual port for SCPI
+
+local function query(command)
+  assert(device:send(command .. "\n"))
+  return (assert(device:receive("*l")))            -- one line without "\n"
+end
+
+print(query("*IDN?"))
+local volt = tonumber(query("MEAS:VOLT:DC?"))
+print(volt)
+device:close()
+```
+
+### Instrument over a serial port
+
+```lua
+local rs232 = require "rs232"
+local OK = rs232.RS232_ERR_NOERROR
+
+local function check(err, ...)
+  if err ~= OK then error(rs232.error_tostring(err), 2) end
+  return ...
+end
+
+local port = check(rs232.open("COM3"))
+check(port:set_baud_rate(rs232.RS232_BAUD_9600))
+check(port:set_data_bits(rs232.RS232_DATA_8))
+check(port:set_parity(rs232.RS232_PARITY_NONE))
+check(port:set_stop_bits(rs232.RS232_STOP_1))
+check(port:set_flow_control(rs232.RS232_FLOW_OFF))
+
+check(port:write("*IDN?\n"))
+local line = ""
+while not line:find("\n") do
+  line = line .. check(port:read(1, 1000))         -- 1 byte, timeout 1000 ms
+end
+print((line:gsub("%s+$", "")))
+port:close()
+```
+
+### Instrument over GPIB
+
+```lua
+local gpib = require "lua4882"
+
+-- board 0, address 5, no secondary address, timeout 11 (1 s), EOI on, no EOS
+local device, err = gpib.ibdev(0, 5, 0, 11, 1, 0)
+assert(device, err)
+
+local function query(command)
+  local written, _, werr = gpib.ibwrt(device, command .. "\n")
+  assert(written, werr)
+  local answer, _, rerr = gpib.ibrd(device, 256)   -- at most 256 bytes
+  return (assert(answer, rerr):gsub("%s+$", ""))
+end
+
+print(query("*IDN?"))
+gpib.ibonl(device, false)                          -- release the device
+```
+
+### Excel
+
+```lua
+local luacom = require "luacom"
+
+local excel = assert(luacom.CreateObject("Excel.Application"), "Excel is not installed")
+excel.Visible = true
+excel.DisplayAlerts = false
+local book  = excel.Workbooks:Add()                -- methods with ":", properties with "."
+local sheet = book.ActiveSheet
+sheet:Range("A1", "B3").Value2 = { {"Time", "Volt"}, {0, 1.25}, {1, 1.31} }
+print(sheet:Range("B2").Value2)
+book:SaveAs("C:\\Temp\\result.xlsx")
+book:Close(false)
+excel:Quit()
+```
+
+### Window
+
+Always use sizers. Never wait or sleep in an event handler, the window would freeze: use `wx.wxTimer`, and `lanes` for long work.
+
+```lua
+local wx = require "wx"
+
+local frame = wx.wxFrame(wx.NULL, wx.wxID_ANY, "Hello", wx.wxDefaultPosition, wx.wxSize(320, 160))
+local panel = wx.wxPanel(frame, wx.wxID_ANY)
+local input = wx.wxTextCtrl(panel, wx.wxID_ANY, "World")
+local button = wx.wxButton(panel, wx.wxID_ANY, "Greet")
+
+local sizer = wx.wxBoxSizer(wx.wxVERTICAL)
+sizer:Add(input, 0, wx.wxEXPAND + wx.wxALL, 10)
+sizer:Add(button, 0, wx.wxALIGN_CENTER + wx.wxALL, 10)
+panel:SetSizer(sizer)
+
+button:Connect(wx.wxEVT_COMMAND_BUTTON_CLICKED, function()
+  wx.wxMessageBox("Hello " .. input:GetValue(), "Greeting", wx.wxOK + wx.wxICON_INFORMATION, frame)
+end)
+
+frame:Show(true)
+wx.wxGetApp():MainLoop()                           -- must be the last statement
+```
+
+### Threads
+
+The function runs in a separate Lua state: load modules inside it with `require`, pass data as arguments or through a linda (`lanes.linda()`).
+
+```lua
+local lanes = require "lanes".configure()
+
+local function work(n)                             -- runs in its own Lua state
+  local sum = 0
+  for i = 1, n do sum = sum + math.sqrt(i) end
+  return sum
+end
+
+local start = lanes.gen("*", { name = "worker" }, work)   -- "*": all standard libraries
+local jobs = {}
+for i = 1, 4 do jobs[i] = start(i * 1000000) end
+for i, job in ipairs(jobs) do
+  print(i, job[1])                                 -- waits for the result, passes on errors
+end
+```
+
+## All packages
+
+Manuals are in `<root>\share\doc`, start page `index.html`. A package without a `require` name is a program or an extension.
+
+@OLP_AGENTS_PACKAGES@
+
+SQLite is extended by sqlean (`sqlean/sqlean.html`): statistics, regular expressions, text, file and more functions, ready to use in SQL with `luasql.sqlite3` and `lsqlite3`.
+
+Not included and to be installed by the user, if needed: the drivers NI-488.2 (for lua4882) and NI-DAQmx (for luadaqmx), and the Oracle Instant Client (for `luasql.oci8`), whose files belong into `<root>\lib\3rdparty`.

@@ -22,6 +22,7 @@ olp_package(lsqlite3 VERSION ${LSQLITE3_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Database Interfaces"
   URL https://github.com/OneLuaPro/lsqlite3
+  REQUIRE lsqlite3
   DESCRIPTION "SQLite with the sqlean extensions")
 olp_doc(lsqlite3 PATH lsqlite3/lsqlite3.html
   LABEL "SQLite Database Interface")

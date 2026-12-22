@@ -22,6 +22,7 @@
         <li>Click a <strong>tile</strong> to open the specific documentation in a <strong>new browser tab</strong> (maintaining its original historical style).</li>
         <li>Click the <strong>folder icon (📁)</strong> to copy the installation path. Use it to <code>cd</code> in your terminal or paste it into the file manager's address bar.</li>
         <li>Individual module folders may contain additional <strong>examples or test benches</strong>.</li>
+        <li><strong>Let an AI assistant write your program:</strong> copy the file <code>AGENTS.md</code> from the installation folder into your project folder, or attach it to your chat, and describe your problem. It tells the AI which libraries are installed and how to use them.</li>
       </ul>
       <p class="version-info">
 	Package version numbers follow the <code>v[Base]-[Commits]-[Hash]</code> format: 

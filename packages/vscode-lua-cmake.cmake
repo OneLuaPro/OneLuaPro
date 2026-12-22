@@ -28,6 +28,7 @@ olp_package(vscode-lua-cmake VERSION ${VSCODE_LUA_CMAKE_VER}
   CATEGORY "Development Tools"
   TITLE "Lua Language Server"
   URL https://github.com/OneLuaPro/vscode-lua-cmake
+  REQUIRE NONE
   DESCRIPTION "VS Code: completion, diagnostics")
 olp_license_files(vscode-lua-cmake
   LICENSE

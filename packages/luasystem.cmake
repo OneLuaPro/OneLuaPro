@@ -22,6 +22,7 @@ olp_package(luasystem VERSION ${LUASYSTEM_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language"
   URL https://github.com/OneLuaPro/luasystem
+  REQUIRE system
   DESCRIPTION "Platform-independent system calls")
 olp_doc(luasystem PATH luasystem/api/index.html
   LABEL "System Discovery & Time")

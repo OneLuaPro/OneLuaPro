@@ -23,6 +23,7 @@ olp_package(moonusb VERSION ${MOONUSB_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/moonusb
+  REQUIRE moonusb
   DESCRIPTION "USB devices via libusb")
 olp_license_files(moonusb LICENSE thirdparty/*-license)
 olp_doc(moonusb PATH moonusb/index.html

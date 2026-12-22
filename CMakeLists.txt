@@ -319,6 +319,11 @@ configure_file(cmake/doc-gen/hub.html.in
   "${ONELUAPRO_PREFIX}/share/doc/index.html"
   @ONLY)
 
+# Guide for AI assistants
+include(AgentsFile)
+olp_agents_file("${ONELUAPRO_PREFIX}/AGENTS.md"
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/doc-gen/AGENTS.md.in")
+
 # ------------------------------------------------------------------------------
 # Project page https://github.com/OneLuaPro, created on demand with
 #   cmake --build . --target profile

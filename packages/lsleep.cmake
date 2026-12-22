@@ -23,6 +23,7 @@ olp_package(lsleep VERSION ${LSLEEP_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language"
   URL https://github.com/OneLuaPro/lsleep
+  REQUIRE lsleep
   DESCRIPTION "`sleep()` and `usleep()` for Lua")
 olp_doc(lsleep PATH lsleep/topics/readme.md.html
   LABEL "High Resolution Sleep")

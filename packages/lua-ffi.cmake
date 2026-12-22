@@ -24,6 +24,7 @@ olp_package(lua-ffi VERSION ${LUA_FFI_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/lua-ffi
+  REQUIRE ffi
   DESCRIPTION "Call C functions without writing C")
 olp_doc(lua-ffi PATH lua-ffi/USAGE.html
   LABEL "C Foreign Function Interface")

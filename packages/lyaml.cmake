@@ -23,6 +23,7 @@ olp_package(lyaml VERSION ${LYAML_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/lyaml
+  REQUIRE lyaml
   DESCRIPTION "YAML encoding and parsing")
 olp_license_files(lyaml LICENSE AUTHORS)
 olp_doc(lyaml PATH lyaml/api/index.html

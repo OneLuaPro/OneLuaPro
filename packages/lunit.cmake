@@ -23,6 +23,7 @@ olp_package(lunit VERSION ${LUNIT_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing"
   URL https://github.com/OneLuaPro/lunit
+  REQUIRE lunit
   DESCRIPTION "Unit testing")
 olp_doc(lunit PATH lunit/README.html
   LABEL "Unit Testing Framework")

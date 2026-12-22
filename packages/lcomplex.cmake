@@ -23,6 +23,7 @@ olp_package(lcomplex VERSION ${LCOMPLEX_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/lcomplex
+  REQUIRE lcomplex
   DESCRIPTION "Complex numbers")
 olp_doc(lcomplex PATH lcomplex/lcomplex.html
   LABEL "Complex Number Arithmetic")

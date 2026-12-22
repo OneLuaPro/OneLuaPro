@@ -23,6 +23,7 @@ olp_package(librs232 VERSION ${LIBRS232_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/librs232
+  REQUIRE rs232
   DESCRIPTION "Serial ports (RS-232)")
 olp_doc(librs232 PATH librs232/librs232.html
   LABEL "Serial Communication (RS-232)")

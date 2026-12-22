@@ -23,6 +23,7 @@ olp_package(lua4882 VERSION ${LUA4882_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/lua4882
+  REQUIRE lua4882
   DESCRIPTION "GPIB instruments via NI-488.2")
 # licenses/NI-488.2.txt: copyright notice that the license of NI-488.2 asks for.
 olp_license_files(lua4882

@@ -24,6 +24,7 @@ olp_package(wxLanesBridge VERSION ${WXLANESBRIDGE_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "GUI Development"
   URL https://github.com/OneLuaPro/wxLanesBridge
+  REQUIRE wxLanesBridge
   DESCRIPTION "GUI updates from Lanes threads")
 olp_doc(wxLanesBridge PATH wxLanesBridge/topics/readme.md.html
   LABEL "GUI & Multi-Threading Bridge")

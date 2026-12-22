@@ -18,7 +18,7 @@ Every package is described by one file `packages/<name>.cmake`. The top-level `C
 
 1. It downloads, builds and installs the package with [`ExternalProject_Add`](https://cmake.org/cmake/help/latest/module/ExternalProject.html).
 2. It declares with `add_dependencies` which packages must be built before.
-3. It registers the package with `olp_package()`, its license files with `olp_license_files()` (only if needed) and its Help Center cards with `olp_doc()`. Help Center, license files and [project page](project-page.md) are generated from this data.
+3. It registers the package with `olp_package()`, its license files with `olp_license_files()` (only if needed) and its Help Center cards with `olp_doc()`. Help Center, license files, [project page](project-page.md) and [`AGENTS.md`](agents-file.md) are generated from this data.
 
 These folders exist in the build directory:
 
@@ -64,6 +64,7 @@ olp_package(mymodule VERSION ${MYMODULE_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/mymodule
+  REQUIRE mymodule
   DESCRIPTION "What the module is for")
 olp_doc(mymodule PATH mymodule/index.html
   LABEL "Title of the Help Center Card")
@@ -125,6 +126,7 @@ Every package file must register at least one package, otherwise the configure s
 | `DESCRIPTION` | A few words, at most 38 characters per line. |
 | `TITLE` | Name on the project page, only if it differs from the package name. |
 | `NOTE` | Optional paragraph below the table on the project page, only for a `COMPONENT` (luasql). |
+| `REQUIRE` | Names for `require`, the main module first, or `NONE` for programs and extensions. Required for a `COMPONENT`, listed in [`AGENTS.md`](agents-file.md). |
 
 Each `olp_doc()` adds a card to the Help Center. `PATH` is relative to `share/doc` of the distribution, `LABEL` is the title of the card. A package can have several cards.
 
@@ -212,5 +214,6 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 - [ ] `cmake .` ends without error and `Registered packages` shows the expected numbers.
 - [ ] `cmake --build .` ends with `errorlevel` 0.
 - [ ] `share/licenses/<package>` contains all texts that apply.
-- [ ] A Lua module can be loaded with `require`, and its Help Center card opens the right page.
+- [ ] A Lua module can be loaded with the names in `REQUIRE`, and its Help Center card opens the right page.
+- [ ] `AGENTS.md` names the package in its task list, if it opens up a new kind of task.
 - [ ] `lua tests\win-dependency-check.lua <distribution folder>` reports no new external DLL.

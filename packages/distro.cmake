@@ -29,6 +29,7 @@ olp_package(distro VERSION ${DISTRO_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Maintenance & System"
   URL https://github.com/OneLuaPro/distro
+  REQUIRE distro
   DESCRIPTION "Distribution info and integrity check")
 olp_license_files(distro LICENSE DistroCheck/assets/LICENSE.txt)
 olp_doc(distro PATH distro/README.html

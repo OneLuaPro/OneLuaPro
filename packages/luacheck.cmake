@@ -23,6 +23,7 @@ olp_package(luacheck VERSION ${LUACHECK_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Development Tools"
   URL https://github.com/OneLuaPro/luacheck
+  REQUIRE NONE
   DESCRIPTION "Static analyzer and linter")
 olp_license_files(luacheck
   LICENSE

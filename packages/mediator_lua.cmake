@@ -23,6 +23,7 @@ olp_package(mediator VERSION ${MEDIATOR_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing"
   URL https://github.com/OneLuaPro/mediator_lua
+  REQUIRE mediator
   DESCRIPTION "Publish/subscribe event mediator")
 olp_doc(mediator PATH mediator/README.html
   LABEL "Publisher/Subscriber Event Aggregator")

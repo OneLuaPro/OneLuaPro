@@ -109,6 +109,10 @@ C:\Users\John Doe>
 
 Every package of the distribution is described by one file `packages/<name>.cmake`. See [docs/packages.md](docs/packages.md) for how to add, update and remove packages, how their license texts are collected and how to build only some of them.
 
+### Guide for AI Assistants
+
+The distribution contains the file `AGENTS.md`, which tells AI assistants how to write programs for OneLuaPro. It is generated from the registered packages, see [docs/agents-file.md](docs/agents-file.md).
+
 ### Project Page
 
 The page https://github.com/OneLuaPro is generated from the registered packages with `cmake --build . --target profile`, see [docs/project-page.md](docs/project-page.md).

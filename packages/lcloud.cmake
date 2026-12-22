@@ -25,6 +25,7 @@ olp_package(lcloud VERSION ${LCLOUD_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Networking & Security"
   URL https://github.com/OneLuaPro/lcloud
+  REQUIRE lcloud
   DESCRIPTION "Cloud storage: S3, Azure, Google")
 olp_doc(lcloud PATH lcloud/index.html
   LABEL "Cloud Storage Access")

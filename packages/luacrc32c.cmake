@@ -23,6 +23,7 @@ olp_package(luacrc32c VERSION ${LUACRC32C_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Data Processing & Formats"
   URL https://github.com/OneLuaPro/luacrc32c
+  REQUIRE luacrc32c
   DESCRIPTION "Fast CRC-32C checksums")
 olp_doc(luacrc32c PATH luacrc32c/luacrc32c.html
   LABEL "Hardware-Accelerated CRC32C")

@@ -11,7 +11,7 @@
 #               KIND <COMPONENT|DEPENDENCY|BUILD_TOOL>
 #               [LICENSE <spdx-expression>] [CATEGORY <category>]
 #               [TITLE <title>] [URL <url>] [DESCRIPTION <line>...]
-#               [NOTE <text>])
+#               [NOTE <text>] [REQUIRE <module>...|NONE])
 #
 #     <name>    Name of the package. It is the key for all other data of the
 #               package and must be unique and stable across releases. Packages
@@ -53,6 +53,11 @@
 #     NOTE      Optional paragraph in Markdown, shown on the project page below
 #               the table with the package, for details that are too long for
 #               DESCRIPTION. Only allowed for COMPONENT.
+#     REQUIRE   Names for require(), the main module first, or NONE for programs
+#               and extensions. Submodules are only named if a user needs them
+#               often. Names that depend on the use are written like
+#               "luasql.<driver>". Listed in AGENTS.md (cmake/AgentsFile.cmake).
+#               Required for COMPONENT, not allowed for other packages.
 #
 #   olp_license_files(<package> <pattern>...)
 #
@@ -112,6 +117,7 @@
 #     KIND COMPONENT LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
 #     CATEGORY "GUI Development"
 #     URL https://github.com/OneLuaPro/wxlua
+#     REQUIRE wx
 #     DESCRIPTION "Native Windows GUIs with wxWidgets")
 #   olp_doc(wxLua PATH wxLua/wxlua.html    LABEL "wxLua User Manual")
 #   olp_doc(wxLua PATH wxLua/wxluaref.html LABEL "wxLua API Reference")
@@ -125,7 +131,8 @@
 # or unknown KIND, a missing or malformed LICENSE, a missing or unknown
 # category, a missing or malformed URL, a missing or too long DESCRIPTION, a card
 # of an unregistered package or of a package without category, a NOTE of a
-# package that is not a COMPONENT, license files of an unregistered package or a
+# package that is not a COMPONENT, a COMPONENT without REQUIRE or REQUIRE of any
+# other package, a malformed module name, license files of an unregistered package or a
 # build tool or named twice, an absolute path of a license file that does not
 # exist, a shipped package without target.
 #
@@ -168,7 +175,7 @@ endfunction()
 
 # ------------------------------------------------------------------------------
 function(olp_package name)
-  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY;TITLE;URL;NOTE" "DESCRIPTION" ${ARGN})
+  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY;TITLE;URL;NOTE" "DESCRIPTION;REQUIRE" ${ARGN})
   if(ARG_UNPARSED_ARGUMENTS)
     message(FATAL_ERROR "olp_package(${name}): unknown arguments: ${ARG_UNPARSED_ARGUMENTS}")
   endif()
@@ -241,6 +248,23 @@ function(olp_package name)
   if(NOT "${ARG_NOTE}" STREQUAL "" AND NOT ARG_KIND STREQUAL "COMPONENT")
     message(FATAL_ERROR "olp_package(${name}): NOTE is only allowed for a COMPONENT")
   endif()
+  if(ARG_KIND STREQUAL "COMPONENT")
+    if("${ARG_REQUIRE}" STREQUAL "")
+      message(FATAL_ERROR "olp_package(${name}): REQUIRE is missing, give the "
+              "names for require() or NONE")
+    elseif("${ARG_REQUIRE}" STREQUAL "NONE")
+      set(ARG_REQUIRE "")
+    endif()
+    foreach(module IN LISTS ARG_REQUIRE)
+      if(NOT "${module}" MATCHES "^[A-Za-z0-9_.<>-]+$" OR module STREQUAL "NONE")
+        message(FATAL_ERROR "olp_package(${name}): '${module}' in REQUIRE is not "
+                "a module name")
+      endif()
+    endforeach()
+  elseif(NOT "${ARG_REQUIRE}" STREQUAL "")
+    message(FATAL_ERROR "olp_package(${name}): REQUIRE is only allowed for a "
+            "COMPONENT")
+  endif()
   if("${ARG_TITLE}" STREQUAL "")
     set(ARG_TITLE "${name}")
   endif()
@@ -260,6 +284,7 @@ function(olp_package name)
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_URL "${ARG_URL}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_DESCRIPTION "${ARG_DESCRIPTION}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_NOTE "${ARG_NOTE}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_REQUIRE "${ARG_REQUIRE}")
 endfunction()
 
 # ------------------------------------------------------------------------------
@@ -338,6 +363,27 @@ function(_olp_shipped_packages var)
   list(SORT shipped COMPARE STRING CASE INSENSITIVE)
   list(TRANSFORM shipped REPLACE "^.*\t" "")
   set(${var} "${shipped}" PARENT_SCOPE)
+endfunction()
+
+# ------------------------------------------------------------------------------
+# Stores the number of Lua libraries in <var>, rounded down to a multiple of ten
+# for the text "more than ...": all components with a Help Center card except
+# Lua itself, which leaves out ZeroBrane Studio and the extensions for VS Code
+function(_olp_library_count var)
+  set(libraries "")
+  get_property(count GLOBAL PROPERTY OLP_DOC_COUNT)
+  math(EXPR last "${count} - 1")
+  foreach(i RANGE 0 ${last})
+    get_property(pkg GLOBAL PROPERTY OLP_DOC_${i}_PACKAGE)
+    get_property(kind GLOBAL PROPERTY OLP_PKG_${pkg}_KIND)
+    if(kind STREQUAL "COMPONENT" AND NOT pkg STREQUAL "Lua")
+      list(APPEND libraries "${pkg}")
+    endif()
+  endforeach()
+  list(REMOVE_DUPLICATES libraries)
+  list(LENGTH libraries count)
+  math(EXPR count "(${count} - 1) / 10 * 10")
+  set(${var} "${count}" PARENT_SCOPE)
 endfunction()
 
 # ------------------------------------------------------------------------------

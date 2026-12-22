@@ -25,6 +25,7 @@ olp_package(luv VERSION ${LUV_VER}
   KIND COMPONENT LICENSE Apache-2.0
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/luv
+  REQUIRE luv
   DESCRIPTION "Asynchronous I/O with libuv")
 olp_license_files(luv LICENSE.txt deps/lua-compat-5.3/LICENSE)
 olp_doc(luv PATH luv/docs.html

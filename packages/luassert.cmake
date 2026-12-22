@@ -23,6 +23,7 @@ olp_package(luassert VERSION ${LUASSERT_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Software Engineering & Testing"
   URL https://github.com/OneLuaPro/luassert
+  REQUIRE luassert
   DESCRIPTION "Assertions for tests")
 olp_doc(luassert PATH luassert/README.html
   LABEL "Assertion Library for Testing")

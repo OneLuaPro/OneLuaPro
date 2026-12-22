@@ -25,6 +25,7 @@ olp_package(luasocket VERSION ${LUASOCKET_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Networking & Security"
   URL https://github.com/OneLuaPro/luasocket
+  REQUIRE socket socket.http socket.ftp socket.smtp socket.url ltn12 mime
   DESCRIPTION "TCP, UDP and HTTP networking")
 olp_doc(luasocket PATH luasocket/index.html
   LABEL "Network Support (TCP/UDP/HTTP)")

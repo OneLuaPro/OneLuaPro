@@ -318,22 +318,7 @@ function(_olp_page_content branches)
   string(APPEND dependencies "${rows_DEPENDENCY}")
   string(REGEX REPLACE "\n+$" "" dependencies "${dependencies}")
 
-  # 4. Number of libraries: all components with a Help Center card except Lua
-  # itself, which leaves out ZeroBrane Studio and the extensions for VS Code
-  set(libraries "")
-  get_property(count GLOBAL PROPERTY OLP_DOC_COUNT)
-  math(EXPR last "${count} - 1")
-  foreach(i RANGE 0 ${last})
-    get_property(pkg GLOBAL PROPERTY OLP_DOC_${i}_PACKAGE)
-    get_property(kind GLOBAL PROPERTY OLP_PKG_${pkg}_KIND)
-    if(kind STREQUAL "COMPONENT" AND NOT pkg STREQUAL "Lua")
-      list(APPEND libraries "${pkg}")
-    endif()
-  endforeach()
-  list(REMOVE_DUPLICATES libraries)
-  list(LENGTH libraries count)
-  math(EXPR count "(${count} - 1) / 10 * 10")
-
+  _olp_library_count(count)
   _olp_page_licenses(licenses)
   set(OLP_LIBRARY_COUNT "${count}" PARENT_SCOPE)
   set(OLP_COMPONENTS "${components}" PARENT_SCOPE)

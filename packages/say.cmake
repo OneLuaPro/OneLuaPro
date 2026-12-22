@@ -23,6 +23,7 @@ olp_package(say VERSION ${SAY_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language"
   URL https://github.com/OneLuaPro/say
+  REQUIRE say
   DESCRIPTION "String localization")
 olp_doc(say PATH say/README.html
   LABEL "String Localization Library")

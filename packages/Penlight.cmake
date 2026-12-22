@@ -24,6 +24,7 @@ olp_package(Penlight VERSION ${PENLIGHT_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Core & Language"
   URL https://github.com/OneLuaPro/Penlight
+  REQUIRE "pl.<module>"
   DESCRIPTION "Python-style utility library")
 olp_doc(Penlight PATH Penlight/index.html
   LABEL "Penlight Utility Collection")

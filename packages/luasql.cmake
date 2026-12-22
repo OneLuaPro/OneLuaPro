@@ -27,6 +27,7 @@ olp_package(luasql VERSION ${LUASQL_VER}
   KIND COMPONENT LICENSE MIT
   CATEGORY "Database Interfaces"
   URL https://github.com/OneLuaPro/luasql
+  REQUIRE "luasql.<driver>"
   DESCRIPTION "ODBC, ADO, Oracle, MySQL/MariaDB,"
     "PostgreSQL, SQLite, DuckDB, Firebird"
   NOTE "The DuckDB driver of luasql has these DuckDB extensions built in, so they work without Internet access: `${LUASQL_DUCKDB_EXTENSIONS}`.")
