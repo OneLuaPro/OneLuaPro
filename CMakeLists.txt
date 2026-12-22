@@ -336,7 +336,12 @@ set(CPACK_PACKAGE_VERSION_PATCH ${LUA_VERSION_PATCH}.${ONELUAPRO_RELEASE})
 set(CPACK_PACKAGE_INSTALL_DIRECTORY ${CMAKE_PROJECT_NAME})
 set(CPACK_INSTALLED_DIRECTORIES ${ONELUAPRO_PREFIX} .)
 set(CPACK_PACKAGE_FILE_NAME ${ONELUAPRO_FULL_DISTRO_NAME})
-set(CPACK_RESOURCE_FILE_LICENSE "${PROJECT_SOURCE_DIR}/LICENSE.txt")
+# License page of the installers: license of OneLuaPro and a table of all
+# packages with their licenses. The file is also part of the distribution, for
+# the users of the ZIP-archive.
+set(CPACK_RESOURCE_FILE_LICENSE "${ONELUAPRO_PREFIX}/LICENSE.txt")
+olp_license_page("${CPACK_RESOURCE_FILE_LICENSE}"
+  "${PROJECT_SOURCE_DIR}/LICENSE.txt")
 set(CPACK_STRIP_FILES ON)
 
 # https://cmake.org/cmake/help/latest/cpack_gen/nsis.html

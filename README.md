@@ -445,4 +445,4 @@ Every package of the distribution is described by one file `packages/<name>.cmak
 
 ## License
 
-See `https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt`. The original license texts of all packages are part of every distribution, see `THIRD-PARTY-NOTICES.txt` and `share/licenses` there.
+OneLuaPro itself is under the MIT license, see [LICENSE.txt](LICENSE.txt). The packages of the distribution have their own licenses. `LICENSE.txt` in the distribution, which the installers also show, lists them, and the original license texts are in `THIRD-PARTY-NOTICES.txt` and `share/licenses` there.

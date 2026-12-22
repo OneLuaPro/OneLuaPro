@@ -129,7 +129,7 @@ Each `olp_doc()` adds a card to the Help Center. `PATH` is relative to `share/do
 
 ## License texts
 
-The original license texts of all shipped packages are collected at the end of the build, as unchanged copies in `share/licenses/<package>/` and together in `THIRD-PARTY-NOTICES.txt`. Most packages need nothing for this: all files in the top folder of the source tree whose name starts with `LICENSE`, `COPYING`, `COPYRIGHT`, `NOTICE` or similar are taken.
+The original license texts of all shipped packages are collected at the end of the build, as unchanged copies in `share/licenses/<package>/` and together in `THIRD-PARTY-NOTICES.txt`. The license page of the installers, which is also `LICENSE.txt` in the distribution, is generated from the `LICENSE` field of the registration. Most packages need nothing for the texts: all files in the top folder of the source tree whose name starts with `LICENSE`, `COPYING`, `COPYRIGHT`, `NOTICE` or similar are taken.
 
 `olp_license_files()` is needed in these cases. It replaces the default, so name the main license file as well. Wildcards are allowed:
 
@@ -211,4 +211,3 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 - [ ] `share/licenses/<package>` contains all texts that apply.
 - [ ] A Lua module can be loaded with `require`, and its Help Center card opens the right page.
 - [ ] `lua tests\win-dependency-check.lua <distribution folder>` reports no new external DLL.
-- [ ] `LICENSE.txt`, which the installer shows, names the package. This file is still maintained by hand.
