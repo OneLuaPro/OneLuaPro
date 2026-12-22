@@ -216,4 +216,4 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 - [ ] `share/licenses/<package>` contains all texts that apply.
 - [ ] A Lua module can be loaded with the names in `REQUIRE`, and its Help Center card opens the right page.
 - [ ] `AGENTS.md` names the package in its task list, if it opens up a new kind of task.
-- [ ] `lua tests\win-dependency-check.lua <distribution folder>` reports no new external DLL.
+- [ ] `lua tests\win-dependency-check.lua <distribution folder>` ends with `0 failed`. A new DLL of Windows is added to the list `ALLOWED` in the script, a DLL that the user has to install to `ALLOWED_FOR`. All other DLLs must be linked statically.

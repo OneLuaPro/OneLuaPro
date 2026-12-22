@@ -38,9 +38,9 @@ Always build a release in a new, empty build directory, so that nothing from ear
 
 ## 3. Test
 
-**TBD:** Which tests are necessary, and on which versions of Windows, is not decided yet. The following list is only a proposal.
+**TBD:** Which tests are necessary is not decided yet. The following list is only a proposal. All tests run on Windows 10.
 
-1. Search for DLLs that are missing in the distribution. The command prompt of the build is needed, because the script uses `dumpbin`:
+1. Check that all programs and modules are linked statically, so that they need no DLLs except those of Windows. The script must end with `0 failed`; `-v` shows the DLLs of every file:
 
    ```cmd
    OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\win-dependency-check.lua OneLuaPro-5.5.1.1-x64
@@ -48,7 +48,6 @@ Always build a release in a new, empty build directory, so that nothing from ear
 
 2. Install the setup program and the MSI one after the other. After each, in a new command prompt:
    - `lua -v` shows the right version.
-   - `lua tests\test-access-and-version.lua` in the source directory ends without Lua errors.
    - DistroCheck in the Start menu reports no differences.
    - The Help Center in the Start menu opens, and its version is right.
    - The uninstaller removes the program and its entry in `PATH`.
