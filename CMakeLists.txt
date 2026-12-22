@@ -23,33 +23,8 @@
 # ------------------------------------------------------------------------------
 # CMake Superbuild for OneLuaPro Distribution as signed installer and ZIP-archive
 # ------------------------------------------------------------------------------
-# Setup with Visual Studio 17 2022 generator for x64
-# ------------------------------------------------------------------------------
-# Visual Studio is a mutlti-configuration generator
-# https://stackoverflow.com/questions/24460486/
-#
-# Basic instructions for out-of-source build and install with Intel LLVM
-# ----------------------------------------------------------------------
-# mkdir build64 && cd build64
-# cmake -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icx ..  -DWITH_IPO=OFF -DCODE_SIGN_ID="Open Source Developer"
-# cmake --build . > 00_log.txt
-# echo %errorlevel%
-# cpack
-#
-# 
-# Basic instructions for out-of-source build and install with MSVC
-# ----------------------------------------------------------------
-# mkdir build64 && cd build64
-# cmake .. -G "Visual Studio 17 2022" -A x64 -DCODE_SIGN_ID="Open Source Developer"
-# cmake --build . --config Release > 00_log.txt
-# echo %errorlevel%
-# cpack
-#
-# After build check return value %errorlevel% (must be 0) and content of 
-# 00_log.txt. Suggested search patterns: "fatal", "error ", "error C",
-#                                        "warning C", ...
-#
-# Available architectures are: Win32, x64, ARM, ARM64
+# How to build, sign and package: docs/building.md
+# How to publish a release:       docs/release.md
 
 # ------------------------------------------------------------------------------
 # General definitions
