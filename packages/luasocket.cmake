@@ -23,6 +23,8 @@ add_dependencies(luasocket lua)
 # Package registration
 olp_package(luasocket VERSION ${LUASOCKET_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Networking & Security")
+  CATEGORY "Networking & Security"
+  URL https://github.com/OneLuaPro/luasocket
+  DESCRIPTION "TCP, UDP and HTTP networking")
 olp_doc(luasocket PATH luasocket/index.html
   LABEL "Network Support (TCP/UDP/HTTP)")

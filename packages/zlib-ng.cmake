@@ -26,4 +26,6 @@ ExternalProject_Add(zlib-ng
 )
 # Package registration
 olp_package(zlib-ng VERSION ${ZLIB_NG_VER}
-  KIND DEPENDENCY LICENSE Zlib)
+  KIND DEPENDENCY LICENSE Zlib
+  URL https://github.com/zlib-ng/zlib-ng
+  DESCRIPTION "zlib compression")

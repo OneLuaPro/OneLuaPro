@@ -30,4 +30,6 @@ ExternalProject_Add(libyaml
 )
 # Package registration
 olp_package(libyaml VERSION ${LIBYAML_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/yaml/libyaml
+  DESCRIPTION "YAML parser")

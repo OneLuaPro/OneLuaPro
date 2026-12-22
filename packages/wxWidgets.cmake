@@ -67,4 +67,6 @@ ExternalProject_Add_Step(wxWidgets post_install
 )
 # Package registration
 olp_package(wxWidgets VERSION ${WXWIDGETS_VER}
-  KIND DEPENDENCY LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1")
+  KIND DEPENDENCY LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
+  URL https://github.com/wxWidgets/wxWidgets
+  DESCRIPTION "Cross-platform GUI framework")

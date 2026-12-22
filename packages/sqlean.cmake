@@ -34,6 +34,8 @@ ExternalProject_Add_Step(sqlean post_install
 # Package registration
 olp_package(sqlean VERSION ${SQLEAN_VER}
   KIND DEPENDENCY LICENSE MIT
-  CATEGORY "Database Interfaces")
+  CATEGORY "Database Interfaces"
+  URL https://github.com/OneLuaPro/sqlean
+  DESCRIPTION "Large set of SQLite extensions")
 olp_doc(sqlean PATH sqlean/sqlean.html
   LABEL "SQLite Database Interface Extras")

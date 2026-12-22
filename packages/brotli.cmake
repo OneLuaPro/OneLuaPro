@@ -20,4 +20,6 @@ ExternalProject_Add(brotli
 )
 # Package registration
 olp_package(brotli VERSION ${BROTLI_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/google/brotli
+  DESCRIPTION "Brotli compression")

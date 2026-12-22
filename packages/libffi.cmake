@@ -18,4 +18,6 @@ ExternalProject_Add(libffi
 )
 # Package registration
 olp_package(libffi VERSION ${LIBFFI_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/OneLuaPro/libffi
+  DESCRIPTION "Foreign function interface")

@@ -21,7 +21,9 @@ add_dependencies(luautf8 lua)
 # Package registration
 olp_package(lua-utf8 VERSION ${LUA_UTF8_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Core & Language")
+  CATEGORY "Core & Language"
+  URL https://github.com/OneLuaPro/luautf8
+  DESCRIPTION "UTF-8 support")
 olp_doc(lua-utf8 PATH lua-utf8/README.html
   LABEL "UTF-8 Support for Lua")
 

@@ -21,6 +21,8 @@ add_dependencies(luadaqmx lua)
 # Package registration
 olp_package(luadaqmx VERSION ${LUADAQMX_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Hardware & System Interfaces")
+  CATEGORY "Hardware & System Interfaces"
+  URL https://github.com/OneLuaPro/luadaqmx
+  DESCRIPTION "Data acquisition via NI-DAQmx")
 olp_doc(luadaqmx PATH luadaqmx/luadaqmx.html
   LABEL "NI-DAQmx Hardware Interface")

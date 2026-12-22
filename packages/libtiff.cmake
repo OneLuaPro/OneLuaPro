@@ -32,4 +32,6 @@ ExternalProject_Add(libtiff
 add_dependencies(libtiff zlib-ng minizip-ng zstd)
 # Package registration
 olp_package(libtiff VERSION ${LIBTIFF_VER}
-  KIND DEPENDENCY LICENSE libtiff)
+  KIND DEPENDENCY LICENSE libtiff
+  URL https://github.com/libsdl-org/libtiff
+  DESCRIPTION "TIFF images")

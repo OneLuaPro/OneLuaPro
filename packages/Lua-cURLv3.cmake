@@ -24,6 +24,8 @@ add_dependencies(Lua-cURLv3 lua curl ldoc)
 # Package registration
 olp_package(Lua-cURLv3 VERSION ${LUA_CURLV3_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Networking & Security")
+  CATEGORY "Networking & Security"
+  URL https://github.com/OneLuaPro/Lua-cURLv3
+  DESCRIPTION "HTTP(S), FTP and more with libcurl")
 olp_doc(Lua-cURLv3 PATH Lua-cURLv3/doc/manual/readme.md.html
   LABEL "Client-side URL transfer library (cURL)")

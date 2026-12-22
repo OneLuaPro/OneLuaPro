@@ -32,4 +32,6 @@ ExternalProject_Add(libuv
 )
 # Package registration
 olp_package(libuv VERSION ${LIBUV_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/libuv/libuv
+  DESCRIPTION "Asynchronous I/O")

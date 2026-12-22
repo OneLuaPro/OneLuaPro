@@ -29,4 +29,7 @@ ExternalProject_Add(proj
 add_dependencies(proj sqlean nlohmann_json libtiff curl)
 # Package registration
 olp_package(proj VERSION ${PROJ_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "PROJ"
+  URL https://github.com/OSGeo/PROJ
+  DESCRIPTION "Coordinate transformations")

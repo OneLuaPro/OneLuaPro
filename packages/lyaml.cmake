@@ -21,6 +21,8 @@ add_dependencies(lyaml lua libyaml ldoc)
 # Package registration
 olp_package(lyaml VERSION ${LYAML_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Data Processing & Formats")
+  CATEGORY "Data Processing & Formats"
+  URL https://github.com/OneLuaPro/lyaml
+  DESCRIPTION "YAML encoding and parsing")
 olp_doc(lyaml PATH lyaml/api/index.html
   LABEL "YAML Encoding and Parsing")

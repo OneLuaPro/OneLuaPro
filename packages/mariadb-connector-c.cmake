@@ -39,4 +39,7 @@ ExternalProject_Add(mariadb-connector-c
 add_dependencies(mariadb-connector-c curl)
 # Package registration
 olp_package(mariadb-connector-c VERSION ${MARIADB_CONNECTOR_C_VER}
-  KIND DEPENDENCY LICENSE LGPL-2.1-or-later)
+  KIND DEPENDENCY LICENSE LGPL-2.1-or-later
+  TITLE "MariaDB Connector/C"
+  URL https://github.com/mariadb-corporation/mariadb-connector-c
+  DESCRIPTION "MySQL/MariaDB client library")

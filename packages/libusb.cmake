@@ -18,4 +18,6 @@ ExternalProject_Add(libusb
 )
 # Package registration
 olp_package(libusb VERSION ${LIBUSB_VER}
-  KIND DEPENDENCY LICENSE LGPL-2.1-or-later)
+  KIND DEPENDENCY LICENSE LGPL-2.1-or-later
+  URL https://github.com/OneLuaPro/libusb
+  DESCRIPTION "USB device access")

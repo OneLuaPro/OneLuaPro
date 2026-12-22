@@ -23,7 +23,9 @@ add_dependencies(lua-cjson lua)
 # Package registration
 olp_package(lua-cjson VERSION ${LUA_CJSON_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Data Processing & Formats")
+  CATEGORY "Data Processing & Formats"
+  URL https://github.com/OneLuaPro/lua-cjson
+  DESCRIPTION "Fast JSON encoding and decoding")
 olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual.html
   LABEL "High-Performance JSON Parser")
 olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual-extras.html

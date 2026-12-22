@@ -20,6 +20,8 @@ add_dependencies(luasystem lua)
 # Package registration
 olp_package(luasystem VERSION ${LUASYSTEM_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Core & Language")
+  CATEGORY "Core & Language"
+  URL https://github.com/OneLuaPro/luasystem
+  DESCRIPTION "Platform-independent system calls")
 olp_doc(luasystem PATH luasystem/api/index.html
   LABEL "System Discovery & Time")

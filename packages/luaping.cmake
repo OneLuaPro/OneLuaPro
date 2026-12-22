@@ -21,7 +21,9 @@ add_dependencies(luaping lua)
 # Package registration
 olp_package(luaping VERSION ${LUAPING_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Networking & Security")
+  CATEGORY "Networking & Security"
+  URL https://github.com/OneLuaPro/luaping
+  DESCRIPTION "ICMP ping")
 olp_doc(luaping PATH luaping/luaping.html
   LABEL "ICMP Ping Interface")
 

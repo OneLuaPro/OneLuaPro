@@ -21,6 +21,8 @@ add_dependencies(lanes lua)
 # Package registration
 olp_package(Lanes VERSION ${LANES_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Software Engineering & Testing")
+  CATEGORY "Software Engineering & Testing"
+  URL https://github.com/OneLuaPro/lanes
+  DESCRIPTION "Multithreading")
 olp_doc(Lanes PATH lanes/index.html
   LABEL "Parallel Execution Framework")

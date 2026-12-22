@@ -22,6 +22,8 @@ add_dependencies(Penlight lua luafilesystem)
 # Package registration
 olp_package(Penlight VERSION ${PENLIGHT_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Core & Language")
+  CATEGORY "Core & Language"
+  URL https://github.com/OneLuaPro/Penlight
+  DESCRIPTION "Python-style utility library")
 olp_doc(Penlight PATH Penlight/index.html
   LABEL "Penlight Utility Collection")

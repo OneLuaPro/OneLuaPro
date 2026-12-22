@@ -8,7 +8,8 @@
 #
 #   olp_package(<name> VERSION <version>
 #               KIND <COMPONENT|DEPENDENCY|BUILD_TOOL>
-#               [LICENSE <spdx-expression>] [CATEGORY <category>])
+#               [LICENSE <spdx-expression>] [CATEGORY <category>]
+#               [TITLE <title>] [URL <url>] [DESCRIPTION <line>...])
 #
 #     <name>    Name of the package. It is the key for all other data of the
 #               package and must be unique and stable across releases. Packages
@@ -35,6 +36,18 @@
 #               DEPENDENCY with Help Center cards (sqlean), not allowed for
 #               BUILD_TOOL. Must be one of the categories of the table below,
 #               which also gives the emoji of the category.
+#     TITLE     Name shown on the project page, if it differs from the package
+#               name (e.g. "ZeroBrane Studio"). Not allowed for BUILD_TOOL.
+#     URL       Home page of the package, normally the repository it is built
+#               from, without ".git". Must start with https://. Required for
+#               COMPONENT and DEPENDENCY, not allowed for BUILD_TOOL.
+#     DESCRIPTION
+#               What the package is for, in a few words, for the tables of the
+#               project page. Markdown is allowed, "|" is not. One argument per
+#               line of the table cell, normally only one, each at most
+#               OLP_DESCRIPTION_MAX characters, so that all tables fit the page.
+#               Required for COMPONENT and DEPENDENCY, not allowed for
+#               BUILD_TOOL.
 #
 #   olp_doc(<package> PATH <path> LABEL <label> [NAME <name>])
 #
@@ -59,19 +72,28 @@
 # Example:
 #   olp_package(wxLua VERSION ${WXLUA_VER}
 #     KIND COMPONENT LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
-#     CATEGORY "GUI Development")
+#     CATEGORY "GUI Development"
+#     URL https://github.com/OneLuaPro/wxlua
+#     DESCRIPTION "Native Windows GUIs with wxWidgets")
 #   olp_doc(wxLua PATH wxLua/wxlua.html    LABEL "wxLua User Manual")
 #   olp_doc(wxLua PATH wxLua/wxluaref.html LABEL "wxLua API Reference")
-#   olp_package(curl VERSION ${CURL_VER} KIND DEPENDENCY LICENSE curl)
+#   olp_package(curl VERSION ${CURL_VER}
+#     KIND DEPENDENCY LICENSE curl
+#     URL https://github.com/curl/curl
+#     DESCRIPTION "URL transfer library")
 #
 # Errors (FATAL_ERROR): a package registered twice, a missing VERSION, a missing
 # or unknown KIND, a missing or malformed LICENSE, a missing or unknown
-# category, a card of an unregistered package or of a package without category.
+# category, a missing or malformed URL, a missing or too long DESCRIPTION, a card
+# of an unregistered package or of a package without category.
 #
 # With BUILD_ONLY only the selected package files are included, so only the
 # selected packages are registered.
 # ------------------------------------------------------------------------------
 cmake_policy(VERSION 3.15)
+
+# Maximum length of a line of DESCRIPTION
+set_property(GLOBAL PROPERTY OLP_DESCRIPTION_MAX 38)
 
 # Help Center categories and their emoji, as pairs "<category>" "<emoji>"
 set_property(GLOBAL PROPERTY OLP_CATEGORY_TABLE
@@ -104,7 +126,7 @@ endfunction()
 
 # ------------------------------------------------------------------------------
 function(olp_package name)
-  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY" "" ${ARGN})
+  cmake_parse_arguments(ARG "" "VERSION;KIND;LICENSE;CATEGORY;TITLE;URL" "DESCRIPTION" ${ARGN})
   if(ARG_UNPARSED_ARGUMENTS)
     message(FATAL_ERROR "olp_package(${name}): unknown arguments: ${ARG_UNPARSED_ARGUMENTS}")
   endif()
@@ -148,11 +170,43 @@ function(olp_package name)
               "'${ARG_CATEGORY}', add it to the table in cmake/PackageRegistry.cmake")
     endif()
   endif()
+  if(ARG_KIND STREQUAL "BUILD_TOOL")
+    if(NOT "${ARG_TITLE}${ARG_URL}${ARG_DESCRIPTION}" STREQUAL "")
+      message(FATAL_ERROR "olp_package(${name}): a BUILD_TOOL is not listed, "
+              "remove TITLE, URL and DESCRIPTION")
+    endif()
+  else()
+    if(NOT "${ARG_URL}" MATCHES "^https://[^ |]+$" OR "${ARG_URL}" MATCHES "[.]git$")
+      message(FATAL_ERROR "olp_package(${name}): URL must be an https:// address "
+              "without .git at the end, got '${ARG_URL}'")
+    endif()
+    if("${ARG_DESCRIPTION}" STREQUAL "")
+      message(FATAL_ERROR "olp_package(${name}): DESCRIPTION is missing")
+    endif()
+    if("${ARG_TITLE}${ARG_DESCRIPTION}" MATCHES "[|]")
+      message(FATAL_ERROR "olp_package(${name}): '|' is not allowed in TITLE and "
+              "DESCRIPTION, it separates table columns")
+    endif()
+    get_property(max GLOBAL PROPERTY OLP_DESCRIPTION_MAX)
+    foreach(line IN LISTS ARG_DESCRIPTION)
+      string(LENGTH "${line}" length)
+      if(length GREATER max)
+        message(FATAL_ERROR "olp_package(${name}): DESCRIPTION line '${line}' has "
+                "${length} characters, at most ${max} are allowed")
+      endif()
+    endforeach()
+  endif()
+  if("${ARG_TITLE}" STREQUAL "")
+    set(ARG_TITLE "${name}")
+  endif()
   set_property(GLOBAL APPEND PROPERTY OLP_PACKAGES "${name}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_VERSION "${ARG_VERSION}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_KIND "${ARG_KIND}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_LICENSE "${ARG_LICENSE}")
   set_property(GLOBAL PROPERTY OLP_PKG_${name}_CATEGORY "${ARG_CATEGORY}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_TITLE "${ARG_TITLE}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_URL "${ARG_URL}")
+  set_property(GLOBAL PROPERTY OLP_PKG_${name}_DESCRIPTION "${ARG_DESCRIPTION}")
 endfunction()
 
 # ------------------------------------------------------------------------------

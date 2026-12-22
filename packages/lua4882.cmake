@@ -21,6 +21,8 @@ add_dependencies(lua4882 lua)
 # Package registration
 olp_package(lua4882 VERSION ${LUA4882_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Hardware & System Interfaces")
+  CATEGORY "Hardware & System Interfaces"
+  URL https://github.com/OneLuaPro/lua4882
+  DESCRIPTION "GPIB instruments via NI-488.2")
 olp_doc(lua4882 PATH lua4882/lua4882.html
   LABEL "GPIB Instrumentation Interface")

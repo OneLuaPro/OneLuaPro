@@ -25,4 +25,6 @@ ExternalProject_Add(nghttp3
 )
 # Package registration
 olp_package(nghttp3 VERSION ${NGHTTP3_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/ngtcp2/nghttp3
+  DESCRIPTION "HTTP/3")

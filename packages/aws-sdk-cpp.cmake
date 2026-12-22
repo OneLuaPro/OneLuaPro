@@ -61,4 +61,7 @@ ExternalProject_Add(aws-sdk-cpp
 add_dependencies(aws-sdk-cpp zlib-ng)
 # Package registration
 olp_package(aws-sdk-cpp VERSION ${AWS_SDK_CPP_VER}
-  KIND DEPENDENCY LICENSE Apache-2.0)
+  KIND DEPENDENCY LICENSE Apache-2.0
+  TITLE "AWS SDK for C++"
+  URL https://github.com/aws/aws-sdk-cpp
+  DESCRIPTION "AWS sign-in and credentials")

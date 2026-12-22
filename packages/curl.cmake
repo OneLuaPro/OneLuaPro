@@ -42,4 +42,6 @@ ExternalProject_Add(curl
 add_dependencies(curl zlib-ng libressl brotli zstd nghttp2 ngtcp2 nghttp3 ca-bundle)
 # Package registration
 olp_package(curl VERSION ${CURL_VER}
-  KIND DEPENDENCY LICENSE curl)
+  KIND DEPENDENCY LICENSE curl
+  URL https://github.com/curl/curl
+  DESCRIPTION "URL transfer library")

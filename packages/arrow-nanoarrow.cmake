@@ -37,4 +37,6 @@ ExternalProject_Add(arrow-nanoarrow
 )
 # Package registration
 olp_package(arrow-nanoarrow VERSION ${ARROW_NANOARROW_VER}
-  KIND DEPENDENCY LICENSE Apache-2.0)
+  KIND DEPENDENCY LICENSE Apache-2.0
+  URL https://github.com/apache/arrow-nanoarrow
+  DESCRIPTION "Apache Arrow C library")

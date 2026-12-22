@@ -23,4 +23,7 @@ ExternalProject_Add(postgres-connector-c
 add_dependencies(postgres-connector-c libressl)
 # Package registration
 olp_package(postgres-connector-c VERSION ${POSTGRES_CONNECTOR_C_VER}
-  KIND DEPENDENCY LICENSE PostgreSQL)
+  KIND DEPENDENCY LICENSE PostgreSQL
+  TITLE "PostgreSQL client"
+  URL https://github.com/OneLuaPro/postgres-connector-c
+  DESCRIPTION "PostgreSQL client library (libpq)")

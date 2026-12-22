@@ -110,4 +110,7 @@ ExternalProject_Add(duckdb
 add_dependencies(duckdb curl mariadb-connector-c postgres-connector-c sqlean expat minizip-ng aws-sdk-cpp azure-core-cpp azure-identity-cpp azure-storage-common-cpp azure-storage-blobs-cpp azure-storage-files-datalake-cpp gdal proj geos)
 # Package registration
 olp_package(duckdb VERSION ${DUCKDB_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "DuckDB"
+  URL https://github.com/duckdb/duckdb
+  DESCRIPTION "In-process analytical SQL database")

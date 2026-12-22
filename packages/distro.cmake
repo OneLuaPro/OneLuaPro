@@ -27,7 +27,9 @@ add_dependencies(distro lua wxLua)
 # Package registration
 olp_package(distro VERSION ${DISTRO_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Maintenance & System")
+  CATEGORY "Maintenance & System"
+  URL https://github.com/OneLuaPro/distro
+  DESCRIPTION "Distribution info and integrity check")
 olp_doc(distro PATH distro/README.html
   LABEL "Distribution Management Module")
 olp_doc(distro PATH distro/README.html

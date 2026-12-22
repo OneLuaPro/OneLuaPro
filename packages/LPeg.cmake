@@ -21,7 +21,9 @@ add_dependencies(LPeg lua)
 # Package registration
 olp_package(LPeg VERSION ${LPEG_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Data Processing & Formats")
+  CATEGORY "Data Processing & Formats"
+  URL https://github.com/OneLuaPro/LPeg
+  DESCRIPTION "Parsing Expression Grammars")
 olp_doc(LPeg PATH lpeg/index.html
   LABEL "Parsing Expression Grammars")
 olp_doc(LPeg PATH lpeg/re.html

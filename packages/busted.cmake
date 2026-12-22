@@ -21,6 +21,8 @@ add_dependencies(busted lua Penlight luassert say cliargs mediator_lua luasystem
 # Package registration
 olp_package(busted VERSION ${BUSTED_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Software Engineering & Testing")
+  CATEGORY "Software Engineering & Testing"
+  URL https://github.com/OneLuaPro/busted
+  DESCRIPTION "Unit testing framework")
 olp_doc(busted PATH busted/index.html
   LABEL "Unit Testing Framework")

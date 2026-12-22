@@ -24,6 +24,9 @@ add_dependencies(luasql lua sqlean mariadb-connector-c postgres-connector-c duck
 # Package registration
 olp_package(luasql VERSION ${LUASQL_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Database Interfaces")
+  CATEGORY "Database Interfaces"
+  URL https://github.com/OneLuaPro/luasql
+  DESCRIPTION "ODBC, ADO, Oracle, MySQL/MariaDB,"
+    "PostgreSQL, SQLite, DuckDB, Firebird")
 olp_doc(luasql PATH luasql/manual/01-introduction.md.html
   LABEL "Database Access for Lua")

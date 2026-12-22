@@ -21,6 +21,8 @@ add_dependencies(lcomplex lua)
 # Package registration
 olp_package(lcomplex VERSION ${LCOMPLEX_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Data Processing & Formats")
+  CATEGORY "Data Processing & Formats"
+  URL https://github.com/OneLuaPro/lcomplex
+  DESCRIPTION "Complex numbers")
 olp_doc(lcomplex PATH lcomplex/lcomplex.html
   LABEL "Complex Number Arithmetic")

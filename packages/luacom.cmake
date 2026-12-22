@@ -24,6 +24,8 @@ add_dependencies(luacom lua)
 # Package registration
 olp_package(LuaCOM VERSION ${LUACOM_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Process Communication & Automation")
+  CATEGORY "Process Communication & Automation"
+  URL https://github.com/OneLuaPro/luacom
+  DESCRIPTION "Windows COM automation")
 olp_doc(LuaCOM PATH luacom/luacom.html
   LABEL "Component Object Model (COM) Bindings")

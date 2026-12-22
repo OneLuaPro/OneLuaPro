@@ -38,4 +38,6 @@ ExternalProject_Add(expat
 )
 # Package registration
 olp_package(expat VERSION ${EXPAT_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/libexpat/libexpat
+  DESCRIPTION "XML parser")

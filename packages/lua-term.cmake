@@ -21,6 +21,8 @@ add_dependencies(lua-term lua)
 # Package registration
 olp_package(lua-term VERSION ${LUA_TERM_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Hardware & System Interfaces")
+  CATEGORY "Hardware & System Interfaces"
+  URL https://github.com/OneLuaPro/lua-term
+  DESCRIPTION "Terminal colors and cursor control")
 olp_doc(lua-term PATH term/README.html
   LABEL "Terminal & Console Control")

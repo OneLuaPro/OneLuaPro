@@ -24,4 +24,6 @@ ExternalProject_Add(ngtcp2
 add_dependencies(ngtcp2 libressl)
 # Package registration
 olp_package(ngtcp2 VERSION ${NGTCP2_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/ngtcp2/ngtcp2
+  DESCRIPTION "QUIC")

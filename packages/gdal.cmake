@@ -134,4 +134,7 @@ ExternalProject_Add(gdal
 add_dependencies(gdal proj geos sqlean curl expat libtiff winflexbison swig)
 # Package registration
 olp_package(gdal VERSION ${GDAL_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "GDAL"
+  URL https://github.com/OSGeo/gdal
+  DESCRIPTION "Geospatial data formats")

@@ -25,4 +25,7 @@ ExternalProject_Add(vscode-lua-cmake
 # Package registration
 olp_package(vscode-lua-cmake VERSION ${VSCODE_LUA_CMAKE_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Development Tools")
+  CATEGORY "Development Tools"
+  TITLE "Lua Language Server"
+  URL https://github.com/OneLuaPro/vscode-lua-cmake
+  DESCRIPTION "VS Code: completion, diagnostics")

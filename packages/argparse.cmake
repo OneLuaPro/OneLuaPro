@@ -20,6 +20,8 @@ add_dependencies(argparse lua)
 # Package registration
 olp_package(argparse VERSION ${ARGPARSE_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Development Tools")
+  CATEGORY "Development Tools"
+  URL https://github.com/OneLuaPro/argparse
+  DESCRIPTION "Python-style command-line parser")
 olp_doc(argparse PATH argparse/index.html
   LABEL "Command Line Parser")

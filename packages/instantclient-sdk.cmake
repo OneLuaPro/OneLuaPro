@@ -20,4 +20,7 @@ set(INSTANTCLIENT_SDK_ROOT "${SOURCE_DIR}/instantclient_23_26/sdk")
 unset(SOURCE_DIR)
 # Package registration
 olp_package(instantclient-sdk VERSION ${INSTANTCLIENT_VER}
-  KIND DEPENDENCY LICENSE LicenseRef-Oracle-FDHUT)
+  KIND DEPENDENCY LICENSE LicenseRef-Oracle-FDHUT
+  TITLE "Oracle Instant Client"
+  URL https://www.oracle.com/database/technologies/instant-client.html
+  DESCRIPTION "Oracle client SDK, without runtime")

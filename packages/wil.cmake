@@ -32,4 +32,6 @@ ExternalProject_Add(wil
 )
 # Package registration
 olp_package(wil VERSION ${WIL_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/microsoft/wil
+  DESCRIPTION "Windows Implementation Library")

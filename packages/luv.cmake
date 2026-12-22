@@ -23,6 +23,8 @@ add_dependencies(luv lua libuv)
 # Package registration
 olp_package(luv VERSION ${LUV_VER}
   KIND COMPONENT LICENSE Apache-2.0
-  CATEGORY "Hardware & System Interfaces")
+  CATEGORY "Hardware & System Interfaces"
+  URL https://github.com/OneLuaPro/luv
+  DESCRIPTION "Asynchronous I/O with libuv")
 olp_doc(luv PATH luv/docs.html
   LABEL "Asynchronous I/O (libuv)")

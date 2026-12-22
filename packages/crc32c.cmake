@@ -26,4 +26,6 @@ ExternalProject_Add(crc32c
 )
 # Package registration
 olp_package(crc32c VERSION ${CRC32C_VER}
-  KIND DEPENDENCY LICENSE BSD-3-Clause)
+  KIND DEPENDENCY LICENSE BSD-3-Clause
+  URL https://github.com/OneLuaPro/crc32c
+  DESCRIPTION "CRC-32C implementation by Google")

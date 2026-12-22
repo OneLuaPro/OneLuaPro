@@ -21,6 +21,8 @@ add_dependencies(luassert lua say)
 # Package registration
 olp_package(luassert VERSION ${LUASSERT_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Software Engineering & Testing")
+  CATEGORY "Software Engineering & Testing"
+  URL https://github.com/OneLuaPro/luassert
+  DESCRIPTION "Assertions for tests")
 olp_doc(luassert PATH luassert/README.html
   LABEL "Assertion Library for Testing")

@@ -42,4 +42,6 @@ ExternalProject_Add(minizip-ng
 add_dependencies(minizip-ng libressl zlib-ng zstd)
 # Package registration
 olp_package(minizip-ng VERSION ${MINIZIP_NG_VER}
-  KIND DEPENDENCY LICENSE Zlib)
+  KIND DEPENDENCY LICENSE Zlib
+  URL https://github.com/zlib-ng/minizip-ng
+  DESCRIPTION "ZIP archives")

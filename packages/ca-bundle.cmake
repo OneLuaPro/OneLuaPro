@@ -17,4 +17,7 @@ ExternalProject_Add(ca-bundle
 )
 # Package registration
 olp_package(ca-bundle VERSION ${CA_BUNDLE_DATE}
-  KIND DEPENDENCY LICENSE MPL-2.0)
+  KIND DEPENDENCY LICENSE MPL-2.0
+  TITLE "CA bundle"
+  URL https://curl.se/docs/caextract.html
+  DESCRIPTION "Mozilla root certificates")

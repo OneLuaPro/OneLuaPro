@@ -146,12 +146,27 @@ ExternalProject_Add(azure-storage-files-datalake-cpp
 add_dependencies(azure-storage-files-datalake-cpp azure-storage-blobs-cpp)
 # Package registration (one package per target, all from azure-sdk-for-cpp)
 olp_package(azure-core-cpp VERSION ${AZURE_CORE_TAG}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "Azure Core"
+  URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/core/azure-core
+  DESCRIPTION "Azure SDK: common base")
 olp_package(azure-identity-cpp VERSION ${AZURE_IDENTITY_TAG}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "Azure Identity"
+  URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/identity/azure-identity
+  DESCRIPTION "Azure SDK: authentication")
 olp_package(azure-storage-common-cpp VERSION ${AZURE_COMMON_TAG}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "Azure Storage Common"
+  URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-common
+  DESCRIPTION "Azure SDK: storage base")
 olp_package(azure-storage-blobs-cpp VERSION ${AZURE_BLOBS_TAG}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "Azure Storage Blobs"
+  URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-blobs
+  DESCRIPTION "Azure SDK: Blob Storage")
 olp_package(azure-storage-files-datalake-cpp VERSION ${AZURE_DATALAKE_TAG}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "Azure Data Lake"
+  URL https://github.com/Azure/azure-sdk-for-cpp/tree/main/sdk/storage/azure-storage-files-datalake
+  DESCRIPTION "Azure SDK: Data Lake Storage")

@@ -22,4 +22,6 @@ ExternalProject_Add(Savitzky-Golay-Filter
 )
 # Package registration
 olp_package(Savitzky-Golay-Filter VERSION ${SAVITZKY_GOLAY_FILTER_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/OneLuaPro/Savitzky-Golay-Filter
+  DESCRIPTION "Savitzky-Golay filter in C")

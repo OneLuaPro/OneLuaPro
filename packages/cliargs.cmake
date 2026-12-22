@@ -15,6 +15,8 @@ add_dependencies(cliargs lua)
 # Package registration
 olp_package(cliargs VERSION ${CLIARGS_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Development Tools")
+  CATEGORY "Development Tools"
+  URL https://github.com/OneLuaPro/lua_cliargs
+  DESCRIPTION "Command-line argument parsing")
 olp_doc(cliargs PATH cliargs/README.html
   LABEL "Command-Line Argument Parsing")

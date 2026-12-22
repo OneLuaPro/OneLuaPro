@@ -54,7 +54,9 @@ ExternalProject_Add_Step(wxLua post_install
 # Package registration
 olp_package(wxLua VERSION ${WXLUA_VER}
   KIND COMPONENT LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
-  CATEGORY "GUI Development")
+  CATEGORY "GUI Development"
+  URL https://github.com/OneLuaPro/wxlua
+  DESCRIPTION "Native Windows GUIs with wxWidgets")
 olp_doc(wxLua PATH wxLua/wxlua.html
   LABEL "wxLua User Manual")
 olp_doc(wxLua PATH wxLua/wxluaref.html

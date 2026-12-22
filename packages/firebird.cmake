@@ -93,4 +93,7 @@ ExternalProject_Add(firebird
 )
 # Package registration
 olp_package(firebird VERSION ${FIREBIRD_COMMIT}
-  KIND DEPENDENCY LICENSE "Interbase-1.0 AND LicenseRef-IDPL-1.0")
+  KIND DEPENDENCY LICENSE "Interbase-1.0 AND LicenseRef-IDPL-1.0"
+  TITLE "Firebird client"
+  URL https://github.com/FirebirdSQL/firebird
+  DESCRIPTION "Firebird client library")

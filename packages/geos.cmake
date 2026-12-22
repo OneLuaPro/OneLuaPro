@@ -34,4 +34,7 @@ ExternalProject_Add(geos
 )
 # Package registration
 olp_package(geos VERSION ${GEOS_VER}
-  KIND DEPENDENCY LICENSE LGPL-2.1-only)
+  KIND DEPENDENCY LICENSE LGPL-2.1-only
+  TITLE "GEOS"
+  URL https://github.com/libgeos/geos
+  DESCRIPTION "Geometry engine")

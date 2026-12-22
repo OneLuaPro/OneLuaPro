@@ -21,6 +21,8 @@ add_dependencies(moonusb lua libusb)
 # Package registration
 olp_package(moonusb VERSION ${MOONUSB_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Hardware & System Interfaces")
+  CATEGORY "Hardware & System Interfaces"
+  URL https://github.com/OneLuaPro/moonusb
+  DESCRIPTION "USB devices via libusb")
 olp_doc(moonusb PATH moonusb/index.html
   LABEL "USB Device Interface (libusb)")

@@ -32,6 +32,8 @@ ExternalProject_Add_Step(lua-openssl generate_install_docs
 # Package registration
 olp_package(lua-openssl VERSION ${LUA_OPENSSL_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Networking & Security")
+  CATEGORY "Networking & Security"
+  URL https://github.com/OneLuaPro/lua-openssl
+  DESCRIPTION "Cryptography, certificates and TLS")
 olp_doc(lua-openssl PATH lua-openssl/topics/readme.md.html
   LABEL "Cryptography & SSL/TLS Toolkit")

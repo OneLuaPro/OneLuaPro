@@ -21,6 +21,8 @@ add_dependencies(luasec lua luasocket libressl)
 # Package registration
 olp_package(luasec VERSION ${LUASEC_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Networking & Security")
+  CATEGORY "Networking & Security"
+  URL https://github.com/OneLuaPro/luasec
+  DESCRIPTION "TLS for LuaSocket")
 olp_doc(luasec PATH luasec/luasec.html
   LABEL "TLS/SSL Communication")

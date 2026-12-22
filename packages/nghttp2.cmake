@@ -24,4 +24,6 @@ ExternalProject_Add(nghttp2
 )
 # Package registration
 olp_package(nghttp2 VERSION ${NGHTTP2_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/nghttp2/nghttp2
+  DESCRIPTION "HTTP/2")

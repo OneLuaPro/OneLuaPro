@@ -22,6 +22,8 @@ add_dependencies(luafilesystem lua)
 # Package registration
 olp_package(LuaFileSystem VERSION ${LUAFILESYSTEM_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Hardware & System Interfaces")
+  CATEGORY "Hardware & System Interfaces"
+  URL https://github.com/OneLuaPro/luafilesystem
+  DESCRIPTION "Directories and file attributes")
 olp_doc(LuaFileSystem PATH luafilesystem/index.html
   LABEL "File System Operations")

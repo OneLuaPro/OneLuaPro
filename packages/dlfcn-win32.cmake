@@ -21,4 +21,6 @@ ExternalProject_Add(dlfcn-win32
 )
 # Package registration
 olp_package(dlfcn-win32 VERSION ${DLFCN_WIN32_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  URL https://github.com/OneLuaPro/dlfcn-win32
+  DESCRIPTION "`dlopen()` for Windows")

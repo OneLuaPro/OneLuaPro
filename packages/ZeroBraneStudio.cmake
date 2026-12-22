@@ -23,4 +23,7 @@ add_dependencies(ZeroBraneStudio lua wxLua)
 # Package registration
 olp_package(ZeroBraneStudio VERSION ${ZEROBRANESTUDIO_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Development Tools")
+  CATEGORY "Development Tools"
+  TITLE "ZeroBrane Studio"
+  URL https://github.com/OneLuaPro/ZeroBraneStudio
+  DESCRIPTION "Lightweight Lua IDE with debugger")

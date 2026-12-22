@@ -21,6 +21,8 @@ add_dependencies(lua-zlib lua zlib-ng)
 # Package registration
 olp_package(lua-zlib VERSION ${LUA_ZLIB_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Data Processing & Formats")
+  CATEGORY "Data Processing & Formats"
+  URL https://github.com/OneLuaPro/lua-zlib
+  DESCRIPTION "zlib streaming compression")
 olp_doc(lua-zlib PATH lua-zlib/lua-zlib.html
   LABEL "Zlib Streaming & Compression")

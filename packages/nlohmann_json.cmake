@@ -23,4 +23,7 @@ ExternalProject_Add(nlohmann_json
 )
 # Package registration
 olp_package(nlohmann_json VERSION ${NLOHMANN_JSON_VER}
-  KIND DEPENDENCY LICENSE MIT)
+  KIND DEPENDENCY LICENSE MIT
+  TITLE "nlohmann/json"
+  URL https://github.com/nlohmann/json
+  DESCRIPTION "JSON for C++")

@@ -21,6 +21,8 @@ add_dependencies(luacheck lua argparse luafilesystem lanes)
 # Package registration
 olp_package(luacheck VERSION ${LUACHECK_VER}
   KIND COMPONENT LICENSE MIT
-  CATEGORY "Development Tools")
+  CATEGORY "Development Tools"
+  URL https://github.com/OneLuaPro/luacheck
+  DESCRIPTION "Static analyzer and linter")
 olp_doc(luacheck PATH luacheck/index.html
   LABEL "Static Analysis & Linter")

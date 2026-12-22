@@ -36,4 +36,7 @@ ExternalProject_Add_Step(libressl post_install
 )
 # Package registration
 olp_package(libressl VERSION ${LIBRESSL_VER}
-  KIND DEPENDENCY LICENSE "OpenSSL AND ISC")
+  KIND DEPENDENCY LICENSE "OpenSSL AND ISC"
+  TITLE "LibreSSL"
+  URL https://github.com/OneLuaPro/libressl
+  DESCRIPTION "TLS and cryptography")
