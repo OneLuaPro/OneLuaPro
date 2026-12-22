@@ -332,6 +332,18 @@ olp_project_page(profile
   PUBLISH_DIR "${OLP_PROFILE_DIR}")
 
 # ------------------------------------------------------------------------------
+# Text for the GitHub release, created on demand with
+#   cmake --build . --target release-notes
+# Must stay below finalize_install, too.
+set(OLP_RELEASE_BASE "" CACHE STRING
+  "Tag of the release the release notes compare with (empty = last release)")
+include(ReleaseNotes)
+olp_release_notes(release-notes
+  TEMPLATE "${CMAKE_CURRENT_SOURCE_DIR}/cmake/doc-gen/release-notes.md.in"
+  OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/release-notes"
+  BASE "${OLP_RELEASE_BASE}")
+
+# ------------------------------------------------------------------------------
 # NSIS Packager
 # https://cmake.org/cmake/help/latest/module/CPack.html
 

@@ -1,0 +1,25 @@
+<!-- Describe the highlights of this release here, in a few sentences. This comment is not visible on GitHub. -->
+
+@OLP_CHANGES@
+
+## Technical Baseline
+
+Compiled for dynamic dispatch (automatic runtime detection for AVX2/AVX-512) using:
+
+@OLP_TOOLCHAIN@
+
+## Minimum Requirements
+
+- Windows 7 SP1, 10 or 11, 64-bit.
+- A CPU with AVX: Intel Core 2nd generation or AMD FX (both 2011) or newer. Older CPUs stop with an "Illegal Instruction" error.
+
+## All Versions
+
+<details>
+<summary>Show the versions of all packages in OneLuaPro @OLP_VERSION@</summary>
+
+@OLP_ALL_VERSIONS@
+
+</details>
+
+**Full Changelog**: https://github.com/OneLuaPro/OneLuaPro/compare/@OLP_BASE@...v@OLP_VERSION@
