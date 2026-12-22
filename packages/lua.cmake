@@ -26,15 +26,14 @@ ExternalProject_Add(lua
   ${GENERATOR_ARGS}
 )
 ExternalProject_Add_Step(lua post_install
-  # After lua bootstrap copy relevant files to post_installaton location
+  # Lua itself is installed into ONELUAPRO_BUILDROOT, where other packages find
+  # it. Put only its own files into the distribution, never the whole folder
+  # ONELUAPRO_BUILDROOT/bin: it also holds the programs of other packages.
   COMMENT "Installing lua into ${ONELUAPRO_PREFIX}"
   DEPENDEES install
-  # copy bin
-  COMMAND ${CMAKE_COMMAND} -E copy_directory ${ONELUAPRO_BUILDROOT}/bin
-  ${ONELUAPRO_PREFIX}/bin
-  # copy lib/lua
-  COMMAND ${CMAKE_COMMAND} -E copy_directory ${ONELUAPRO_BUILDROOT}/lib/lua
-  ${ONELUAPRO_PREFIX}/lib/lua
+  # Component "bin": interpreters, compiler, Lua DLL and lib/3rdparty
+  COMMAND ${CMAKE_COMMAND} --install <BINARY_DIR> --config $<CONFIG>
+  --prefix ${ONELUAPRO_PREFIX} --component bin
   # copy share/doc/lua
   COMMAND ${CMAKE_COMMAND} -E copy_directory ${ONELUAPRO_BUILDROOT}/share/doc/lua
   ${ONELUAPRO_PREFIX}/share/doc/lua
