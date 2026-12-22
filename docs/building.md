@@ -128,6 +128,8 @@ cmake --build . > 00_log.txt
 
 Delete its folder `OneLuaPro\<name>`, then run `cmake .` and the build.
 
+This is also necessary for a package that links a static library from another package, if only the version of the library has changed. Example: after a new version of `Savitzky-Golay-Filter`, delete `OneLuaPro\luaSGF`. Otherwise `luaSGF.dll` keeps the old library.
+
 ## Problems
 
 | Problem | Solution |

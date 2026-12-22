@@ -40,7 +40,6 @@ These losses are known and avoided by the packet:
 
 - lua-cjson writes 14 digits by default, and `1.0` as `1`.
 - lyaml cuts a text at a zero byte when it loads it, and crashes when it dumps a text that is not valid UTF-8. Binary data must be packed as Base64.
-- luaSGF returns the first values of a derivative with the wrong sign (`apply` with the default boundary). `apply_valid` is right.
 
 ## Trial with a damaged packet
 

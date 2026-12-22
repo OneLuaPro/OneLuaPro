@@ -38,7 +38,11 @@ return {
                    trip.known.readings.ramp, { tolerance = 1e-4 })
       local derive = sgf.new { half_window = HALF_WINDOW, poly_order = 2,
                                derivative = 1 }
-      local slopes = derive:apply_valid(ramp)
+      local slopes = derive:apply(ramp)
+      local knownSlopes = {}
+      for i = 1, #ramp do knownSlopes[i] = 1 / 64 + (i - 1) / 2048 end
+      compare.same("slope of the ramp", slopes, knownSlopes,
+                   { tolerance = 1e-4 })
 
       local tone = trip:handover("tone", readings.tone)
       local count = #tone
@@ -58,7 +62,7 @@ return {
          -- a sine is a cosine shifted by a quarter of a period
          phase = round(complex.arg(bestSum) + math.pi / 2, 5),
          offset = round(complex.real(transform(complex, tone, 0)) / count, 5),
-         slope = round(slopes[SAMPLE - HALF_WINDOW], 4),
+         slope = round(slopes[SAMPLE], 4),
       }
       return measurement
    end,

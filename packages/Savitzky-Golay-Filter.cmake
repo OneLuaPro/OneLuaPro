@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # Savitzky-Golay-Filter
 # Build prerequisite for luaSGF
-set(SAVITZKY_GOLAY_FILTER_VER "v2.0-16-gabed543")
+set(SAVITZKY_GOLAY_FILTER_VER "v2.0-17-g061caf4")
 ExternalProject_Add(Savitzky-Golay-Filter
   PREFIX ${PROJECT_NAME}/Savitzky-Golay-Filter
   GIT_REPOSITORY https://github.com/OneLuaPro/Savitzky-Golay-Filter.git
