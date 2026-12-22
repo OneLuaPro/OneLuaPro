@@ -15,7 +15,7 @@ OneLuaPro-<version>-x64\bin\lua.exe ..\tests\roundtrip.lua
 
 The `lua.exe` that runs the script decides which distribution is tested: the one in the build directory, an unpacked ZIP archive or an installed one. A module that is loaded from another place is a failure. The scripts are not shipped.
 
-The last lines must be `<n> stations, 0 failed` and the name of the travel pass. The exit code is then 0, otherwise 1. After a failure the trip goes on with the original packet, so one broken module does not affect the stations behind it.
+The last lines must be `<n> stations, <n> skipped, 0 failed` and the name of the travel pass. The exit code is then 0, otherwise 1. A station is skipped if it cannot run on this computer: `excel` and `word` without Microsoft Office, `download` without Internet. The pass shows the reason. `--skip <station>` leaves out a station, for example `--skip excel --skip word`. After a failure the trip goes on with the original packet, so one broken module does not affect the stations behind it.
 
 The travel pass is a text file with the same content as the screen, `olp-roundtrip.txt` in the folder of `TEMP`, or the file given with `--pass <file>`. The name of a station is on the disk before the station starts. If `lua.exe` crashes, the last line names the station. `-v` adds the place in the source where an error was raised.
 
@@ -27,12 +27,21 @@ The travel pass is a text file with the same content as the screen, `olp-roundtr
 | `instrument` | A simulated SCPI instrument in a thread of its own is read over 4 TCP connections at the same time, the answers are parsed | Lanes, LuaSocket, luv, LPeg, luasystem, lsleep |
 | `evaluate` | Smoothing, slope, Fourier transform; the results are known from mathematics | luaSGF, lcomplex |
 | `repack` | JSON, YAML and XML, each JSON text is read by the other module; binary data as Base64 | lua-cjson, dkjson, lyaml, Penlight, LuaSocket, lua-openssl |
+| `sqlite` | SQLite file written with one module, read and copied with another one, which also calls a Lua function from SQL and functions of sqlean | luasql.sqlite3, lsqlite3, lua-openssl |
+| `duckdb` | One file after the other as JSON, Parquet, Excel, GeoPackage and SQLite, each with another extension; full text search, similarity search, coordinates | luasql.duckdb, lsqlite3, dkjson, lua-cjson, lua-openssl |
+| `excel` | Excel opens a workbook of DuckDB, repeats the evaluation with its own functions and saves it for DuckDB | LuaCOM, luasql.duckdb |
+| `word` | The measurement as text of a Word document, which is read without Word | LuaCOM, dkjson, lua-cjson, lua-openssl, lua-zlib |
 | `seal` | Compression, AES-256 encryption and checksums, checked with published reference values and a function of Windows | dkjson, LuaSocket, lua-zlib, lua-openssl, luacrc32c, lua-ffi |
 | `file` | File with umlauts and emoji in its name, written with `io`, found and read by other modules | LuaFileSystem, luv, luacrc32c |
 | `unpack` | The seal is opened, also the one of a packet that was sealed with Python and `openssl` | lua-openssl, lua-zlib, lua-cjson |
+| `download` | The same file over HTTPS with three modules, checked with SHA-256; a wrong certificate has to be refused | Lua-cURL, LuaSec, luasql.duckdb, LuaSocket, lua-openssl |
 | `goal` | Comparison with the original, colored messages | Penlight, mediator, say, lua-term |
 
 The packet is in `tests/roundtrip/packet.lua`. It contains what often goes wrong: umlauts, emojis, an empty text, integers beyond 2^53, `1` beside `1.0`, numbers with 17 digits and all 256 bytes. Integers must stay integers and floats must stay floats, unless a station explicitly allows a loss.
+
+DuckDB has 14 extensions. Those that need a server (aws, azure, mysql_scanner, odbc_scanner, postgres_scanner) are only checked for being loaded. LuaSQL has a detailed test of its own for them, `checks/duckdb_extensions.lua`.
+
+Excel and Word start invisibly, once for all visits of their station, and are closed at its end. Excel calculates with 15 digits, so the serial number travels as text. If one of them does not answer because it waits for the user, for example for an activation, the run stops there: end the process in the Task Manager, start the program once by hand and clear the message.
 
 If the same library writes and reads, its errors can cancel each other out. Therefore a station reads with another module than the one that wrote, or compares with values from outside.
 
@@ -43,7 +52,7 @@ These losses are known and avoided by the packet:
 
 ## Trial with a damaged packet
 
-A test that always says `ok` is worthless. Therefore every station runs again after it has passed: once more without damage, to show that it can be repeated, and then once for each place where data goes from one module to the next. Each time the data is damaged at one of these places: one bit of a text or one value of a table. The station has to report an error every time. The pass shows the number of `damages noticed`; a damage that nobody notices is a failure.
+A test that always says `ok` is worthless. Therefore every station runs again after it has passed: once more without damage, to show that it can be repeated, and then once for each place where data goes from one module to the next. Each time the data is damaged at one of these places: one bit of a text or a file, or one value of a table. Excel and Word only get damaged values and no damaged files, because they could ask the user what to do. The station has to report an error every time. The pass shows the number of `damages noticed`; a damage that nobody notices is a failure.
 
 ## Adding a station
 
@@ -67,6 +76,9 @@ return {
 
 - The forms are `settings`, `readings`, `measurement` and `sealed`, described in `packet.lua`. The script compares the result with the known form. Only `sealed` is different every time, so a station that delivers it checks it itself.
 - Load the modules under test inside `run`. A module that is missing then fails only its own station.
-- `trip:handover(name, value)` returns the value, or the damaged one during the trial. Use it wherever data goes from one module to another. A text whose order or layout may vary needs a third argument, a piece of its content: the damage then hits the last character of this piece and not a place without meaning.
-- `trip.known` has all forms with the right values, `trip.folder` is a folder for temporary files. Remove them, also after an error.
+- `trip:handover(name, value)` returns the value, or the damaged one during the trial. Use it wherever data goes from one module to another. A text whose order or layout may vary needs a third argument, a piece of its content: the damage then hits the last character of this piece, wherever it occurs, and not a place without meaning. `trip:handoverFile(name, path, piece)` does the same for the content of a file.
+- `trip.known` has all forms with the right values, `trip.root` is the folder of the distribution.
+- `trip:file(name)` returns the path of a temporary file. It is deleted when the visit is over.
+- `trip:skip(reason)` leaves a station that cannot run on this computer.
+- The function `finish` in the table, if there is one, runs after the last visit, for example to close a program.
 - `compare.same(step, got, known, options)` raises an error with the first difference.

@@ -68,17 +68,28 @@ end
 
 -- Returns a copy with one small damage: one changed bit in the middle of a
 -- text, or one changed value in the middle of a table. With target the bit
--- is in the last character of this part of the text.
+-- is in the last character of this part of the text, wherever it occurs:
+-- database files may contain old copies that nobody reads.
 function compare.damaged(value, target)
    if type(value) == "string" then
       if value == "" then return "?" end
-      local position = #value // 2 + 1
-      if target then
-         _, position = value:find(target, 1, true)
-         compare.check(position, "no '" .. target .. "' in the text")
+      local function flip(position)
+         return string.char(value:byte(position) ~ 1)
       end
-      return value:sub(1, position - 1)
-         .. string.char(value:byte(position) ~ 1) .. value:sub(position + 1)
+      if not target then
+         local middle = #value // 2 + 1
+         return value:sub(1, middle - 1) .. flip(middle)
+            .. value:sub(middle + 1)
+      end
+      local parts, start = {}, 1
+      local first, last = value:find(target, 1, true)
+      compare.check(first, "the text to damage was not found")
+      while first do
+         parts[#parts + 1] = value:sub(start, last - 1) .. flip(last)
+         start = last + 1
+         first, last = value:find(target, start, true)
+      end
+      return table.concat(parts) .. value:sub(start)
    elseif type(value) == "number" then
       return value + 1
    elseif type(value) == "boolean" then
