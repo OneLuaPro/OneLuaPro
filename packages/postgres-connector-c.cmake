@@ -27,5 +27,8 @@ olp_package(postgres-connector-c VERSION ${POSTGRES_CONNECTOR_C_VER}
   TITLE "PostgreSQL client"
   URL https://github.com/OneLuaPro/postgres-connector-c
   DESCRIPTION "PostgreSQL client library (libpq)")
+# licenses/PostgreSQL.txt: notices of third-party code that are only in the
+# headers of the source files. Compare them after an update of PostgreSQL.
 olp_license_files(postgres-connector-c
-  <BINARY_DIR>/_deps/postgres_source-src/COPYRIGHT)
+  <BINARY_DIR>/_deps/postgres_source-src/COPYRIGHT
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/PostgreSQL.txt")

@@ -24,5 +24,9 @@ olp_package(luadaqmx VERSION ${LUADAQMX_VER}
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/luadaqmx
   DESCRIPTION "Data acquisition via NI-DAQmx")
+# licenses/NI-DAQmx.txt: copyright notice that the license of NI-DAQmx asks for.
+olp_license_files(luadaqmx
+  LICENSE
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/NI-DAQmx.txt")
 olp_doc(luadaqmx PATH luadaqmx/luadaqmx.html
   LABEL "NI-DAQmx Hardware Interface")

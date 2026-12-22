@@ -139,7 +139,7 @@ The original license texts of all shipped packages are collected at the end of t
 | The package contains third-party code with its own license files. | `olp_license_files(lua-openssl LICENSE deps/lua-compat/LICENSE)` |
 | A file in the top folder does not apply. | `olp_license_files(zstd LICENSE)`, because `COPYING` is the alternative GPL text |
 | Third-party sources are downloaded while the package is configured. | `<BINARY_DIR>/_deps/<name>-src/LICENSE` (duckdb) |
-| There is no license file at all. | Put the text into `packages/licenses` and give its absolute path (ca-bundle) |
+| There is no license file at all, or a notice is only in the header of source files. | Put the text into `packages/licenses` and give its absolute path (ca-bundle, gdal) |
 
 To find the candidates, build the package once and run this in its source folder `OneLuaPro\<name>\src\<name>`:
 
@@ -148,6 +148,8 @@ git ls-files --recurse-submodules | findstr /i "licen copying copyright notice"
 ```
 
 Then decide for each hit whether its code ends up in the distribution. Tests, examples, documentation tools and parts that are switched off do not count. Two things are not found this way: sources downloaded later (look into `_deps` of the build tree) and third-party code whose license only stands in the header of its source files.
+
+Such notices of the source files are collected in one text per package in `packages/licenses`, for example `GDAL.txt`: every notice once, unchanged except for the comment characters, with the source file it comes from. Only code that ends up in the distribution counts. Code in the public domain or under the license of the package itself needs no entry.
 
 A pattern that matches no file stops the build with a list of everything that is missing. Third-party code that upstream *adds* is not noticed automatically, so repeat the search when such a package is updated.
 
@@ -194,7 +196,7 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 ## Updating a package
 
 1. Change `<NAME>_VER`. For `ca-bundle` and other downloads by `URL`, change `URL_HASH` together with the version.
-2. Compare the license with the old version. If the package has an `olp_license_files()` with third-party code, repeat the [search](#license-texts).
+2. Compare the license with the old version. If the package has an `olp_license_files()` with third-party code, repeat the [search](#license-texts). If it has its own text in `packages/licenses`, compare that with the new source files.
 3. Check whether a [patch](#patches) of the package is still needed and still applies.
 4. Build and test.
 

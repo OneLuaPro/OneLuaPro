@@ -24,5 +24,9 @@ olp_package(lua4882 VERSION ${LUA4882_VER}
   CATEGORY "Hardware & System Interfaces"
   URL https://github.com/OneLuaPro/lua4882
   DESCRIPTION "GPIB instruments via NI-488.2")
+# licenses/NI-488.2.txt: copyright notice that the license of NI-488.2 asks for.
+olp_license_files(lua4882
+  LICENSE
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/NI-488.2.txt")
 olp_doc(lua4882 PATH lua4882/lua4882.html
   LABEL "GPIB Instrumentation Interface")

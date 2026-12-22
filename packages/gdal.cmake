@@ -138,6 +138,8 @@ olp_package(gdal VERSION ${GDAL_VER}
   TITLE "GDAL"
   URL https://github.com/OSGeo/gdal
   DESCRIPTION "Geospatial data formats")
+# licenses/GDAL.txt: notices of third-party code that are only in the
+# headers of the source files. Compare them after an update of GDAL.
 olp_license_files(gdal
   LICENSE.TXT
   ogr/ogrsf_frmts/flatgeobuf/LICENSE
@@ -145,4 +147,5 @@ olp_license_files(gdal
   ogr/ogrsf_frmts/geojson/libjson/COPYING
   ogr/ogrsf_frmts/pmtiles/pmtiles/LICENSE
   port/LICENCE_minizip
-  third_party/fast_float/LICENSE-MIT)
+  third_party/fast_float/LICENSE-MIT
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/GDAL.txt")

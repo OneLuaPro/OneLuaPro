@@ -43,3 +43,8 @@ olp_package(mariadb-connector-c VERSION ${MARIADB_CONNECTOR_C_VER}
   TITLE "MariaDB Connector/C"
   URL https://github.com/mariadb-corporation/mariadb-connector-c
   DESCRIPTION "MySQL/MariaDB client library")
+# licenses/MariaDB.txt: notices of third-party code that are only in the
+# headers of the source files. Compare them after an update of MariaDB.
+olp_license_files(mariadb-connector-c
+  COPYING.LIB
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/MariaDB.txt")

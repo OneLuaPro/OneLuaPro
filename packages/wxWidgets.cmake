@@ -70,6 +70,8 @@ olp_package(wxWidgets VERSION ${WXWIDGETS_VER}
   KIND DEPENDENCY LICENSE "LGPL-2.0-or-later WITH WxWindows-exception-3.1"
   URL https://github.com/wxWidgets/wxWidgets
   DESCRIPTION "Cross-platform GUI framework")
+# licenses/wxWidgets.txt: notices of third-party code that are only in the
+# headers of the source files. Compare them after an update of wxWidgets.
 olp_license_files(wxWidgets
   docs/licence.txt
   docs/lgpl.txt
@@ -80,4 +82,5 @@ olp_license_files(wxWidgets
   src/png/LICENSE
   src/stc/scintilla/License.txt
   src/tiff/COPYRIGHT
-  src/zlib/LICENSE)
+  src/zlib/LICENSE
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/wxWidgets.txt")

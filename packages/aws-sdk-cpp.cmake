@@ -65,6 +65,8 @@ olp_package(aws-sdk-cpp VERSION ${AWS_SDK_CPP_VER}
   TITLE "AWS SDK for C++"
   URL https://github.com/aws/aws-sdk-cpp
   DESCRIPTION "AWS sign-in and credentials")
+# licenses/AWS-SDK.txt: notices of third-party code that are only in the
+# headers of the source files. Compare them after an update of the AWS SDK.
 olp_license_files(aws-sdk-cpp
   LICENSE*
   NOTICE.txt
@@ -72,4 +74,6 @@ olp_license_files(aws-sdk-cpp
   crt/aws-crt-cpp/NOTICE
   crt/aws-crt-cpp/crt/aws-c*/LICENSE
   crt/aws-crt-cpp/crt/aws-c*/NOTICE
-  crt/aws-crt-cpp/crt/aws-c-common/THIRD-PARTY-LICENSES.txt)
+  crt/aws-crt-cpp/crt/aws-c-common/THIRD-PARTY-LICENSES.txt
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/AWS-SDK.txt"
+  "${CMAKE_CURRENT_SOURCE_DIR}/packages/licenses/xxHash.txt")

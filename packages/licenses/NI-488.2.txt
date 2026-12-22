@@ -1,0 +1,7 @@
+NI-488.2
+
+lua4882 uses the NI-488.2 software of National Instruments:
+
+Copyright © 2001-2007 National Instruments Corporation. All Rights Reserved.
+
+https://www.ni.com/en/about-ni/legal/software-license-agreement.html

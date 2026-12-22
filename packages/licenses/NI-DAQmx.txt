@@ -1,0 +1,7 @@
+NI-DAQmx
+
+luadaqmx uses the NI-DAQmx software of National Instruments:
+
+Copyright © 2003-2026 National Instruments Corporation. All Rights Reserved.
+
+https://www.ni.com/en/about-ni/legal/software-license-agreement.html
