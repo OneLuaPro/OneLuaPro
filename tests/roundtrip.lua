@@ -5,7 +5,7 @@
 -- This shows whether the modules work together, in one process.
 --
 --   lua roundtrip.lua [-v] [--pass <file>] [--skip <station>]...
---                     [--rs232 <port> <port>] [--servers]
+--                     [--rs232 <port> <port>] [--servers] [--cloud]
 --
 -- The lua.exe that runs the script decides which distribution is tested.
 -- docs/roundtrip.md describes the stations and how to add one.
@@ -18,7 +18,7 @@ local argparse = require "argparse"
 local STATIONS = {
    "settings", "instrument", "rs232", "evaluate", "repack", "sqlite",
    "duckdb", "postgres", "mariadb", "firebird", "oracle", "excel", "word",
-   "seal", "file", "unpack", "download", "goal",
+   "seal", "file", "cloud", "unpack", "download", "goal",
 }
 
 local here = arg[0]:match("^(.*)[/\\]") or "."
@@ -36,6 +36,8 @@ parser:option("--rs232", "Two serial ports that are connected with a null"
    .. " modem cable, for example COM3 COM4.")
    :argname "<port>":args(2)
 parser:flag("--servers", "Visit the database servers whose environment"
+   .. " variables are set.")
+parser:flag("--cloud", "Travel through the cloud services whose environment"
    .. " variables are set.")
 parser:flag("-v --verbose", "Show where an error was raised.")
 local args = parser:parse()
@@ -103,6 +105,7 @@ local function visit(station, input, damageAt)
    local trip = {
       known = known, stations = STATIONS, folder = temp, root = root,
       ports = args.rs232, servers = args.servers,
+      cloud = args.cloud,
       count = 0, damaged = nil, files = {}, notes = {},
    }
    function trip:handover(name, value, target)

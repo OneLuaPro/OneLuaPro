@@ -15,7 +15,7 @@ OneLuaPro-<version>-x64\bin\lua.exe ..\tests\roundtrip.lua
 
 The `lua.exe` that runs the script decides which distribution is tested: the one in the build directory, an unpacked ZIP archive or an installed one. A module that is loaded from another place is a failure. The scripts are not shipped.
 
-The last lines must be `<n> stations, <n> skipped, 0 failed` and the name of the travel pass. The exit code is then 0, otherwise 1. A station is skipped if it cannot run on this computer: `excel` and `word` without Microsoft Office, `download` without Internet, `rs232` and the database servers without the options below. The pass shows the reason. `--skip <station>` leaves out a station, for example `--skip excel --skip word`. After a failure the trip goes on with the original packet, so one broken module does not affect the stations behind it.
+The last lines must be `<n> stations, <n> skipped, 0 failed` and the name of the travel pass. The exit code is then 0, otherwise 1. A station is skipped if it cannot run on this computer: `excel` and `word` without Microsoft Office, `download` without Internet, `rs232`, the database servers and `cloud` without the options below. The pass shows the reason. `--skip <station>` leaves out a station, for example `--skip excel --skip word`. After a failure the trip goes on with the original packet, so one broken module does not affect the stations behind it.
 
 `--rs232 <port> <port>` includes the station `rs232`. It needs two serial ports of the same computer, for example those of a USB adapter, that are connected with a null modem cable or adapter. Three wires are enough (RXD and TXD crossed, GND), because no handshake lines are used. The names of the ports are in the Device Manager:
 
@@ -33,6 +33,16 @@ OneLuaPro-<version>-x64\bin\lua.exe ..\tests\roundtrip.lua --rs232 COM3 COM4
 | `oracle` | `ORACLE_TEST_HOST`, `_PORT`, `_NAME`, `_USER`, `_PASSWORD` | Oracle Instant Client; without `ORACLE_TEST_PORT` the port is 1521 |
 
 The user must be allowed to create tables. The stations create and delete tables whose names begin with `olp_roundtrip_`, so only one run at a time can use a database. The travel pass shows whether the connection is encrypted; this is only information. User names and passwords appear in it as `***`.
+
+`--cloud` includes the station `cloud`. The packet travels to every service whose environment variables are set; the travel pass shows the way and the first missing variable of the other ones. The variables are the same as for the live tests of lcloud, described in `tests/README.txt` of its repository:
+
+| Service | Environment variables |
+| --- | --- |
+| AWS S3 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `AWS_TEST_S3_URL` or `AWS_TEST_S3_BUCKET` |
+| Azure Blob Storage | `AZURE_STORAGE_CONNECTION_STRING`, or `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` and `AZURE_STORAGE_ACCOUNT`; always `AZURE_TEST_CONTAINER` |
+| Google Cloud Storage | `GCS_HMAC_ACCESS_ID`, `GCS_HMAC_SECRET`, `GCS_TEST_URL` |
+
+The account must be allowed to write, read, list and delete objects. Every visit uses a new folder `olp-roundtrip-<random>` with one object of a few kilobytes and removes it at the end. Only a crash or a broken connection can leave one behind. Keys, passwords and the connection string appear in the travel pass as `***`, names of buckets and containers do not.
 
 The travel pass is a text file with the same content as the screen, `olp-roundtrip.txt` in the folder of `TEMP`, or the file given with `--pass <file>`. The name of a station is on the disk before the station starts. If `lua.exe` crashes, the last line names the station. `-v` adds the place in the source where an error was raised.
 
@@ -55,13 +65,14 @@ The travel pass is a text file with the same content as the screen, `olp-roundtr
 | `word` | The measurement as text of a Word document, which is read without Word | LuaCOM, dkjson, lua-cjson, lua-openssl, lua-zlib |
 | `seal` | Compression, AES-256 encryption and checksums, checked with published reference values and a function of Windows | dkjson, LuaSocket, lua-zlib, lua-openssl, luacrc32c, lua-ffi |
 | `file` | File with umlauts and emoji in its name, written with `io`, found and read by other modules | LuaFileSystem, luv, luacrc32c |
+| `cloud` | The file is uploaded to AWS S3, copied from there to Azure and on to Google Cloud Storage, and downloaded again; DuckDB reads every copy with its own network code | lcloud, Lua-cURL, luasql.duckdb, lua-openssl |
 | `unpack` | The seal is opened, also the one of a packet that was sealed with Python and `openssl` | lua-openssl, lua-zlib, lua-cjson |
 | `download` | The same file over HTTPS with three modules, checked with SHA-256; a wrong certificate has to be refused | Lua-cURL, LuaSec, luasql.duckdb, LuaSocket, lua-openssl |
 | `goal` | Comparison with the original, colored messages | Penlight, mediator, say, lua-term |
 
 The packet is in `tests/roundtrip/packet.lua`. It contains what often goes wrong: umlauts, emojis, an empty text, integers beyond 2^53, `1` beside `1.0`, numbers with 17 digits and all 256 bytes. Integers must stay integers and floats must stay floats, unless a station explicitly allows a loss.
 
-DuckDB has 14 extensions. In the station `duckdb`, those that need a server (aws, azure, mysql_scanner, odbc_scanner, postgres_scanner) are only checked for being loaded. The stations `postgres` and `mariadb` use two of them. LuaSQL has a detailed test of its own for them, `checks/duckdb_extensions.lua`.
+DuckDB has 14 extensions. In the station `duckdb`, those that need a server (aws, azure, mysql_scanner, odbc_scanner, postgres_scanner) are only checked for being loaded. The stations `postgres`, `mariadb` and `cloud` use four of them. LuaSQL has a detailed test of its own for them, `checks/duckdb_extensions.lua`.
 
 Excel and Word start invisibly, once for all visits of their station, and are closed at its end. Excel calculates with 15 digits, so the serial number travels as text. If one of them does not answer because it waits for the user, for example for an activation, the run stops there: end the process in the Task Manager, start the program once by hand and clear the message.
 
