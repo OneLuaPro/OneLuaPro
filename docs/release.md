@@ -38,7 +38,7 @@ Always build a release in a new, empty build directory, so that nothing from ear
 
 ## 3. Test
 
-**TBD:** Which tests are necessary is not decided yet. The following list is only a proposal. All tests run on Windows 10.
+All of these tests must pass before a release. They run on Windows 10, in the build directory of the release.
 
 1. Check that all programs and modules are linked statically, so that they need no DLLs except those of Windows. The script must end with `0 failed`; `-v` shows the DLLs of every file:
 
@@ -46,10 +46,10 @@ Always build a release in a new, empty build directory, so that nothing from ear
    OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\win-dependency-check.lua OneLuaPro-5.5.1.1-x64
    ```
 
-2. Send a packet of data through the modules, see [roundtrip.md](roundtrip.md). The script must end with `0 failed`. With Microsoft Office and Internet only `rs232`, the four database servers and `cloud` are skipped. The options `--rs232 <port> <port>`, `--servers` and `--cloud` include them:
+2. Send a packet of data through the modules, see [roundtrip.md](roundtrip.md). For a release no station may be skipped, so the script must end with `0 skipped, 0 failed`. The line of `cloud` must also show `(S3 - Azure - Google)`, because a missing service is not counted as skipped. This needs Microsoft Office, Internet, two connected serial ports, the four database servers and accounts for the three cloud services; the environment variables for servers and cloud must be set in the same command prompt:
 
    ```cmd
-   OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\roundtrip.lua
+   OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\roundtrip.lua --rs232 COM3 COM4 --servers --cloud
    ```
 
 3. Test the other modules and the programs, see [modules.md](modules.md). The script must end with `0 failed`:
