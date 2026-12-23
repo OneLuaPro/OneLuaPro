@@ -218,3 +218,4 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 - [ ] `AGENTS.md` names the package in its task list, if it opens up a new kind of task.
 - [ ] `lua tests\win-dependency-check.lua <distribution folder>` ends with `0 failed`. A new DLL of Windows is added to the list `ALLOWED` in the script, a DLL that the user has to install to `ALLOWED_FOR`. All other DLLs must be linked statically.
 - [ ] `lua tests\roundtrip.lua` ends with `0 failed`. A module that reads, writes, transports or computes data gets a place in a station, see [roundtrip.md](roundtrip.md#adding-a-station).
+- [ ] `lua tests\modules.lua` ends with `0 failed`. It names a new package that has no test yet, see [modules.md](modules.md#adding-a-test).
