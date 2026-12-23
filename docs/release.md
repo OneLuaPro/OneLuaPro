@@ -46,7 +46,7 @@ Always build a release in a new, empty build directory, so that nothing from ear
    OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\win-dependency-check.lua OneLuaPro-5.5.1.1-x64
    ```
 
-2. Send a packet of data through the modules, see [roundtrip.md](roundtrip.md). The script must end with `0 failed`. With Microsoft Office and Internet no station is skipped:
+2. Send a packet of data through the modules, see [roundtrip.md](roundtrip.md). The script must end with `0 failed`. With Microsoft Office and Internet only `rs232` is skipped, and nothing with two connected serial ports and `--rs232 <port> <port>`:
 
    ```cmd
    OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\roundtrip.lua

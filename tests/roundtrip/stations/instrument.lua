@@ -4,39 +4,15 @@
 -- answers are taken apart with a grammar (LPeg).
 
 local compare = require "roundtrip.compare"
+local scpi = require "roundtrip.scpi"
 local check = compare.check
 
 local TIMEOUT = 10              -- s
 
-local COMMANDS = {
-   "*IDN?", "SYST:NOTE?", "SYST:COMM?", "CAL:NUMB?", "MEAS:RAMP?",
-   "MEAS:TONE?", "DATA:RAW?", "QUIT",
-}
-
 -- The instrument. This function runs in the thread and gets everything it
 -- needs as arguments. It ends when all connections are closed.
-local function instrument(linda, memory, connections, timeout)
+local function instrument(linda, answers, connections, timeout)
    local socket = require "socket"
-
-   -- binary data as in IEEE 488.2: "#", number of digits, length, data
-   local function block(data)
-      local length = tostring(#data)
-      return "#" .. #length .. length .. data
-   end
-   local function list(values)
-      local texts = {}
-      for i, value in ipairs(values) do texts[i] = tostring(value) end
-      return table.concat(texts, ",")
-   end
-   local answers = {
-      ["*IDN?"] = ("OneLuaPro,%s,%d,1.0"):format(memory.device, memory.serial),
-      ["SYST:NOTE?"] = block(memory.note),
-      ["SYST:COMM?"] = block(memory.comment),
-      ["CAL:NUMB?"] = list(memory.numbers),
-      ["MEAS:RAMP?"] = list(memory.ramp),
-      ["MEAS:TONE?"] = list(memory.tone),
-      ["DATA:RAW?"] = block(memory.raw),
-   }
 
    local listener = assert(socket.bind("127.0.0.1", 0))
    local _, port = assert(listener:getsockname())
@@ -56,7 +32,7 @@ local function instrument(linda, memory, connections, timeout)
          else
             local command = ready:receive("*l")
             if command and command ~= "QUIT" then
-               ready:send((answers[command] or "ERROR") .. "\n")
+               ready:send(answers[command] or "ERROR\n")
             else
                ready:close()
                closed = closed + 1
@@ -111,43 +87,12 @@ local function fetch(port, connections)
                if open == 0 then finish() end
             end
          end)
-         handle:write(table.concat(COMMANDS, "\n") .. "\n")
+         handle:write(table.concat(scpi.COMMANDS, "\n") .. "\n")
       end)
    end
    uv.run()
    check(not problem, problem)
    return answers
-end
-
--- Takes the answers to all commands apart.
-local function parse(text)
-   local lpeg = require "lpeg"
-   local P, R, S, C, Ct, Cg = lpeg.P, lpeg.R, lpeg.S, lpeg.C, lpeg.Ct, lpeg.Cg
-
-   local newline = P "\n"
-   local digits = R "09" ^ 1
-   local number = S "+-" ^ -1 * digits * (P "." * R "09" ^ 0) ^ -1
-      * (S "eE" * S "+-" ^ -1 * digits) ^ -1 / tonumber
-   local list = Ct(number * ("," * number) ^ 0)
-   local field = C((1 - S ",\n") ^ 1)
-   local block = lpeg.Cmt("#", function(subject, position)
-      local digitCount = tonumber(subject:sub(position, position))
-      if not digitCount then return nil end
-      local start = position + 1 + digitCount
-      local length = tonumber(subject:sub(position + 1, start - 1))
-      if not length or start + length - 1 > #subject then return nil end
-      return start + length, subject:sub(start, start + length - 1)
-   end)
-   local answers = Ct(
-      "OneLuaPro," * Cg(field, "device")
-      * "," * Cg(digits / tonumber, "serial") * ",1.0" * newline
-      * Cg(block, "note") * newline
-      * Cg(block, "comment") * newline
-      * Cg(list, "numbers") * newline
-      * Cg(list, "ramp") * newline
-      * Cg(list, "tone") * newline
-      * Cg(block, "raw") * newline) * -1
-   return check(answers:match(text), "LPeg: the answers do not fit the grammar")
 end
 
 -- Waits with two modules and measures the time with two others.
@@ -187,7 +132,8 @@ return {
 
       local linda = lanes.linda()
       local start = lanes.gen("*", { name = "instrument" }, instrument)
-      local lane = start(linda, trip.known.readings, connections, TIMEOUT)
+      local lane = start(linda, scpi.answers(trip.known.readings), connections,
+                         TIMEOUT)
       local _, port = linda:receive(TIMEOUT, "port")
       if not port then
          local _, err = lane:join(TIMEOUT)
@@ -202,7 +148,8 @@ return {
       local readings
       for i = 1, connections do
          local answer = trip:handover("connection " .. i, answers[i])
-         readings = parse(answer)
+         readings = check(scpi.parse(answer),
+                          "LPeg: the answers do not fit the grammar")
          compare.same("connection " .. i, readings, trip.known.readings)
       end
       compare.same("samples", #readings.tone, settings.instrument.samples)

@@ -5,6 +5,7 @@
 -- This shows whether the modules work together, in one process.
 --
 --   lua roundtrip.lua [-v] [--pass <file>] [--skip <station>]...
+--                     [--rs232 <port> <port>]
 --
 -- The lua.exe that runs the script decides which distribution is tested.
 -- docs/roundtrip.md describes the stations and how to add one.
@@ -15,8 +16,8 @@ local argparse = require "argparse"
 
 -- the stations in the order of the trip, files in roundtrip/stations
 local STATIONS = {
-   "settings", "instrument", "evaluate", "repack", "sqlite", "duckdb",
-   "excel", "word", "seal", "file", "unpack", "download", "goal",
+   "settings", "instrument", "rs232", "evaluate", "repack", "sqlite",
+   "duckdb", "excel", "word", "seal", "file", "unpack", "download", "goal",
 }
 
 local here = arg[0]:match("^(.*)[/\\]") or "."
@@ -30,6 +31,9 @@ parser:option("--pass", "File for the travel pass"
    .. " (default: olp-roundtrip.txt in the folder of TEMP).")
 parser:option("--skip", "Leave out a station, can be repeated.")
    :argname "<station>":count "*":choices(STATIONS)
+parser:option("--rs232", "Two serial ports that are connected with a null"
+   .. " modem cable, for example COM3 COM4.")
+   :argname "<port>":args(2)
 parser:flag("-v --verbose", "Show where an error was raised.")
 local args = parser:parse()
 
@@ -74,6 +78,7 @@ end
 local function visit(station, input, damageAt)
    local trip = {
       known = known, stations = STATIONS, folder = temp, root = root,
+      ports = args.rs232,
       count = 0, damaged = nil, files = {},
    }
    function trip:handover(name, value, target)
