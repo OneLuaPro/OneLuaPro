@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lsleep
 #set(LSLEEP_VER "origin/master")
-set(LSLEEP_VER "v1.05-6-g531d702")
+set(LSLEEP_VER "v1.05-8-g12e73ae")
 ExternalProject_Add(lsleep
   PREFIX ${PROJECT_NAME}/lsleep
   GIT_REPOSITORY https://github.com/OneLuaPro/lsleep.git

@@ -24,7 +24,7 @@ The travel pass is a text file with the same content as the screen, `olp-roundtr
 | Station | What happens | Modules |
 | --- | --- | --- |
 | `settings` | Settings of the instrument as INI text, name with umlauts and emoji | inifile, luautf8 |
-| `instrument` | A simulated SCPI instrument in a thread of its own is read over 4 TCP connections at the same time, the answers are parsed | Lanes, LuaSocket, luv, LPeg, luasystem, lsleep |
+| `instrument` | A simulated SCPI instrument in a thread of its own is read over 4 TCP connections at the same time, the answers are parsed; before that, the waiting times of the sleep functions are measured | Lanes, LuaSocket, luv, LPeg, luasystem, lsleep |
 | `evaluate` | Smoothing, slope, Fourier transform; the results are known from mathematics | luaSGF, lcomplex |
 | `repack` | JSON, YAML and XML, each JSON text is read by the other module; binary data as Base64 | lua-cjson, dkjson, lyaml, Penlight, LuaSocket, lua-openssl |
 | `sqlite` | SQLite file written with one module, read and copied with another one, which also calls a Lua function from SQL and functions of sqlean | luasql.sqlite3, lsqlite3, lua-openssl |

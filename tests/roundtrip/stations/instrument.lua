@@ -156,8 +156,9 @@ local function settle(seconds)
    local lsleep = require "lsleep"
    local uv = require "luv"
    local waits = {
-      lsleep = function() lsleep.usleep(math.floor(seconds * 1000000)) end,
-      luasystem = function() system.sleep(seconds) end,
+      ["lsleep.sleep"] = function() lsleep.sleep(seconds) end,
+      ["lsleep.usleep"] = function() lsleep.usleep(seconds * 1000000) end,
+      ["system.sleep"] = function() system.sleep(seconds) end,
    }
    for name, wait in pairs(waits) do
       local start, startUv = system.monotime(), uv.hrtime()
