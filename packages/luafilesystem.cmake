@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luafilesystem
 #set(LUAFILESYSTEM_VER "origin/master")
-set(LUAFILESYSTEM_VER "v1_9_0-21-gac4f42a")
+set(LUAFILESYSTEM_VER "v1_9_0-25-gd89eec2")
 ExternalProject_Add(luafilesystem
   PREFIX ${PROJECT_NAME}/luafilesystem
   GIT_REPOSITORY https://github.com/OneLuaPro/luafilesystem.git
