@@ -5,7 +5,7 @@
 -- This shows whether the modules work together, in one process.
 --
 --   lua roundtrip.lua [-v] [--pass <file>] [--skip <station>]...
---                     [--rs232 <port> <port>]
+--                     [--rs232 <port> <port>] [--servers]
 --
 -- The lua.exe that runs the script decides which distribution is tested.
 -- docs/roundtrip.md describes the stations and how to add one.
@@ -17,7 +17,8 @@ local argparse = require "argparse"
 -- the stations in the order of the trip, files in roundtrip/stations
 local STATIONS = {
    "settings", "instrument", "rs232", "evaluate", "repack", "sqlite",
-   "duckdb", "excel", "word", "seal", "file", "unpack", "download", "goal",
+   "duckdb", "postgres", "mariadb", "firebird", "oracle", "excel", "word",
+   "seal", "file", "unpack", "download", "goal",
 }
 
 local here = arg[0]:match("^(.*)[/\\]") or "."
@@ -34,6 +35,8 @@ parser:option("--skip", "Leave out a station, can be repeated.")
 parser:option("--rs232", "Two serial ports that are connected with a null"
    .. " modem cable, for example COM3 COM4.")
    :argname "<port>":args(2)
+parser:flag("--servers", "Visit the database servers whose environment"
+   .. " variables are set.")
 parser:flag("-v --verbose", "Show where an error was raised.")
 local args = parser:parse()
 
@@ -67,9 +70,30 @@ local function checkOrigin(module)
                  "module " .. module .. " is loaded from " .. path)
 end
 
+-- Names and passwords that must not appear in the travel pass.
+local secrets = {}
+
+local function addSecret(value)
+   if value == "" then return end
+   -- also as a part of SQL or of a connection string
+   for _, text in ipairs { value, (value:gsub("'", "''")),
+                           (value:gsub("[\\']", "\\%0")) } do
+      secrets[#secrets + 1] = text
+   end
+   table.sort(secrets, function(a, b) return #a > #b end)
+end
+
+local function mask(text)
+   for _, secret in ipairs(secrets) do
+      text = text:gsub(secret:gsub("%p", "%%%0"), "***")
+   end
+   return text
+end
+
 local function onError(err)
    if type(err) == "table" then return err end -- of trip:skip
-   return args.verbose and debug.traceback(tostring(err), 2) or tostring(err)
+   err = mask(tostring(err))
+   return args.verbose and debug.traceback(err, 2) or err
 end
 
 -- One visit of a station. The station passes everything that goes from one
@@ -78,8 +102,8 @@ end
 local function visit(station, input, damageAt)
    local trip = {
       known = known, stations = STATIONS, folder = temp, root = root,
-      ports = args.rs232,
-      count = 0, damaged = nil, files = {},
+      ports = args.rs232, servers = args.servers,
+      count = 0, damaged = nil, files = {}, notes = {},
    }
    function trip:handover(name, value, target)
       self.count = self.count + 1
@@ -92,6 +116,10 @@ local function visit(station, input, damageAt)
    function trip:skip(reason)
       error({ skipped = reason }, 0)
    end
+   -- Adds a remark to the line of the station in the travel pass.
+   function trip:note(text) self.notes[#self.notes + 1] = mask(text) end
+   -- From now on this text appears as *** in all messages.
+   function trip:secret(value) addSecret(value) end
    -- Returns the name of a temporary file, which is deleted after the visit.
    function trip:file(name)
       local path = ("%s/olp-roundtrip-%s-%s"):format(temp, RUN, name)
@@ -184,8 +212,10 @@ for number, name in ipairs(STATIONS) do
    end
 
    if ok then
-      report(("ok      %6.3f s  %d damages noticed  %s\n"):format(
-         seconds, trip.count, table.concat(station.modules, ", ")))
+      local notes = table.concat(trip.notes, ", ")
+      report(("ok      %6.3f s  %d damages noticed  %s%s\n"):format(
+         seconds, trip.count, table.concat(station.modules, ", "),
+         notes ~= "" and " (" .. notes .. ")" or ""))
    else
       -- the trip goes on with the known packet
       cargo[station.output] = known[station.output]
