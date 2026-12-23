@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # moonusb
 #set(MOONUSB_VER "origin/master")
-set(MOONUSB_VER "v0.1-32-ga5786c4")
+set(MOONUSB_VER "v0.1-33-ga01869e")
 ExternalProject_Add(moonusb
   PREFIX ${PROJECT_NAME}/moonusb
   GIT_REPOSITORY https://github.com/OneLuaPro/moonusb.git
