@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lyaml
 # set(LYAML_VER "origin/master")
-set(LYAML_VER "v6.2.9-0-27-g391ba8b")
+set(LYAML_VER "v6.2.9-0-28-gccfc3f0")
 ExternalProject_Add(lyaml
   PREFIX ${PROJECT_NAME}/lyaml
   GIT_REPOSITORY https://github.com/OneLuaPro/lyaml.git

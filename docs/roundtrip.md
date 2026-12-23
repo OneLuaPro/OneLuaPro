@@ -48,7 +48,7 @@ If the same library writes and reads, its errors can cancel each other out. Ther
 These losses are known and avoided by the packet:
 
 - lua-cjson writes 14 digits by default, and `1.0` as `1`.
-- lyaml cuts a text at a zero byte when it loads it, and crashes when it dumps a text that is not valid UTF-8. Binary data must be packed as Base64.
+- lyaml refuses to dump a text that is not valid UTF-8. Binary data must be packed as Base64.
 
 ## Trial with a damaged packet
 
