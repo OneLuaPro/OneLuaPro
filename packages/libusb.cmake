@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # libusb
-set(LIBUSB_VER "v1.0.30-168-g0d6c6748")
+set(LIBUSB_VER "v1.0.30-227-g8d8bff26")
 ExternalProject_Add(libusb
   PREFIX ${PROJECT_NAME}/libusb
   GIT_REPOSITORY https://github.com/OneLuaPro/libusb.git
