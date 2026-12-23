@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luasocket
 #set(LUASOCKET_VER "origin/master")
-set(LUASOCKET_VER "v3.1.0-76-g7a8bda7")
+set(LUASOCKET_VER "v3.1.0-105-ge07418c")
 ExternalProject_Add(luasocket
   PREFIX ${PROJECT_NAME}/luasocket
   GIT_REPOSITORY https://github.com/OneLuaPro/luasocket.git
