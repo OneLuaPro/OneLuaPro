@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # distro
 # set(DISTRO_VER "origin/master")
-set(DISTRO_VER "v2.1.0")
+set(DISTRO_VER "v2.1.1")
 ExternalProject_Add(distro
   PREFIX ${PROJECT_NAME}/distro
   GIT_REPOSITORY https://github.com/OneLuaPro/distro.git
