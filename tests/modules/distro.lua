@@ -25,6 +25,8 @@ return {
          count = count + 1
       end
       check(count > 0, "chksum.dll is empty")
+      -- it would never match, DistroCheck would always report a difference
+      check(not hashes["chksum.dll"], "chksum.dll contains its own checksum")
       return ("%s, %d checksums"):format(version, count)
    end,
 }

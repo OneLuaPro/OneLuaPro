@@ -31,7 +31,7 @@ No device, driver or server is necessary. Temporary files are in a folder `olp-m
 | `lua` | `lua.exe`, `luac.exe` and `wlua.exe`, with umlauts and emoji in parameters and file names |
 | `luacheck`, `ldoc`, `busted` | The programs work on small files; `luacheck` and `busted` also have to report an error, `luacheck` must know the syntax of Lua 5.5 |
 | `luassert`, `lunit`, `cliargs` | A right and a wrong case each |
-| `distro` | Version of the distribution; if there is a `chksum.dll`, its checksums can be read. DistroCheck compares them with the files. |
+| `distro` | Version of the distribution; if there is a `chksum.dll`, its checksums can be read and it does not list itself. DistroCheck compares them with the files. |
 | `wxlua` | An invisible window with text and a picture. A thread of Lanes sends it a message through wxLanesBridge. |
 | `luaping` | `127.0.0.1` answers, a name that does not exist is an error |
 | `moonusb` | List of the USB devices, no device is opened |

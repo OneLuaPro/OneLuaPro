@@ -15,9 +15,10 @@ foreach(FILE_PATH IN LISTS ALL_FILES)
   set(FULL_PATH "${TARGET_DIR}/${FILE_PATH}")
   
     # Security and integrity checks:
-    # - Exclude the checksum file itself to prevent self-inclusion
+    # - Exclude chksum.dll of an earlier build in the same folder, it is replaced
+    #   below and would never match its own checksum
     # - Ensure only files are processed as file(SHA256) does not support directories    
-    if(NOT FILE_PATH STREQUAL "${STREQUAL}" AND NOT IS_DIRECTORY "${FULL_PATH}")
+    if(NOT FILE_PATH STREQUAL "chksum.dll" AND NOT IS_DIRECTORY "${FULL_PATH}")
         
         # Calculate SHA256 digest
         file(SHA256 "${FULL_PATH}" FILE_HASH)
