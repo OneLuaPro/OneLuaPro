@@ -1,15 +1,16 @@
 # Development tools
 
-The scripts in `tools/` help to maintain the packages. They work with every repository on GitHub, only read, and are not shipped.
+The scripts in `tools/` help to maintain the packages and to look after the releases. They only read from GitHub and are not shipped.
 
 - [Preparation](#preparation)
 - [New commits in forks](#new-commits-in-forks)
 - [Issues of a repository](#issues-of-a-repository)
+- [Downloads of the releases](#downloads-of-the-releases)
 - [Adding a tool](#adding-a-tool)
 
 ## Preparation
 
-The scripts run with the `lua.exe` of a OneLuaPro distribution and need a GitHub token in the environment variable `GITHUB_TOKEN`. The token needs no permissions, because the scripts only read public data:
+The scripts run with the `lua.exe` of a OneLuaPro distribution. All except `downloads.lua` need a GitHub token in the environment variable `GITHUB_TOKEN`. The token needs no permissions, because the scripts only read public data:
 
 ```cmd
 set GITHUB_TOKEN=<token>
@@ -42,6 +43,20 @@ lua tools\issue-download.lua lunarmodules/luafilesystem
 ```
 
 The result is `luafilesystem-issues.md` in the current directory. Git ignores these files in the base directory of the repository.
+
+## Downloads of the releases
+
+`downloads.lua` shows a table with the number of downloads of all OneLuaPro releases. It needs no token:
+
+```cmd
+lua tools\downloads.lua
+```
+
+If a release has several ZIP archives, for example for Windows 7 and Windows 10, the table shows their sum. Checksum files are not counted. With a version, the script shows every file of this release:
+
+```cmd
+lua tools\downloads.lua 5.5.1.0
+```
 
 ## Adding a tool
 

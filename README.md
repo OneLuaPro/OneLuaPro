@@ -44,7 +44,7 @@ The text of a GitHub release, with all changed package versions, is generated wi
 
 ### Development Tools
 
-The scripts in `tools/` list new commits in the forks of a repository and download its issues, see [docs/tools.md](docs/tools.md).
+The scripts in `tools/` list new commits in the forks of a repository, download its issues and show the downloads of the releases, see [docs/tools.md](docs/tools.md).
 
 ## License
 

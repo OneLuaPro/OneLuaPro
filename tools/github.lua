@@ -3,10 +3,12 @@
 -- Read access to the GitHub API, the common part of the scripts in this
 -- folder.
 --
---   local github = require("github")("<name of the script>")
+--   local github = require("github")("<name of the script>" [, anonymous])
 --
 -- The token is read from the environment variable GITHUB_TOKEN. It needs no
 -- permissions for public repositories and is sent to api.github.com only.
+-- With anonymous = true no token is necessary and none is sent, but GitHub
+-- allows only 60 requests per hour.
 
 local API = "https://api.github.com"
 local PAGE_SIZE = 100
@@ -15,7 +17,7 @@ local TIMEOUT = 30              -- s
 local curl = require "cURL"
 local json = require "cjson"
 
-return function(script)
+return function(script, anonymous)
    local github = { PAGE_SIZE = PAGE_SIZE }
 
    -- Ends the script with an error message.
@@ -25,14 +27,18 @@ return function(script)
    end
    local quit = github.quit
 
-   local token = os.getenv "GITHUB_TOKEN"
+   local token = not anonymous and os.getenv "GITHUB_TOKEN"
 
    -- Returns the decoded answer, or nil and a message if GitHub refuses this
    -- request only. cURL checks certificate and host name; NATIVE_CA makes it
    -- use the certificates of Windows.
    function github.get(path)
-      if not token or token == "" then
-         quit "the environment variable GITHUB_TOKEN is not set"
+      local headers = { "Accept: application/vnd.github+json" }
+      if not anonymous then
+         if not token or token == "" then
+            quit "the environment variable GITHUB_TOKEN is not set"
+         end
+         headers[2] = "Authorization: Bearer " .. token
       end
       local parts = {}
       local request = curl.easy {
@@ -40,10 +46,7 @@ return function(script)
          timeout = TIMEOUT,
          followlocation = true,
          useragent = script,
-         httpheader = {
-            "Accept: application/vnd.github+json",
-            "Authorization: Bearer " .. token,
-         },
+         httpheader = headers,
          writefunction = function(part)
             parts[#parts + 1] = part
             return #part
