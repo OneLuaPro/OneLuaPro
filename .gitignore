@@ -12,4 +12,5 @@ _deps
 build
 *.*~
 build64
+/*-issues.md
 

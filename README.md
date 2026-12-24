@@ -42,6 +42,10 @@ The page https://github.com/OneLuaPro is generated from the registered packages 
 
 The text of a GitHub release, with all changed package versions, is generated with `cmake --build . --target release-notes`, see [docs/release-notes.md](docs/release-notes.md).
 
+### Development Tools
+
+The scripts in `tools/` list new commits in the forks of a repository and download its issues, see [docs/tools.md](docs/tools.md).
+
 ## License
 
 OneLuaPro itself is under the MIT license, see [LICENSE.txt](LICENSE.txt). The packages of the distribution have their own licenses. `LICENSE.txt` in the distribution, which the installers also show, lists them, and the original license texts are in `THIRD-PARTY-NOTICES.txt` and `share/licenses` there.

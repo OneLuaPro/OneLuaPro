@@ -1,0 +1,10 @@
+-- fork-reviews.lua
+--
+-- Date of the last review of the fork network of our repositories, for
+-- fork-tracker.lua. Set it to the current date once you have looked at the
+-- result. It does not depend on our own commits.
+
+return {
+   ["OneLuaPro/librs232"] = "2026-12-23",
+   ["OneLuaPro/moonusb"] = "2026-12-23",
+}
