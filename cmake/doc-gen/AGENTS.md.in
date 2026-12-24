@@ -222,6 +222,8 @@ gpib.ibonl(device, false)                          -- release the device
 
 ### Excel
 
+Write formulas with `Formula` in English, with every language of Windows and Excel: English function names, commas between the arguments, points in numbers. Excel reads other text in the same way, so pass numbers as Lua numbers and not as text.
+
 ```lua
 local luacom = require "luacom"
 
@@ -231,7 +233,8 @@ excel.DisplayAlerts = false
 local book  = excel.Workbooks:Add()                -- methods with ":", properties with "."
 local sheet = book.ActiveSheet
 sheet:Range("A1", "B3").Value2 = { {"Time", "Volt"}, {0, 1.25}, {1, 1.31} }
-print(sheet:Range("B2").Value2)
+sheet:Range("B4").Formula = "=ROUND(AVERAGE(B2:B3),2)"
+print(sheet:Range("B4").Value2)
 book:SaveAs("C:\\Temp\\result.xlsx")
 book:Close(false)
 excel:Quit()

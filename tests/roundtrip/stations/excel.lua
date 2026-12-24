@@ -25,9 +25,9 @@ local function writeWorkbook(database, path, measurement)
 end
 
 -- The same results as in the station "evaluate", calculated in another way.
--- The names of functions and the separators in a formula may depend on the
--- language of Windows. So functions are called through WorksheetFunction, and
--- the only formula has nothing but operators.
+-- The formula is written in English. LuaCOM passes it on so that Excel accepts
+-- the name of the function, the comma and the point with every language of
+-- Windows. The other functions are called through WorksheetFunction.
 local function evaluate(excel, sheet)
    local functions = excel.WorksheetFunction
    local tone = sheet:Range("C2", "C201")
@@ -35,7 +35,7 @@ local function evaluate(excel, sheet)
       sheet:Range("E" .. row).Value2 = name
    end
    sheet:Range("G1").Value2 = functions:VarP(tone)
-   sheet:Range("F1").Formula = "=(2*G1)^(1/2)"
+   sheet:Range("F1").Formula = "=POWER(2*G1,0.5)"
    sheet:Range("F2").Value2 = functions:Average(tone)
    sheet:Range("F3").Value2 = functions:Slope(sheet:Range("B96", "B106"),
                                               sheet:Range("A96", "A106"))
