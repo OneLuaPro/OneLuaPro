@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # libffi
-set(LIBFFI_VER "v3.8.0-28-g25787509")
+set(LIBFFI_VER "v3.8.3-28-g9b7ab7d9")
 ExternalProject_Add(libffi
   PREFIX ${PROJECT_NAME}/libffi
   GIT_REPOSITORY https://github.com/OneLuaPro/libffi.git
