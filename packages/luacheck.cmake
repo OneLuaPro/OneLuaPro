@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luacheck
 #set(LUACHECK_VER "origin/master")
-set(LUACHECK_VER "v1.2.0-48-g8089bcc")
+set(LUACHECK_VER "v1.2.0-50-g85a137e")
 ExternalProject_Add(luacheck
   PREFIX ${PROJECT_NAME}/luacheck
   GIT_REPOSITORY https://github.com/OneLuaPro/luacheck.git
