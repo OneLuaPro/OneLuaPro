@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # luasystem
-set(LUASYSTEM_VER "v0.7.1-13-g6a58a4a")
+set(LUASYSTEM_VER "v0.7.1-25-g46e1f76")
 ExternalProject_Add(luasystem
   PREFIX ${PROJECT_NAME}/luasystem
   GIT_REPOSITORY https://github.com/OneLuaPro/luasystem.git
