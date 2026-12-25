@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luadaqmx
 #set(LUADAQMX_VER "origin/master")
-set(LUADAQMX_VER "v0.1.3")
+set(LUADAQMX_VER "v0.1.4")
 ExternalProject_Add(luadaqmx
   PREFIX ${PROJECT_NAME}/luadaqmx
   GIT_REPOSITORY https://github.com/OneLuaPro/luadaqmx.git
