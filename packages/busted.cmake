@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # busted
 # set(BUSTED_VER "origin/master")
-set(BUSTED_VER "v2.3.0-15-g3a879ad")
+set(BUSTED_VER "v2.3.0-16-g701faea")
 ExternalProject_Add(busted
   PREFIX ${PROJECT_NAME}/busted
   GIT_REPOSITORY https://github.com/OneLuaPro/busted.git
