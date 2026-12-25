@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luv
 #set(LUV_VER "origin/master")
-set(LUV_VER "1.52.1-0-38-g9e86223")
+set(LUV_VER "1.53.0-1-35-gb08dd9a")
 ExternalProject_Add(luv
   PREFIX ${PROJECT_NAME}/luv
   GIT_REPOSITORY https://github.com/OneLuaPro/luv.git
