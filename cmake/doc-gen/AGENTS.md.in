@@ -212,13 +212,15 @@ assert(device, err)
 local function query(command)
   local written, _, werr = gpib.ibwrt(device, command .. "\n")
   assert(written, werr)
-  local answer, _, rerr = gpib.ibrd(device, 256)   -- at most 256 bytes
+  local answer, _, rerr = gpib.ibrd(device)        -- the whole answer
   return (assert(answer, rerr):gsub("%s+$", ""))
 end
 
 print(query("*IDN?"))
 gpib.ibonl(device, false)                          -- release the device
 ```
+
+Measured curves often come as a binary block (IEEE 488.2, `#42000...`): read them with `gpib.readBlock(device)` instead of `gpib.ibrd(device)` and convert them with `string.unpack`. Do not remove white space from binary data. `gpib.findLstn(0)` lists the devices on the bus; call `gpib.sendIfc(0)` before.
 
 ### Excel
 

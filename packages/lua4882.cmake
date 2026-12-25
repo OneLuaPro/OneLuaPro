@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lua4882
 #set(LUA4882_VER "origin/master")
-set(LUA4882_VER "v1.2.3")
+set(LUA4882_VER "v1.3.0")
 ExternalProject_Add(lua4882
   PREFIX ${PROJECT_NAME}/lua4882
   GIT_REPOSITORY https://github.com/OneLuaPro/lua4882.git
