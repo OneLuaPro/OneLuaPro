@@ -9,7 +9,7 @@ else()
   set(EXTRA_INTEL_FLAGS "")
 endif()
 #
-set(GEOS_VER "3.15.0")
+set(GEOS_VER "3.15.1")
 ExternalProject_Add(geos
   PREFIX ${PROJECT_NAME}/geos
   GIT_REPOSITORY https://github.com/libgeos/geos.git

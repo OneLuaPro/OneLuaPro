@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # PROJ - slightly patched
-set(PROJ_VER "9.9.0")
+set(PROJ_VER "9.9.1")
 ExternalProject_Add(proj
   PREFIX ${PROJECT_NAME}/proj
   GIT_REPOSITORY https://github.com/OSGeo/PROJ.git

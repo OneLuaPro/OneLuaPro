@@ -2,7 +2,7 @@ Third-party code in MariaDB Connector/C
 
 MariaDB Connector/C contains the following third-party code. Its copyright
 notices are only in the headers of the source files, not in the file
-COPYING.LIB. They are copied here from MariaDB Connector/C 3.4.11 without the
+COPYING.LIB. They are copied here from MariaDB Connector/C 3.4.12 without the
 comment characters.
 
 --------------------------------------------------------------------------------

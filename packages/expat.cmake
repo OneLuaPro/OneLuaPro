@@ -5,7 +5,7 @@
 #   XML_STATIC      - otherwise expat.h declares all functions as dllimport
 #   XML_LARGE_SIZE  - must match EXPAT_LARGE_SIZE=ON below (changes the
 #                     XML_Index/XML_Size types visible in the header)
-set(EXPAT_VER "R_2_8_5")
+set(EXPAT_VER "R_2_11_0")
 ExternalProject_Add(expat
   PREFIX ${PROJECT_NAME}/expat
   GIT_REPOSITORY https://github.com/libexpat/libexpat.git

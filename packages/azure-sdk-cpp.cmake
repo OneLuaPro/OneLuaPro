@@ -22,10 +22,10 @@
 # share/azure-*-cpp (not lib/cmake), and the configs of azure-identity and
 # azure-storage-blobs call find_dependency() for wil and nanoarrow.
 
-set(AZURE_CORE_TAG      "azure-core_1.16.4")
+set(AZURE_CORE_TAG      "azure-core_1.16.5")
 set(AZURE_IDENTITY_TAG  "azure-identity_1.13.3")
 set(AZURE_COMMON_TAG    "azure-storage-common_12.15.0")
-set(AZURE_BLOBS_TAG     "azure-storage-blobs_12.19.0")
+set(AZURE_BLOBS_TAG     "azure-storage-blobs_12.19.1")
 set(AZURE_DATALAKE_TAG  "azure-storage-files-datalake_12.17.0")
 
 # The SDK's AzureVcpkg module clones and uses vcpkg on its own, unless the

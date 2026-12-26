@@ -13,7 +13,7 @@
 # built as well and are linked without matching linker flags.
 # CMP0091 NEW: the project requires an old CMake only, so
 # CMAKE_MSVC_RUNTIME_LIBRARY would be silently ignored otherwise.
-set(ARROW_NANOARROW_VER "apache-arrow-nanoarrow-0.9.0")
+set(ARROW_NANOARROW_VER "apache-arrow-nanoarrow-0.10.0")
 ExternalProject_Add(arrow-nanoarrow
   PREFIX ${PROJECT_NAME}/arrow-nanoarrow
   GIT_REPOSITORY https://github.com/apache/arrow-nanoarrow.git

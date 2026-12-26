@@ -12,7 +12,7 @@
 #
 # Consumers (duckdb, luasql) find the package in ONELUAPRO_BUILDROOT
 # (lib/cmake/AWSSDK) via CMAKE_INSTALL_PREFIX, no CMAKE_PREFIX_PATH needed.
-set(AWS_SDK_CPP_VER "1.11.906")
+set(AWS_SDK_CPP_VER "1.11.957")
 ExternalProject_Add(aws-sdk-cpp
   PREFIX ${PROJECT_NAME}/aws-sdk-cpp
   GIT_REPOSITORY https://github.com/aws/aws-sdk-cpp.git

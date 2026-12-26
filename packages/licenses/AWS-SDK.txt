@@ -2,7 +2,7 @@ Third-party code in the AWS SDK for C++
 
 The AWS SDK for C++ contains the following third-party code. Its copyright
 notices are only in the headers of the source files, not in the file NOTICE.txt.
-They are copied here from AWS SDK for C++ 1.11.906 without the comment
+They are copied here from AWS SDK for C++ 1.11.957 without the comment
 characters.
 
 --------------------------------------------------------------------------------

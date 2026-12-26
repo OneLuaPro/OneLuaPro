@@ -2,7 +2,7 @@
 # mariadb-connector-c - unaltered, original, fully static build
 set(EXTRA_MARIADB_DEFS
   "/DCURL_STATICLIB")
-set(MARIADB_CONNECTOR_C_VER "v3.4.11")
+set(MARIADB_CONNECTOR_C_VER "v3.4.12")
 ExternalProject_Add(mariadb-connector-c
   PREFIX ${PROJECT_NAME}/mariadb-connector-c
   GIT_REPOSITORY https://github.com/mariadb-corporation/mariadb-connector-c.git
