@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # brotli - unaltered, original
-set(BROTLI_VER "v1.2.0")
+set(BROTLI_VER "v1.2.1")
 ExternalProject_Add(brotli
   PREFIX ${PROJECT_NAME}/brotli
   GIT_REPOSITORY https://github.com/google/brotli.git

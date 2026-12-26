@@ -2,7 +2,7 @@
 # curl - unaltered, original
 set(EXTRA_CURL_DEFS
   "/DCURL_STATICLIB /DNGHTTP2_STATICLIB /DNGHTTP3_STATICLIB /DNGTCP2_STATICLIB")
-set(CURL_VER "curl-8_21_0")
+set(CURL_VER "curl-8_24_0")
 ExternalProject_Add(curl
   PREFIX ${PROJECT_NAME}/curl
   GIT_REPOSITORY https://github.com/curl/curl.git
@@ -29,7 +29,6 @@ ExternalProject_Add(curl
   "-DBUILD_EXAMPLES=OFF"
   "-DBUILD_CURL_EXE=OFF"
   "-DCURL_WINDOWS_SSPI=ON"
-  "-DUSE_WIN32_CRYPTO=ON"
   "-DENABLE_THREADED_RESOLVER=ON"
   "-G${CMAKE_GENERATOR}"
   "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}"

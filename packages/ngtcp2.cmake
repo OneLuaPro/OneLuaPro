@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # ngtcp2 - unaltered, original
-set(NGTCP2_VER "v1.25.0")
+set(NGTCP2_VER "v1.27.0")
 ExternalProject_Add(ngtcp2
   PREFIX ${PROJECT_NAME}/ngtcp2
   GIT_REPOSITORY https://github.com/ngtcp2/ngtcp2.git

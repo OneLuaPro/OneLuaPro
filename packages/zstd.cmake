@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # zstd - unaltered, original
-set(ZSTD_VER "v1.5.7")
+set(ZSTD_VER "v1.6.0")
 ExternalProject_Add(zstd
   PREFIX ${PROJECT_NAME}/zstd
   GIT_REPOSITORY https://github.com/facebook/zstd.git

@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # nghttp2 - unaltered, original
-set(NGHTTP2_VER "v1.70.0")
+set(NGHTTP2_VER "v1.72.0")
 ExternalProject_Add(nghttp2
   PREFIX ${PROJECT_NAME}/nghttp2
   GIT_REPOSITORY https://github.com/nghttp2/nghttp2.git

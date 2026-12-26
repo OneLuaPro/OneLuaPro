@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # nghttp3 - unaltered, original
-set(NGHTTP3_VER "v1.18.0")
+set(NGHTTP3_VER "v1.20.0")
 ExternalProject_Add(nghttp3
   PREFIX ${PROJECT_NAME}/nghttp3
   GIT_REPOSITORY https://github.com/ngtcp2/nghttp3.git

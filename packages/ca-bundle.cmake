@@ -4,11 +4,11 @@
 # lua.exe points CURL_CA_INFO to it at startup (the azure extension reads it).
 # To update: change the date and the hash together, after checking the hash
 # against https://curl.se/ca/cacert-<date>.pem.sha256.
-set(CA_BUNDLE_DATE "2026-09-25")
+set(CA_BUNDLE_DATE "2026-12-03")
 ExternalProject_Add(ca-bundle
   PREFIX ${PROJECT_NAME}/ca-bundle
   URL "https://curl.se/ca/cacert-${CA_BUNDLE_DATE}.pem"
-  URL_HASH SHA256=a41b5d356aea97a529fe27e0f7316d2f9d946d75927476cf9cf1b90637d00505
+  URL_HASH SHA256=e356a5219f234da64b8589947e3a6f1ed9fc0906358c8d354d804bf3c0ff2f12
   DOWNLOAD_NO_EXTRACT TRUE
   CONFIGURE_COMMAND ""
   BUILD_COMMAND ""
