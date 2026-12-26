@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luacom
 #set(LUACOM_VER "origin/master")
-set(LUACOM_VER "v1.4.1-125-g50cee07")
+set(LUACOM_VER "v1.4.1-126-g4df17d0")
 ExternalProject_Add(luacom
   PREFIX ${PROJECT_NAME}/luacom
   GIT_REPOSITORY https://github.com/OneLuaPro/luacom.git

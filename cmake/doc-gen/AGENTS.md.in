@@ -50,6 +50,7 @@ OneLuaPro is a complete Lua distribution for 64-bit Windows: Lua @LUA_VERSION@, 
 | Database servers | `luasql.postgres`, `luasql.mysql` (also MariaDB), `luasql.firebird`, `luasql.oci8` (Oracle, needs the Instant Client) |
 | Write Excel files without Excel | `luasql.duckdb`, `COPY ... TO 'x.xlsx' WITH (FORMAT xlsx, HEADER true)` |
 | Excel with formats, formulas and charts, Word, Outlook, other COM programs | `luacom`, the program must be installed |
+| List, start and stop Windows services, other queries with WMI | `luacom` |
 | Windows, dialogs, tables, drawings | `wx` |
 | HTTP and HTTPS, FTP, REST services | `cURL` |
 | Own TCP or UDP protocols, servers | `socket`, with TLS `ssl` |
@@ -241,6 +242,25 @@ book:SaveAs("C:\\Temp\\result.xlsx")
 book:Close(false)
 excel:Quit()
 ```
+
+### Windows services (WMI)
+
+Read the properties of WMI objects with a call: `service:Name()`. `service.Name` raises no error, but it is a function and not the name.
+
+```lua
+local luacom = require "luacom"
+
+local wmi = luacom.GetObject [[winmgmts:\\.\root\cimv2]]
+local query = "SELECT * FROM Win32_Service WHERE State = 'Running'"
+for _, service in luacom.pairs(wmi:ExecQuery(query)) do
+  print(service:Name(), service:StartMode(), service:DisplayName())
+end
+
+local spooler = wmi:Get "Win32_Service.Name='Spooler'"   -- raises an error if it does not exist
+print(spooler:State())
+```
+
+`spooler:StopService()` and `spooler:StartService()` need administrator rights. They raise no error but return a number: 0 means accepted, 2 access denied. The service changes its state later, and an object keeps its old values: call `wmi:Get` again until `State()` is `"Stopped"` or `"Running"`.
 
 ### Window
 
