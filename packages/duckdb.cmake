@@ -17,6 +17,8 @@ ExternalProject_Add(duckdb
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   # Apply core patch to be able to build duckdb for OneLuaPro
+  # It also has the fix of DuckDB 2.0.1 for the brotli decoder (CVE-2026-111497,
+  # third_party/brotli): remove that part with the update to 2.0.1 or later
   PATCH_COMMAND ${CMAKE_COMMAND} -DGIT=git -DAPPLY_ARGS=--whitespace=nowarn "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/duckdb-core.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
   #
   # Create patch directory for duckdb-mysql
