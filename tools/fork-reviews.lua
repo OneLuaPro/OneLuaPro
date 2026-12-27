@@ -10,5 +10,6 @@ return {
    ["OneLuaPro/librs232"] = "2026-12-23",
    ["OneLuaPro/luacheck"] = "2026-12-24",
    ["OneLuaPro/luacom"] = "2026-12-24",
+   ["OneLuaPro/lyaml"] = "2026-12-27",
    ["OneLuaPro/moonusb"] = "2026-12-23",
 }
