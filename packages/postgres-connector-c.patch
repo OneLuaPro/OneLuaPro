@@ -69,3 +69,22 @@ index 1e00f7e..ac41d75 100644
  	ularge.LowPart = file_time.dwLowDateTime;
  	ularge.HighPart = file_time.dwHighDateTime;
  
+diff --git a/src/port/win32ntdll.c b/src/port/win32ntdll.c
+index ab6820f..788ff08 100644
+--- a/src/port/win32ntdll.c
++++ b/src/port/win32ntdll.c
+@@ -56,6 +56,14 @@ initialize_ntdll(void)
+ 		address = (pg_funcptr_t) GetProcAddress(module, routines[i].name);
+ 		if (!address)
+ 		{
++			/*
++			 * NtFlushBuffersFileEx() does not exist before Windows 8. Only
++			 * fdatasync() needs it, which is not part of libpq. Without this
++			 * exception every open() and stat() would fail on Windows 7.
++			 */
++			if (strcmp(routines[i].name, "NtFlushBuffersFileEx") == 0)
++				continue;
++
+ 			_dosmaperr(GetLastError());
+ 			FreeLibrary(module);
+ 

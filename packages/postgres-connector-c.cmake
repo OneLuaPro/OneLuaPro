@@ -1,6 +1,13 @@
 # ------------------------------------------------------------------------------
-# postgres-connector-c
-set(POSTGRES_CONNECTOR_C_VER "v18.7")
+# postgres-connector-c - own CMake build of libpq, static
+# postgres-connector-c.patch is applied by the CMakeLists.txt of the package:
+# - fe-secure-openssl.c: the error message names the reason why the certificate
+#   of the server was refused
+# - win32gettimeofday.c, win32ntdll.c: Windows 7. PostgreSQL needs Windows 10
+#   and uses functions that Windows 7 does not have, some of them only looked up
+#   at run time, so they are not in the import table. After an update, search
+#   src/port and src/interfaces/libpq for new ones (GetProcAddress).
+set(POSTGRES_CONNECTOR_C_VER "v18.7-1")
 ExternalProject_Add(postgres-connector-c
   PREFIX ${PROJECT_NAME}/postgres-connector-c
   GIT_REPOSITORY https://github.com/OneLuaPro/postgres-connector-c.git
