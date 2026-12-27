@@ -1,5 +1,5 @@
 # ------------------------------------------------------------------------------
-# minizip-ng - zip library, static, OpenSSL (LibreSSL) crypto
+# minizip-ng - zip library, static, without encryption
 # Needed by duckdb's excel extension: find_package(minizip-ng CONFIG) and
 # target MINIZIP::minizip-ng
 if(WIN32)
@@ -21,7 +21,12 @@ ExternalProject_Add(minizip-ng
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
 
   "-DBUILD_SHARED_LIBS=OFF"
-  "-DMZ_OPENSSL=ON"
+  # No encryption, like DuckDB's own builds: duckdb-excel does not use it. This
+  # also leaves out the check of hash fields, which has a stack overflow in 4.2.2
+  # (issue 1023) that a crafted .xlsx file reaches through read_xlsx()
+  "-DMZ_PKCRYPT=OFF"
+  "-DMZ_WZAES=OFF"
+  "-DMZ_OPENSSL=OFF"
   # Only without the compat layer the project gets the "-ng" suffix, i.e.
   # package minizip-ng and target MINIZIP::minizip-ng, as asked for by
   # duckdb-excel
@@ -39,7 +44,7 @@ ExternalProject_Add(minizip-ng
   "-DCMAKE_STATIC_LINKER_FLAGS=${SUPERBUILD_STATIC_LINKER_FLAGS}"
   ${GENERATOR_ARGS}
 )
-add_dependencies(minizip-ng libressl zlib-ng zstd)
+add_dependencies(minizip-ng zlib-ng zstd)
 # Package registration
 olp_package(minizip-ng VERSION ${MINIZIP_NG_VER}
   KIND DEPENDENCY LICENSE Zlib
