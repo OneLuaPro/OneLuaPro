@@ -2,7 +2,7 @@ Third-party code in the Firebird client library
 
 The Firebird client library contains the following third-party code. Its
 copyright notices are only in the headers of the source files, not in
-IPLicense.txt and IDPLicense.txt. They are copied here from Firebird 6.0.0.2469
+IPLicense.txt and IDPLicense.txt. They are copied here from Firebird 5.0.5
 without the comment characters.
 
 --------------------------------------------------------------------------------

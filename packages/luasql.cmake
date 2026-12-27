@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luasql - forked from lunarmodules for OneLuaPro
 # set(LUASQL_VER "origin/master")
-set(LUASQL_VER "2.8.1-223-g6a9e742")
+set(LUASQL_VER "2.8.1-224-gd9e5f0d")
 ExternalProject_Add(luasql
   PREFIX ${PROJECT_NAME}/luasql
   GIT_REPOSITORY https://github.com/OneLuaPro/luasql.git

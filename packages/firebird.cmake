@@ -1,24 +1,15 @@
 # ------------------------------------------------------------------------------
 # firebird - static client library (fbclient_static.lib) for luasql.firebird
 #
-# Built with Firebird's own scripts (MSVC, MSBuild) from a fixed commit of the
-# master branch (git checkout; the commit id pins the content): the optional
-# static client build is not part of a released version yet (v5.0.4 does not
-# have it). Its config files, scripts and the
+# Built with Firebird's own scripts (MSVC, MSBuild). v5.0.5 is the first release
+# with the optional static client build. Its config files, scripts and the
 # rename of all non-public symbols (__fbclient_ prefix, done by
 # fix_fbclient_static.bat) are Firebird's, see doc/README.StaticClient.md.
 #
 # What the application has to link: fbclient_static.lib, tomcrypt.lib,
 # tommath.lib, and the system libraries (at least ws2_32 and mpr). decnumber is
 # merged into fbclient_static.lib.
-#
-# To move to another commit: change FIREBIRD_COMMIT (the full 40 characters).
-# This commit (master, 14 Nov 2026) is Firebird 6.0.0.2469, version string
-# WI-T6.0.0.2469 ("Firebird 6.0 Initial", a development snapshot, type T), as
-# written in src/jrd/build_no.h. The build number grows with every build, so it
-# also tells whether another snapshot is newer.
-set(FIREBIRD_COMMIT "e0ab07421ca9de6392ad595d4d924b6f50da931a")
-find_package(Git REQUIRED)
+set(FIREBIRD_VER "v5.0.5")
 
 # fix_fbclient_static.bat needs llvm-ar, llvm-nm and llvm-objcopy in the PATH.
 # The Intel oneAPI compiler brings them, in the folder "compiler" below the
@@ -37,17 +28,24 @@ file(TO_NATIVE_PATH "${FIREBIRD_LLVM_DIR}" FIREBIRD_LLVM_DIR_NATIVE)
 # without the installer (JUSTBUILD: no packaging, so no sed is needed) and
 # checks the result, because run_all.bat does not always report a failure.
 # %1 is the source directory.
-# FB_PROCESSOR_ARCHITECTURE: setenvvar.bat takes the platform from
-# PROCESSOR_ARCHITECTURE, which is x86 in a 32-bit cmd.exe (started by a 32-bit
-# process through ninja), so the build would be Win32. Forced to x64 here.
-# _CL_: Firebird's property sheets set /MD (MultiThreadedDLL); everything else in
-# OneLuaPro uses the static runtime (/MT). cl.exe appends _CL_ to its command
-# line, so /MT wins; cl prints the harmless warning D9025 for it.
+# FB_PROCESSOR_ARCHITECTURE, PROCESSOR_ARCHITECTURE: setenvvar.bat takes the
+# platform and the compiler environment from PROCESSOR_ARCHITECTURE, which is x86
+# in a 32-bit cmd.exe (started by a 32-bit process through ninja), so the build
+# would be Win32. Forced to x64 here.
+# _CL_: cl.exe appends it to its command line, so these options win:
+# - /MT: Firebird's property sheets set /MD (MultiThreadedDLL); everything else
+#   in OneLuaPro uses the static runtime. cl prints the harmless warning D9025.
+# - _WIN32_WINNT 0x0601 (Windows 7; in _CL_ the sign # stands for =): Firebird 5
+#   does not set it. With the default (newest) target it calls
+#   GetCurrentThreadStackLimits(), which Windows 7 does not have, and
+#   luasql.firebird could not be loaded there. A few sources define an older
+#   value themselves, cl prints the harmless warning C4005 for them.
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/firebird-build.bat"
   "@echo off\r\n"
   "set \"PATH=${FIREBIRD_LLVM_DIR_NATIVE};%PATH%\"\r\n"
   "set FB_PROCESSOR_ARCHITECTURE=AMD64\r\n"
-  "set \"_CL_=/MT\"\r\n"
+  "set PROCESSOR_ARCHITECTURE=AMD64\r\n"
+  "set \"_CL_=/MT /D_WIN32_WINNT#0x0601\"\r\n"
   "cd /d \"%~1\\builds\\win32\" || exit /b 1\r\n"
   "call run_all.bat CLIENT_ONLY=STATIC JUSTBUILD\r\n"
   "if errorlevel 1 exit /b 1\r\n"
@@ -59,18 +57,16 @@ file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}/firebird-build.bat"
 
 ExternalProject_Add(firebird
   PREFIX ${PROJECT_NAME}/firebird
-  # A shallow clone of a commit id only gets the tips of the branches, so it
-  # fails as soon as master has moved on (cmake 3.31 does not fetch the id
-  # directly). Fetch exactly this commit. No submodules (vcpkg is not needed).
-  DOWNLOAD_COMMAND
-  ${GIT_EXECUTABLE} init -q <SOURCE_DIR>
-  COMMAND ${GIT_EXECUTABLE} -C <SOURCE_DIR> fetch --depth 1
-  https://github.com/FirebirdSQL/firebird.git ${FIREBIRD_COMMIT}
-  COMMAND ${GIT_EXECUTABLE} -C <SOURCE_DIR> checkout -q FETCH_HEAD
+  GIT_REPOSITORY https://github.com/FirebirdSQL/firebird.git
+  GIT_TAG ${FIREBIRD_VER}
+  GIT_SHALLOW TRUE
+  GIT_PROGRESS FALSE
+  # No submodules (vcpkg is not needed)
+  GIT_SUBMODULES ""
   UPDATE_COMMAND ""
   # Firebird builds in its own tree (temp\, output_x64_release\)
   BUILD_IN_SOURCE TRUE
-  # make_all.bat calls "timeout /t 1 /nobreak", which refuses to run without a
+  # make_all.bat calls "timeout 1", which refuses to run without a
   # console ("Input redirection is not supported"). Ninja gives the step the
   # terminal with this option. Needs an interactive console.
   USES_TERMINAL_BUILD TRUE
@@ -92,7 +88,7 @@ ExternalProject_Add(firebird
   "${ONELUAPRO_BUILDROOT}/lib"
 )
 # Package registration
-olp_package(firebird VERSION ${FIREBIRD_COMMIT}
+olp_package(firebird VERSION ${FIREBIRD_VER}
   KIND DEPENDENCY LICENSE "Interbase-1.0 AND LicenseRef-IDPL-1.0"
   TITLE "Firebird client"
   URL https://github.com/FirebirdSQL/firebird
