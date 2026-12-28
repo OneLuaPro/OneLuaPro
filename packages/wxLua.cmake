@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # wxLua
 #set(WXLUA_VER "origin/master")
-set(WXLUA_VER "v3.2.0.2-39-ge202a56")
+set(WXLUA_VER "v3.2.0.2-40-g024aa52")
 ExternalProject_Add(wxLua
   PREFIX ${PROJECT_NAME}/wxLua
   GIT_REPOSITORY https://github.com/OneLuaPro/wxlua.git
