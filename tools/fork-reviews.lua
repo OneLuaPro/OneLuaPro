@@ -9,6 +9,7 @@ return {
    ["OneLuaPro/argparse"] = "2026-12-24",
    ["OneLuaPro/librs232"] = "2026-12-23",
    ["OneLuaPro/lua-cjson"] = "2026-12-28",
+   ["OneLuaPro/lua-zlib"] = "2026-12-28",
    ["OneLuaPro/luacheck"] = "2026-12-24",
    ["OneLuaPro/luacom"] = "2026-12-24",
    ["OneLuaPro/lyaml"] = "2026-12-27",

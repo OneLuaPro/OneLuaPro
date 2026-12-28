@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lua-zlib
 #set(LUA_ZLIB_VER "origin/master")
-set(LUA_ZLIB_VER "v1.4-6-gdb5b875")
+set(LUA_ZLIB_VER "v1.4-12-gf63889d")
 ExternalProject_Add(lua-zlib
   PREFIX ${PROJECT_NAME}/lua-zlib
   GIT_REPOSITORY https://github.com/OneLuaPro/lua-zlib.git
@@ -9,6 +9,7 @@ ExternalProject_Add(lua-zlib
   GIT_PROGRESS FALSE
   CMAKE_ARGS "-DLUA_HINTS=${ONELUAPRO_BUILDROOT}"
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_PREFIX}"
+  "-DUSE_ONELUAPRO=ON"
   "-G${CMAKE_GENERATOR}"
   "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}"
   "-DCMAKE_MSVC_RUNTIME_LIBRARY=${CMAKE_MSVC_RUNTIME_LIBRARY}"
