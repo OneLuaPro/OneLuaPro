@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luaping
 #set(LUAPING_VER "origin/main")
-set(LUAPING_VER "v1.1.2")
+set(LUAPING_VER "v1.3.0")
 ExternalProject_Add(luaping
   PREFIX ${PROJECT_NAME}/luaping
   GIT_REPOSITORY https://github.com/OneLuaPro/luaping.git

@@ -33,7 +33,7 @@ No device, driver or server is necessary. Temporary files are in a folder `olp-m
 | `luassert`, `lunit`, `cliargs` | A right and a wrong case each |
 | `distro` | Version of the distribution; if there is a `chksum.dll`, its checksums can be read and it does not list itself. DistroCheck compares them with the files. |
 | `wxlua` | An invisible window with text and a picture. A thread of Lanes sends it a message through wxLanesBridge. |
-| `luaping` | `127.0.0.1` answers, a name that does not exist is an error |
+| `luaping` | `127.0.0.1` answers and has a round trip time, a name that does not exist is an error |
 | `moonusb` | List of the USB devices, no device is opened |
 | `lua4882`, `luadaqmx` | A device that does not exist gives an error message, with and without the driver of NI |
 | `editors` | The files of ZeroBrane Studio and of the extensions for VS Code are complete. The programs are not started. |
