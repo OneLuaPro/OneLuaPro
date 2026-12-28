@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lua-cjson
 #set(LUA_CJSON_VER "origin/master")
-set(LUA_CJSON_VER "2.1.0.19-14-gcc07b69")
+set(LUA_CJSON_VER "2.1.0.20-18-gf12f18d")
 ExternalProject_Add(lua-cjson
   PREFIX ${PROJECT_NAME}/lua-cjson
   GIT_REPOSITORY https://github.com/OneLuaPro/lua-cjson.git
@@ -10,7 +10,7 @@ ExternalProject_Add(lua-cjson
   CMAKE_ARGS "-DLUA_HINTS=${ONELUAPRO_BUILDROOT}"
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_PREFIX}"
   "-DUSE_INTERNAL_FPCONV=ON"
-  "-DMULTIPLE_THREADS=OFF"
+  "-DMULTIPLE_THREADS=ON"
   "-G${CMAKE_GENERATOR}"
   "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}"
   "-DCMAKE_MSVC_RUNTIME_LIBRARY=${CMAKE_MSVC_RUNTIME_LIBRARY}"
@@ -27,7 +27,5 @@ olp_package(lua-cjson VERSION ${LUA_CJSON_VER}
   URL https://github.com/OneLuaPro/lua-cjson
   REQUIRE cjson cjson.safe
   DESCRIPTION "Fast JSON encoding and decoding")
-olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual.html
+olp_doc(lua-cjson PATH lua-cjson/lua-cjson.html
   LABEL "High-Performance JSON Parser")
-olp_doc(lua-cjson PATH lua-cjson/lua-cjson-manual-extras.html
-  LABEL "High-Performance JSON Parser (Extras)")
