@@ -42,17 +42,19 @@ return {
       local timer = wx.wxTimer(frame)
       frame:Connect(wx.wxEVT_TIMER, function() frame:Destroy() end)
       timer:Start(TIMEOUT, true)
+      local pointer = bridge.getPointer(frame)
       local thread = lanes.gen("*", function(target, text)
-         require("wxLanesBridge").postEvent(target,
-                                            { s = text, i = 42, l = 1000000 })
-         return true
-      end)(bridge.getPointer(frame), TEXT)
+         return require("wxLanesBridge").postEvent(
+            target, { s = text, i = 42, l = 1000000 })
+      end)(pointer, TEXT)
       wx.wxGetApp():MainLoop()
 
       -- raises an error if there was one in the thread
       compare.same("result of the thread", thread[1], true)
       check(received, "no message from the thread")
       compare.same("message from the thread", received, { TEXT, 42, 1000000 })
+      compare.same("message to the closed window",
+                   bridge.postEvent(pointer, { s = TEXT }), false)
       return wx.wxVERSION_STRING .. ", message from a thread"
    end,
 }
