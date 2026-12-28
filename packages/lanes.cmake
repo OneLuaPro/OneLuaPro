@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lanes
 #set(LANES_VER "origin/master")
-set(LANES_VER "v4.0.0-52-ge91945f")
+set(LANES_VER "v4.0.0-53-gfc7de3f")
 ExternalProject_Add(lanes
   PREFIX ${PROJECT_NAME}/lanes
   GIT_REPOSITORY https://github.com/OneLuaPro/lanes.git
@@ -25,5 +25,5 @@ olp_package(Lanes VERSION ${LANES_VER}
   URL https://github.com/OneLuaPro/lanes
   REQUIRE lanes
   DESCRIPTION "Multithreading")
-olp_doc(Lanes PATH lanes/index.html
+olp_doc(Lanes PATH lanes/lanes.html
   LABEL "Parallel Execution Framework")
