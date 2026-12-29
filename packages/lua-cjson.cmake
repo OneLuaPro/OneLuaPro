@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lua-cjson
 #set(LUA_CJSON_VER "origin/master")
-set(LUA_CJSON_VER "2.1.0.20-18-gf12f18d")
+set(LUA_CJSON_VER "2.1.0.20-19-g77b75fc")
 ExternalProject_Add(lua-cjson
   PREFIX ${PROJECT_NAME}/lua-cjson
   GIT_REPOSITORY https://github.com/OneLuaPro/lua-cjson.git
