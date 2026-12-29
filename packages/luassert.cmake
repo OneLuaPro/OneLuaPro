@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luassert
 #set(LUASSERT_VER "origin/master")
-set(LUASSERT_VER "v1.9.0-19-ga67e478")
+set(LUASSERT_VER "v1.9.0-21-gd3639e5")
 ExternalProject_Add(luassert
   PREFIX ${PROJECT_NAME}/luassert
   GIT_REPOSITORY https://github.com/OneLuaPro/luassert.git
@@ -25,5 +25,5 @@ olp_package(luassert VERSION ${LUASSERT_VER}
   URL https://github.com/OneLuaPro/luassert
   REQUIRE luassert
   DESCRIPTION "Assertions for tests")
-olp_doc(luassert PATH luassert/README.html
+olp_doc(luassert PATH luassert/luassert.html
   LABEL "Assertion Library for Testing")
