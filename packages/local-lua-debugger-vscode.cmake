@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # local-lua-debugger-vscode
 #set(LOCAL_LUA_DEBUGGER_VSCODE_VER "origin/master")
-set(LOCAL_LUA_DEBUGGER_VSCODE_VER "v0.4.0")
+set(LOCAL_LUA_DEBUGGER_VSCODE_VER "v0.4.1")
 ExternalProject_Add(local-lua-debugger-vscode
   PREFIX ${PROJECT_NAME}/local-lua-debugger-vscode
   GIT_REPOSITORY https://github.com/OneLuaPro/local-lua-debugger-vscode.git
