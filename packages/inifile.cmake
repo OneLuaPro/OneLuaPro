@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # inifile
 # set(INIFILE_VER "origin/develop")
-set(INIFILE_VER "v1.1-2-gf7b742d")
+set(INIFILE_VER "v1.1-4-gdf8553c")
 ExternalProject_Add(inifile
   PREFIX ${PROJECT_NAME}/inifile
   GIT_REPOSITORY https://github.com/OneLuaPro/inifile.git
@@ -25,5 +25,5 @@ olp_package(inifile VERSION ${INIFILE_VER}
   URL https://github.com/OneLuaPro/inifile
   REQUIRE inifile
   DESCRIPTION "INI file parser")
-olp_doc(inifile PATH inifile/README.html
+olp_doc(inifile PATH inifile/inifile.html
   LABEL "INI Configuration Parser")

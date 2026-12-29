@@ -7,6 +7,7 @@
 return {
    ["OneLuaPro/Lua-cURLv3"] = "2026-12-26",
    ["OneLuaPro/argparse"] = "2026-12-24",
+   ["OneLuaPro/inifile"] = "2026-12-29",
    ["OneLuaPro/librs232"] = "2026-12-23",
    ["OneLuaPro/local-lua-debugger-vscode"] = "2026-12-29",
    ["OneLuaPro/lua-cjson"] = "2026-12-28",
