@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lunit
 #set(LUNIT_VER "origin/master")
-set(LUNIT_VER "0.8.2-2-g862e0c3")
+set(LUNIT_VER "0.8.2-4-gbd08609")
 ExternalProject_Add(lunit
   PREFIX ${PROJECT_NAME}/lunit
   GIT_REPOSITORY https://github.com/OneLuaPro/lunit.git
@@ -25,5 +25,5 @@ olp_package(lunit VERSION ${LUNIT_VER}
   URL https://github.com/OneLuaPro/lunit
   REQUIRE lunit
   DESCRIPTION "Unit testing")
-olp_doc(lunit PATH lunit/README.html
+olp_doc(lunit PATH lunit/lunit.html
   LABEL "Unit Testing Framework")

@@ -17,6 +17,7 @@ return {
    ["OneLuaPro/luacheck"] = "2026-12-24",
    ["OneLuaPro/luacom"] = "2026-12-24",
    ["OneLuaPro/luautf8"] = "2026-12-29",
+   ["OneLuaPro/lunit"] = "2026-12-29",
    ["OneLuaPro/lyaml"] = "2026-12-27",
    ["OneLuaPro/moonusb"] = "2026-12-23",
 }
