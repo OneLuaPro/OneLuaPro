@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # LPeg
 #set(LPEG_VER "origin/master")
-set(LPEG_VER "v1.1.0-7-g481fa62")
+set(LPEG_VER "v1.1.0-8-gee0adb3")
 ExternalProject_Add(LPeg
   PREFIX ${PROJECT_NAME}/LPeg
   GIT_REPOSITORY https://github.com/OneLuaPro/LPeg.git
