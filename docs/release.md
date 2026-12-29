@@ -86,6 +86,9 @@ git push origin v5.5.1.1
    - `OneLuaPro-5.5.1.1-x64.zip`
    - `OneLuaPro-5.5.1.1-x64.zip.sha256`
 4. Read the preview and publish. Then download one of the files once and check that it opens.
+5. Bring the extensions for Visual Studio Code up to date in the VS Code Marketplace. Users who installed them from there get updates, such as security fixes, only this way. Compare the versions of the signed `.vsix` files in `OneLuaPro-5.5.1.1-x64\opt\vscode` with those in the [publisher management](https://marketplace.visualstudio.com/manage). Upload each file with a higher version there:
+   - `oneluapro-lua-language-server-<version>.vsix`
+   - `oneluapro-local-lua-debugger-<version>.vsix`
 
 The numbers of downloads are shown later by `lua tools\downloads.lua`, see [tools.md](tools.md#downloads-of-the-releases).
 
