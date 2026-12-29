@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # say
 #set(SAY_VER "origin/master")
-set(SAY_VER "v1.4.1-8-gec0f5cf")
+set(SAY_VER "v1.4.1-10-g3884cda")
 ExternalProject_Add(say
   PREFIX ${PROJECT_NAME}/say
   GIT_REPOSITORY https://github.com/OneLuaPro/say.git
@@ -25,5 +25,5 @@ olp_package(say VERSION ${SAY_VER}
   URL https://github.com/OneLuaPro/say
   REQUIRE say
   DESCRIPTION "String localization")
-olp_doc(say PATH say/README.html
+olp_doc(say PATH say/say.html
   LABEL "String Localization Library")

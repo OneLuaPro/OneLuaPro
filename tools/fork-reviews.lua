@@ -21,4 +21,5 @@ return {
    ["OneLuaPro/lyaml"] = "2026-12-27",
    ["OneLuaPro/mediator_lua"] = "2026-12-29",
    ["OneLuaPro/moonusb"] = "2026-12-23",
+   ["OneLuaPro/say"] = "2026-12-29",
 }
