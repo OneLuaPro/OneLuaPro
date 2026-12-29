@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # cliargs
-set(CLIARGS_VER "v3.0.2-14-gdb1aaf6")
+set(CLIARGS_VER "v3.0.2-16-g3aee2ec")
 ExternalProject_Add(cliargs
   PREFIX ${PROJECT_NAME}/cliargs
   GIT_REPOSITORY https://github.com/OneLuaPro/lua_cliargs.git
@@ -19,5 +19,5 @@ olp_package(cliargs VERSION ${CLIARGS_VER}
   URL https://github.com/OneLuaPro/lua_cliargs
   REQUIRE cliargs
   DESCRIPTION "Command-line argument parsing")
-olp_doc(cliargs PATH cliargs/README.html
+olp_doc(cliargs PATH cliargs/cliargs.html
   LABEL "Command-Line Argument Parsing")

@@ -11,6 +11,7 @@ return {
    ["OneLuaPro/local-lua-debugger-vscode"] = "2026-12-29",
    ["OneLuaPro/lua-cjson"] = "2026-12-28",
    ["OneLuaPro/lua-zlib"] = "2026-12-28",
+   ["OneLuaPro/lua_cliargs"] = "2026-12-29",
    ["OneLuaPro/luacheck"] = "2026-12-24",
    ["OneLuaPro/luacom"] = "2026-12-24",
    ["OneLuaPro/lyaml"] = "2026-12-27",
