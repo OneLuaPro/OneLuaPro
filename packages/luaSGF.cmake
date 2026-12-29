@@ -2,7 +2,7 @@
 # Lua bindings for Savitzky-Golay-Filter
 # luaSGF
 #set(LUASGF_VER "origin/master")
-set(LUASGF_VER "v2.0.1")
+set(LUASGF_VER "v2.1.0")
 ExternalProject_Add(luaSGF
   PREFIX ${PROJECT_NAME}/luaSGF
   GIT_REPOSITORY https://github.com/OneLuaPro/luaSGF.git
