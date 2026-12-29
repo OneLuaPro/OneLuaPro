@@ -16,6 +16,10 @@ local function checkReferences(openssl, zlib, crc32c)
                 0xCBF43926)
    compare.same("CRC-32C", math.tointeger(crc32c.value("123456789")),
                 0xE3069283)
+   -- the order in which a table was filled must not matter
+   compare.same("CRC-32C of a table",
+                crc32c.value(1, { [3] = 0x63, [2] = 0x62, [1] = 0x61 }),
+                crc32c.value("abc"))
    -- FIPS 180-4, example "abc"
    compare.same("SHA-256", openssl.digest.digest("sha256", "abc"),
       "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")

@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luacrc32c
 #set(LUACRC32C_VER "origin/master")
-set(LUACRC32C_VER "v1.0.1")
+set(LUACRC32C_VER "v1.1.0")
 ExternalProject_Add(luacrc32c
   PREFIX ${PROJECT_NAME}/luacrc32c
   GIT_REPOSITORY https://github.com/OneLuaPro/luacrc32c.git
