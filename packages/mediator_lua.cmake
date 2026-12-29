@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # mediator_lua
 #set(MEDIATOR_VER "origin/master")
-set(MEDIATOR_VER "v1.1.2-0-8-gefa5daf")
+set(MEDIATOR_VER "v1.1.2-0-11-gc35e943")
 ExternalProject_Add(mediator_lua
   PREFIX ${PROJECT_NAME}/mediator_lua
   GIT_REPOSITORY https://github.com/OneLuaPro/mediator_lua.git
@@ -25,5 +25,5 @@ olp_package(mediator VERSION ${MEDIATOR_VER}
   URL https://github.com/OneLuaPro/mediator_lua
   REQUIRE mediator
   DESCRIPTION "Publish/subscribe event mediator")
-olp_doc(mediator PATH mediator/README.html
+olp_doc(mediator PATH mediator/mediator.html
   LABEL "Publisher/Subscriber Event Aggregator")
