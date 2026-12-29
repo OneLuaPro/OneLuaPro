@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lua-term
 #set(LUA_TERM_VER "origin/master")
-set(LUA_TERM_VER "0.8-7-g75066e0")
+set(LUA_TERM_VER "0.8-9-gfb481f6")
 ExternalProject_Add(lua-term
   PREFIX ${PROJECT_NAME}/lua-term
   GIT_REPOSITORY https://github.com/OneLuaPro/lua-term.git
@@ -25,5 +25,5 @@ olp_package(lua-term VERSION ${LUA_TERM_VER}
   URL https://github.com/OneLuaPro/lua-term
   REQUIRE term
   DESCRIPTION "Terminal colors and cursor control")
-olp_doc(lua-term PATH term/README.html
+olp_doc(lua-term PATH term/lua-term.html
   LABEL "Terminal & Console Control")
