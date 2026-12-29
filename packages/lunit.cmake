@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lunit
 #set(LUNIT_VER "origin/master")
-set(LUNIT_VER "0.8.2-4-gbd08609")
+set(LUNIT_VER "0.8.3-5-g7b477e9")
 ExternalProject_Add(lunit
   PREFIX ${PROJECT_NAME}/lunit
   GIT_REPOSITORY https://github.com/OneLuaPro/lunit.git
