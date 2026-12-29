@@ -13,6 +13,7 @@
 local API = "https://api.github.com"
 local PAGE_SIZE = 100
 local TIMEOUT = 30              -- s
+local ATTEMPTS = 3              -- if the connection fails
 
 local curl = require "cURL"
 local json = require "cjson"
@@ -29,10 +30,10 @@ return function(script, anonymous)
 
    local token = not anonymous and os.getenv "GITHUB_TOKEN"
 
-   -- Returns the decoded answer, or nil and a message if GitHub refuses this
-   -- request only. cURL checks certificate and host name; NATIVE_CA makes it
-   -- use the certificates of Windows.
-   function github.get(path)
+   -- All requests use the same object, so that the connection stays open.
+   local request
+
+   local function connect()
       local headers = { "Accept: application/vnd.github+json" }
       if not anonymous then
          if not token or token == "" then
@@ -40,23 +41,35 @@ return function(script, anonymous)
          end
          headers[2] = "Authorization: Bearer " .. token
       end
-      local parts = {}
-      local request = curl.easy {
-         url = API .. path,
+      request = curl.easy {
          timeout = TIMEOUT,
          followlocation = true,
          useragent = script,
          httpheader = headers,
-         writefunction = function(part)
-            parts[#parts + 1] = part
-            return #part
-         end,
       }
       request:setopt_ssl_options(curl.SSLOPT_NATIVE_CA)
-      local ok, err = pcall(request.perform, request)
-      local status = ok and request:getinfo_response_code()
-      request:close()
+   end
+
+   -- Returns the decoded answer, or nil and a message if GitHub refuses this
+   -- request only. cURL checks certificate and host name; NATIVE_CA makes it
+   -- use the certificates of Windows.
+   function github.get(path)
+      if not request then connect() end
+      local parts, ok, err
+      for _ = 1, ATTEMPTS do
+         parts = {}
+         request:setopt {
+            url = API .. path,
+            writefunction = function(part)
+               parts[#parts + 1] = part
+               return #part
+            end,
+         }
+         ok, err = pcall(request.perform, request)
+         if ok then break end
+      end
       if not ok then quit(tostring(err)) end
+      local status = request:getinfo_response_code()
 
       local decoded, answer = pcall(json.decode, table.concat(parts))
       if status == 200 and decoded then return answer end
@@ -87,6 +100,29 @@ return function(script, anonymous)
          page = page + 1
       until #entries < PAGE_SIZE
       return all
+   end
+
+   -- Returns all commits of a comparison "<old>...<new>" in a repository,
+   -- oldest first, or nil and a message. <new> can be in another fork, it is
+   -- written as "<owner>:<branch>" then.
+   function github.getCommits(repository, range)
+      local path = "/repos/" .. repository .. "/compare/" .. range
+      local commits, page = {}, 1
+      repeat
+         local comparison, message = github.getPage(path, page)
+         if not comparison then return nil, message end
+         local part = comparison.commits
+         table.move(part, 1, #part, #commits + 1, commits)
+         page = page + 1
+      until #part == 0 or #commits >= comparison.total_commits
+      return commits
+   end
+
+   -- Returns the name of a branch or tag as it is written in a path.
+   function github.escape(name)
+      return (name:gsub("[^%w%-%._~/]", function(char)
+         return ("%%%02X"):format(char:byte())
+      end))
    end
 
    -- Returns its first argument, or ends the script if there is no answer.

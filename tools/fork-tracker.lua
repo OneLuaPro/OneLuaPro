@@ -62,26 +62,6 @@ local function say(text)
    io.stdout:flush()
 end
 
-local function escape(branch)
-   return (branch:gsub("[^%w%-%._~/]", function(char)
-      return ("%%%02X"):format(char:byte())
-   end))
-end
-
--- Returns all commits of a comparison, oldest first, or nil and a message.
-local function getCommits(range)
-   local path = "/repos/" .. mine.full_name .. "/compare/" .. range
-   local commits, page = {}, 1
-   repeat
-      local comparison, message = github.getPage(path, page)
-      if not comparison then return nil, message end
-      local part = comparison.commits
-      table.move(part, 1, #part, #commits + 1, commits)
-      page = page + 1
-   until #part == 0 or #commits >= comparison.total_commits
-   return commits
-end
-
 -- Forks share most of their commits, so each one is reported only once, for
 -- the first repository that has it. The original repository comes first.
 local reported = {}
@@ -105,9 +85,9 @@ local function report(repo, parent)
        parent and " (fork of " .. parent .. ")" or "",
        repo.pushed_at:sub(1, 10))
    local range = ("%s:%s...%s:%s"):format(
-      mine.owner.login, escape(mine.default_branch),
-      repo.owner.login, escape(repo.default_branch))
-   local commits, message = getCommits(range)
+      mine.owner.login, github.escape(mine.default_branch),
+      repo.owner.login, github.escape(repo.default_branch))
+   local commits, message = github.getCommits(mine.full_name, range)
    if not commits then
       changed = changed + 1
       add("   cannot be compared: %s", message)

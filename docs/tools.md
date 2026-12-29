@@ -3,6 +3,7 @@
 The scripts in `tools/` help to maintain the packages and to look after the releases. They only read from GitHub and are not shipped.
 
 - [Preparation](#preparation)
+- [Updates of the packages](#updates-of-the-packages)
 - [New commits in forks](#new-commits-in-forks)
 - [Issues of a repository](#issues-of-a-repository)
 - [Downloads of the releases](#downloads-of-the-releases)
@@ -17,6 +18,34 @@ set GITHUB_TOKEN=<token>
 ```
 
 The token is sent to `api.github.com` only, and the certificate of the server is checked.
+
+## Updates of the packages
+
+`update-check.lua` compares the versions in `packages/*.cmake` with the originals of all packages. This takes about a minute:
+
+```cmd
+lua tools\update-check.lua
+```
+
+With names, only these packages are checked, and `-v` also lists the new commits:
+
+```cmd
+lua tools\update-check.lua -v luasystem luv
+```
+
+| Section | Meaning |
+| --- | --- |
+| `NEW RELEASES` | The original has a newer release. Release candidates and other previews are not listed. If there is also a newer version in our own series, for example 3.9.4 for 3.9.3, it is named, too. |
+| `NEW COMMITS IN THE ORIGINALS OF OUR FORKS` | The original repository has commits that the version we build does not have. Commits from before the last review in `tools/fork-reviews.lua` are left out. |
+| `POSTPONED` | There is a newer series of versions, but we stay with ours for the reason shown. A newer version of our own series is still listed under `NEW RELEASES`. |
+| `PLEASE CHECK BY HAND` | The original is not on GitHub. Compare our version with the page. |
+| `COULD NOT BE CHECKED` | GitHub refused the request, or the script does not know the original. The exit code is then 1. |
+
+An update that is listed is not always necessary. The link shows all changes since our version.
+
+Lua follows the official releases only. Commits of its repository without a release are not listed.
+
+A fork is compared with the repository it was forked from, any other package with the tags of its repository. All exceptions are in `tools/update-sources.lua`, where the fields are described: packages without an original, originals that are not on GitHub, reasons for postponed updates, and software without a package file of its own, such as SQLite in sqlean. When LPeg is updated, the commit in this file must be changed, too.
 
 ## New commits in forks
 

@@ -198,15 +198,18 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 
 ## Updating a package
 
+`lua tools\update-check.lua` shows which packages have updates, see [tools.md](tools.md#updates-of-the-packages).
+
 1. Change `<NAME>_VER`. For `ca-bundle` and other downloads by `URL`, change `URL_HASH` together with the version.
 2. Compare the license with the old version. If the package has an `olp_license_files()` with third-party code, repeat the [search](#license-texts). If it has its own text in `packages/licenses`, compare that with the new source files.
 3. Check whether a [patch](#patches) of the package is still needed and still applies.
-4. Build and test.
+4. If the package has an entry in `tools/update-sources.lua`, check whether it is still right.
+5. Build and test.
 
 ## Removing a package
 
 1. Delete `packages/<name>.cmake` and its patches and texts in `packages/licenses`, if no other package uses them.
-2. Remove the name from `add_dependencies` of all other packages.
+2. Remove the name from `add_dependencies` of all other packages and from `tools/update-sources.lua`.
 3. Build in an empty build directory, otherwise the old files stay in the distribution.
 
 ## Checklist
@@ -218,4 +221,5 @@ To rebuild one package in an existing build directory, use `cmake --build . --ta
 - [ ] `AGENTS.md` names the package in its task list, if it opens up a new kind of task.
 - [ ] `lua tests\win-dependency-check.lua <distribution folder>` ends with `0 failed`. A new DLL of Windows is added to the list `ALLOWED` in the script, a DLL that the user has to install to `ALLOWED_FOR`. All other DLLs must be linked statically.
 - [ ] `lua tests\roundtrip.lua` ends with `0 failed`. A module that reads, writes, transports or computes data gets a place in a station, see [roundtrip.md](roundtrip.md#adding-a-station).
+- [ ] `lua tools\update-check.lua <package>` finds the original of the package, see [tools.md](tools.md#updates-of-the-packages).
 - [ ] `lua tests\modules.lua` ends with `0 failed`. It names a new package that has no test yet, see [modules.md](modules.md#adding-a-test).
