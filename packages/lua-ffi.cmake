@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # lua-ffi
 #set(LUA_FFI_VER "origin/main")
-set(LUA_FFI_VER "v1.3.0-55-g52723ea")
+set(LUA_FFI_VER "v1.3.0-56-gd58a58f")
 ExternalProject_Add(lua-ffi
   PREFIX ${PROJECT_NAME}/lua-ffi
   GIT_REPOSITORY https://github.com/OneLuaPro/lua-ffi.git
