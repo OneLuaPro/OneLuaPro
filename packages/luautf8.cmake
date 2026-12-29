@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # luautf8
 #set(LUA_UTF8_VER "origin/master")
-set(LUA_UTF8_VER "0.2.1-25-g5b25f4c")
+set(LUA_UTF8_VER "0.3.0-175-gc0e7bb1")
 ExternalProject_Add(luautf8
   PREFIX ${PROJECT_NAME}/luautf8
   GIT_REPOSITORY https://github.com/OneLuaPro/luautf8.git
@@ -25,6 +25,6 @@ olp_package(lua-utf8 VERSION ${LUA_UTF8_VER}
   URL https://github.com/OneLuaPro/luautf8
   REQUIRE lua-utf8
   DESCRIPTION "UTF-8 support")
-olp_doc(lua-utf8 PATH lua-utf8/README.html
+olp_doc(lua-utf8 PATH lua-utf8/lua-utf8.html
   LABEL "UTF-8 Support for Lua")
 
