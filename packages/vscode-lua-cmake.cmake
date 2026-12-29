@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # vscode-lua-cmake
 #set(VSCODE_LUA_CMAKE_VER "origin/master")
-set(VSCODE_LUA_CMAKE_VER "v3.19.1-0")
+set(VSCODE_LUA_CMAKE_VER "v3.19.4-0")
 ExternalProject_Add(vscode-lua-cmake
   PREFIX ${PROJECT_NAME}/vscode-lua-cmake
   GIT_REPOSITORY https://github.com/OneLuaPro/vscode-lua-cmake.git
