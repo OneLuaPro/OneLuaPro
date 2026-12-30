@@ -100,11 +100,7 @@ for /r OneLuaPro-<version>-x64 %f in (*.exe *.dll) do @(signtool verify /pa /q "
 for %f in (OneLuaPro-<version>-x64.exe OneLuaPro-<version>-x64.msi) do @(signtool verify /pa /q %f >nul 2>&1 || echo NOT SIGNED: %f)
 ```
 
-`cpack` creates no checksum files when signing is on. For the ZIP archive, which has no signature, create one with:
-
-```cmd
-cpack -G ZIP -D CPACK_PACKAGE_CHECKSUM=SHA256
-```
+`cpack` creates no checksum files when signing is on. None is needed for a release, because GitHub shows the SHA-256 checksum of every file.
 
 ## Building again
 

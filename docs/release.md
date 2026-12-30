@@ -34,7 +34,7 @@ Always build a release in a new, empty build directory, so that nothing from ear
 
 1. `cmake` must show the expected number of packages, and the build must end with `errorlevel` 0.
 2. Run `cpack`. It packs everything in the folder of the distribution, so `lib\3rdparty` must contain nothing but its README file. Copy the Oracle Instant Client for the tests there only afterwards.
-3. Check all [signatures](building.md#signing) and create the checksum file of the ZIP archive.
+3. Check all [signatures](building.md#signing).
 
 ## 3. Test
 
@@ -84,7 +84,6 @@ git push origin v5.5.1.1
    - `OneLuaPro-5.5.1.1-x64.exe`
    - `OneLuaPro-5.5.1.1-x64.msi`
    - `OneLuaPro-5.5.1.1-x64.zip`
-   - `OneLuaPro-5.5.1.1-x64.zip.sha256`
 4. Read the preview and publish. Then download one of the files once and check that it opens.
 5. Bring the extensions for Visual Studio Code up to date in the VS Code Marketplace. Users who installed them from there get updates, such as security fixes, only this way. Compare the versions of the signed `.vsix` files in `OneLuaPro-5.5.1.1-x64\opt\vscode` with those in the [publisher management](https://marketplace.visualstudio.com/manage). Upload each file with a higher version there:
    - `oneluapro-lua-language-server-<version>.vsix`
