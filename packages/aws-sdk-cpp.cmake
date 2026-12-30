@@ -17,8 +17,16 @@ ExternalProject_Add(aws-sdk-cpp
   PREFIX ${PROJECT_NAME}/aws-sdk-cpp
   GIT_REPOSITORY https://github.com/aws/aws-sdk-cpp.git
   GIT_TAG ${AWS_SDK_CPP_VER}
-  GIT_SHALLOW TRUE
-  GIT_PROGRESS FALSE
+  # The repository has more than 2500 tags, so GIT_SHALLOW would load more than
+  # 1 GB. aws-lc (another GB) and s2n are the TLS libraries for Unix, on Windows
+  # the SDK uses those of the system.
+  GIT_SUBMODULES ""
+  DOWNLOAD_COMMAND ${CMAKE_COMMAND} -DGIT=git
+    -DREPOSITORY=https://github.com/aws/aws-sdk-cpp.git
+    -DTAG=${AWS_SDK_CPP_VER}
+    -DDIR=<SOURCE_DIR>
+    -DSKIP=crt/aws-lc,crt/s2n
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/GitDownload.cmake"
   # placeholder so ';'-separated CMAKE_ARGS values (BUILD_ONLY) survive intact;
   # swapped back to ';' only in the final command line
   LIST_SEPARATOR |

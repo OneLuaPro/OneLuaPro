@@ -109,6 +109,7 @@ olp_package(mylib VERSION ${MYLIB_VER}
 - **C++:** add `"-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"` and `CMAKE_CXX_FLAGS` with `${SUPERBUILD_CXX_FLAGS}`.
 - **Compiler flags:** `SUPERBUILD_C_FLAGS` and `SUPERBUILD_CXX_FLAGS` contain automatic dispatch for AVX2 and AVX-512 with the Intel compiler. Packages that do not get along with it use `SUPERBUILD_LIGHT_C_FLAGS` and `SUPERBUILD_LIGHT_CXX_FLAGS` (gdal, libressl).
 - **Strict aliasing:** all these variables contain `/Qansi-alias-`. The Intel compiler uses the strict aliasing rules of C for optimization, MSVC does not, and code that breaks them gives wrong results without a warning. A package with its own flags for icx needs `${SUPERBUILD_ALIASING_FLAG}`, too (wxWidgets).
+- **Large repositories:** `GIT_SHALLOW` loads the files of all tags and branches, and submodules with their complete history. If that is too much, use [`cmake/GitDownload.cmake`](../cmake/GitDownload.cmake) as `DOWNLOAD_COMMAND`: it loads one tag and only the submodules that are needed (aws-sdk-cpp). `GIT_REPOSITORY` and `GIT_TAG` stay, `tools/update-check.lua` and the release notes read them. `GIT_SUBMODULES ""` leaves out all submodules (firebird).
 - **Lists as argument:** `;` separates arguments in `CMAKE_ARGS`. Set `LIST_SEPARATOR |` and write `|` in the value (aws-sdk-cpp).
 - **No CMake project:** single steps can be replaced or switched off, see `ca-bundle.cmake` for a plain download.
 
