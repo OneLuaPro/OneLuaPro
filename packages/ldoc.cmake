@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # ldoc
 #set(LDOC_VER "origin/master")
-set(LDOC_VER "v1.5.0-31-g507a48e")
+set(LDOC_VER "v1.5.0-34-gf2b9533")
 ExternalProject_Add(ldoc
   PREFIX ${PROJECT_NAME}/ldoc
   GIT_REPOSITORY https://github.com/OneLuaPro/ldoc.git
