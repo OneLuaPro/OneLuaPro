@@ -33,14 +33,14 @@ The steps from the last package update to the published release, in this order. 
 Always build a release in a new, empty build directory, so that nothing from earlier builds gets into the release. The commands are in [building.md](building.md#building-the-distribution). Turn on [signing](building.md#signing).
 
 1. `cmake` must show the expected number of packages, and the build must end with `errorlevel` 0.
-2. Run `cpack`.
+2. Run `cpack`. It packs everything in the folder of the distribution, so `lib\3rdparty` must contain nothing but its README file. Copy the Oracle Instant Client for the tests there only afterwards.
 3. Check all [signatures](building.md#signing) and create the checksum file of the ZIP archive.
 
 ## 3. Test
 
 All of these tests must pass before a release. They run on Windows 10, in the build directory of the release.
 
-1. Check that all programs and modules are linked statically, so that they need no DLLs except those of Windows. The script must end with `0 failed`; `-v` shows the DLLs of every file:
+1. Check that all programs and modules are linked statically, so that they need no DLLs except those of Windows. The script must end with `0 failed`; `-v` shows the DLLs of every file. Files that you copied to `lib\3rdparty` are skipped:
 
    ```cmd
    OneLuaPro-5.5.1.1-x64\bin\lua.exe ..\tests\win-dependency-check.lua OneLuaPro-5.5.1.1-x64

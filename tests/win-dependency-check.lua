@@ -10,6 +10,9 @@
 -- so the check runs in every command prompt. DLLs that a program loads by
 -- itself with LoadLibrary are not in these tables and are not found.
 --
+-- Files in lib/3rdparty are not checked, only counted. The user puts them
+-- there, for example the Oracle Instant Client; the distribution has none.
+--
 -- Exit code: 0 = all files are right, 1 = at least one file needs another
 -- DLL or cannot be read, or the folder contains no EXE and DLL files.
 
@@ -43,6 +46,9 @@ local ALLOWED_FOR = {
    -- example of LuaCOM, 32-bit, runtime library of Visual Basic 6
    ["/pruebasafearrayvb.dll"] = { ["msvbvm60.dll"] = true },
 }
+
+-- folder for the DLLs of the user, relative to the distribution, lower case
+local USER_FOLDER = "lib/3rdparty/"
 
 -- indices of the import tables in the data directories of a PE file
 local DIR_IMPORT, DIR_DELAY_IMPORT = 1, 13
@@ -165,8 +171,14 @@ if lfs.attributes(root, "mode") ~= "directory" then
    os.exit(1)
 end
 
-local files = findFiles(root, {})
+local files, skipped = {}, {}
+for _, path in ipairs(findFiles(root, {})) do
+   local relative = path:sub(#root + 2):lower()
+   local isUserFile = relative:sub(1, #USER_FOLDER) == USER_FOLDER
+   table.insert(isUserFile and skipped or files, path)
+end
 table.sort(files)
+table.sort(skipped)
 if #files == 0 then
    print("FAILED: no EXE and DLL files in " .. args.folder)
    os.exit(1)
@@ -193,5 +205,14 @@ for _, path in ipairs(files) do
    end
 end
 
+if #skipped > 0 then
+   if args.verbose then
+      for _, path in ipairs(skipped) do
+         print("skipped " .. path:sub(#root + 2))
+      end
+   end
+   print(("%d files in lib/3rdparty skipped, not part of the distribution")
+      :format(#skipped))
+end
 print(("%d files checked, %d failed"):format(#files, failed))
 os.exit(failed == 0 and 0 or 1)
