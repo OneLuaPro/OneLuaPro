@@ -68,6 +68,10 @@ endif()
 #          of the distribution (exeptions may apply).
 option(WITH_IPO "Compile with Interprocedural Optimization" OFF)
 set(SUPERBUILD_IPO_OPTS "")
+# Strict aliasing: icx uses it for optimization, MSVC and clang-cl do not, and
+# code for Windows relies on that. With icx, DuckDB 1.5.6 gave wrong results for
+# GROUP BY on text columns. So switch it off for all packages built with icx.
+set(SUPERBUILD_ALIASING_FLAG "")
 # Prepare compiler flags - get defaults
 set(SUPERBUILD_C_FLAGS "${CMAKE_C_FLAGS}")
 set(SUPERBUILD_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
@@ -76,9 +80,10 @@ set(SUPERBUILD_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS}")
 set(SUPERBUILD_STATIC_LINKER_FLAGS "${CMAKE_STATIC_LINKER_FLAGS}")
 #
 if(CMAKE_CXX_COMPILER_ID MATCHES "IntelLLVM")
+  set(SUPERBUILD_ALIASING_FLAG "/Qansi-alias-")
   # Creates a fat binary with best balance between performance and CPU-support
-  set(SUPERBUILD_OPT_FLAGS "/O2 /fp:precise /arch:AVX /QaxCORE-AVX2,CORE-AVX512")
-  set(SUPERBUILD_LIGHT_OPT_FLAGS "/O2 /fp:precise")
+  set(SUPERBUILD_OPT_FLAGS "/O2 /fp:precise ${SUPERBUILD_ALIASING_FLAG} /arch:AVX /QaxCORE-AVX2,CORE-AVX512")
+  set(SUPERBUILD_LIGHT_OPT_FLAGS "/O2 /fp:precise ${SUPERBUILD_ALIASING_FLAG}")
   ### set(SUPERBUILD_OPT_FLAGS "/O2")
   set(SUPERBUILD_LIGHT_C_FLAGS "${SUPERBUILD_C_FLAGS} ${SUPERBUILD_LIGHT_OPT_FLAGS} /EHsc")
   set(SUPERBUILD_C_FLAGS "${SUPERBUILD_C_FLAGS} ${SUPERBUILD_OPT_FLAGS} /EHsc")

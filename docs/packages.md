@@ -108,6 +108,7 @@ olp_package(mylib VERSION ${MYLIB_VER}
 - **Version:** one variable `<NAME>_VER` is used for `GIT_TAG` and `VERSION`. Releases use fixed tags. The commented line with a branch (`origin/master`) is handy while a fork is being developed.
 - **C++:** add `"-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"` and `CMAKE_CXX_FLAGS` with `${SUPERBUILD_CXX_FLAGS}`.
 - **Compiler flags:** `SUPERBUILD_C_FLAGS` and `SUPERBUILD_CXX_FLAGS` contain automatic dispatch for AVX2 and AVX-512 with the Intel compiler. Packages that do not get along with it use `SUPERBUILD_LIGHT_C_FLAGS` and `SUPERBUILD_LIGHT_CXX_FLAGS` (gdal, libressl).
+- **Strict aliasing:** all these variables contain `/Qansi-alias-`. The Intel compiler uses the strict aliasing rules of C for optimization, MSVC does not, and code that breaks them gives wrong results without a warning. A package with its own flags for icx needs `${SUPERBUILD_ALIASING_FLAG}`, too (wxWidgets).
 - **Lists as argument:** `;` separates arguments in `CMAKE_ARGS`. Set `LIST_SEPARATOR |` and write `|` in the value (aws-sdk-cpp).
 - **No CMake project:** single steps can be replaced or switched off, see `ca-bundle.cmake` for a plain download.
 

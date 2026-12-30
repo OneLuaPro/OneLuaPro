@@ -9,14 +9,14 @@ set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build Type")
 set(CMAKE_C_COMPILER "icx" CACHE STRING "C Compiler")
 set(CMAKE_C_EXTRA_FLAGS "-Wno-recommended-option")
 set(CMAKE_C_FLAGS
-  "/DWIN32 /D_WINDOWS /DCURL_STATICLIB /O2 /fp:precise /arch:AVX /QaxCORE-AVX2,CORE-AVX512 /EHsc ${CMAKE_C_EXTRA_FLAGS}"
+  "/DWIN32 /D_WINDOWS /DCURL_STATICLIB /O2 /fp:precise /Qansi-alias- /arch:AVX /QaxCORE-AVX2,CORE-AVX512 /EHsc ${CMAKE_C_EXTRA_FLAGS}"
   CACHE STRING "C Compiler Flags")
 
 # C++ Compiler
 set(CMAKE_CXX_COMPILER "icx" CACHE STRING "C++ Compiler")
 set(CMAKE_CXX_EXTRA_FLAGS "-Wno-recommended-option")
 set(CMAKE_CXX_FLAGS
-  "/DWIN32 /D_WINDOWS /EHsc /O2 /fp:precise /arch:AVX /QaxCORE-AVX2,CORE-AVX512 /EHsc ${CMAKE_CXX_EXTRA_FLAGS}"
+  "/DWIN32 /D_WINDOWS /EHsc /O2 /fp:precise /Qansi-alias- /arch:AVX /QaxCORE-AVX2,CORE-AVX512 /EHsc ${CMAKE_CXX_EXTRA_FLAGS}"
   CACHE STRING "C++ Compiler Flags")
 
 # Runtime Lib

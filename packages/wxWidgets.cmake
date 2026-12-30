@@ -1,7 +1,8 @@
 # ------------------------------------------------------------------------------
 # wxWidgets
 #
-# NOTICE: All compiler and linker flags are set inside wxWidgets
+# NOTICE: All compiler and linker flags are set inside wxWidgets, except the one
+#         against strict aliasing (see top-level CMake)
 #
 set(WXWIDGETS_VER "v3.2.12")
 ExternalProject_Add(wxWidgets
@@ -19,7 +20,9 @@ ExternalProject_Add(wxWidgets
   "-DwxBUILD_OPTIMISE=ON"
   "-G${CMAKE_GENERATOR}"
   "-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}"
+  "-DCMAKE_C_FLAGS=${CMAKE_C_FLAGS} ${SUPERBUILD_ALIASING_FLAG}"
   "-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}"
+  "-DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS} ${SUPERBUILD_ALIASING_FLAG}"
   "-DCMAKE_MSVC_RUNTIME_LIBRARY=${CMAKE_MSVC_RUNTIME_LIBRARY}"
   ${GENERATOR_ARGS}
 )

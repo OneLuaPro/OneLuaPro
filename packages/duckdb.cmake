@@ -1,10 +1,7 @@
 # ------------------------------------------------------------------------------
 # duckdb - original but heavily patched for statically linked-in extensions
-# /Qansi-alias-: no optimization based on strict aliasing, as with MSVC and
-# clang-cl. DuckDB does not follow these rules everywhere: with icx, uuid() was
-# constant and GROUP BY on text columns gave wrong results.
 set(EXTRA_DUCKDB_DEFS
-  "/DCURL_STATICLIB /DDUCKDB_STATIC_BUILD /D_CRT_NONSTDC_NO_WARNINGS /DXML_STATIC /DXML_LARGE_SIZE /D_CRT_SECURE_NO_WARNINGS /clang:-Wno-pass-failed /Qansi-alias-")
+  "/DCURL_STATICLIB /DDUCKDB_STATIC_BUILD /D_CRT_NONSTDC_NO_WARNINGS /DXML_STATIC /DXML_LARGE_SIZE /D_CRT_SECURE_NO_WARNINGS /clang:-Wno-pass-failed")
 # using SUPERBUILD_LIGHT_CXX_FLAGS from top-level CMake
 # using SUPERBUILD_LIGHT_C_FLAGS from top-level CMake
 set(DUCKDB_VER "v1.5.6")
