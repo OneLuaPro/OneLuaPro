@@ -174,6 +174,8 @@ Larger changes to a package belong into a fork on https://github.com/OneLuaPro. 
 
 To create the patch, edit the files in the source folder of the package and run `git diff > <name>.patch` there. New files only appear in it after `git add -N <file>`.
 
+DuckDB has two patches for its own sources: `duckdb-core.patch` adapts the build, `duckdb-backports.patch` contains bug fixes of later versions. They are listed at the top of the file with their commits, and the file goes away with an update to a version that has them.
+
 A patch that has been changed does not apply on top of its old version. Delete the working folder `OneLuaPro\<name>` in the build directory then, and run `cmake .` and the build again. The same helps if a patched package has been updated and its sources are in a mixed state.
 
 ## Building only some packages

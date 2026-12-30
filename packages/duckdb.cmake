@@ -1,7 +1,10 @@
 # ------------------------------------------------------------------------------
 # duckdb - original but heavily patched for statically linked-in extensions
+# /Qansi-alias-: no optimization based on strict aliasing, as with MSVC and
+# clang-cl. DuckDB does not follow these rules everywhere: with icx, uuid() was
+# constant and GROUP BY on text columns gave wrong results.
 set(EXTRA_DUCKDB_DEFS
-  "/DCURL_STATICLIB /DDUCKDB_STATIC_BUILD /D_CRT_NONSTDC_NO_WARNINGS /DXML_STATIC /DXML_LARGE_SIZE /D_CRT_SECURE_NO_WARNINGS /clang:-Wno-pass-failed")
+  "/DCURL_STATICLIB /DDUCKDB_STATIC_BUILD /D_CRT_NONSTDC_NO_WARNINGS /DXML_STATIC /DXML_LARGE_SIZE /D_CRT_SECURE_NO_WARNINGS /clang:-Wno-pass-failed /Qansi-alias-")
 # using SUPERBUILD_LIGHT_CXX_FLAGS from top-level CMake
 # using SUPERBUILD_LIGHT_C_FLAGS from top-level CMake
 set(DUCKDB_VER "v1.5.6")
@@ -17,9 +20,11 @@ ExternalProject_Add(duckdb
   GIT_SHALLOW TRUE
   GIT_PROGRESS FALSE
   # Apply core patch to be able to build duckdb for OneLuaPro
-  # It also has the fix of DuckDB 2.0.1 for the brotli decoder (CVE-2026-111497,
-  # third_party/brotli): remove that part with the update to 2.0.1 or later
   PATCH_COMMAND ${CMAKE_COMMAND} -DGIT=git -DAPPLY_ARGS=--whitespace=nowarn "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/duckdb-core.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
+  #
+  # Bug fixes of later DuckDB versions, listed at the top of the patch
+  # Remove the patch and this command with the update to 2.0.2 or later
+  COMMAND ${CMAKE_COMMAND} -DGIT=git -DAPPLY_ARGS=--whitespace=nowarn "-DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/packages/duckdb-backports.patch" -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/ApplyPatchOnce.cmake"
   #
   # Create patch directory for duckdb-mysql
   COMMAND ${CMAKE_COMMAND} -E make_directory "<SOURCE_DIR>/.github/patches/extensions/mysql_scanner"
@@ -51,7 +56,7 @@ ExternalProject_Add(duckdb
   COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/packages/duckdb-httpfs.patch"
   "<SOURCE_DIR>/.github/patches/extensions/httpfs/9999-duckdb-httpfs.patch"
   #
-  # Currently no patch for duckdb-excel required
+  # Currently no patch for duckdb-excel required, duckdb-core.patch selects a newer commit
   #
   # Currently no patch for duckdb-fts required
   #
