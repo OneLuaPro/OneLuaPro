@@ -1,6 +1,7 @@
 # ------------------------------------------------------------------------------
 # libressl
-set(LIBRESSL_VER "v4.4.1-1-gee624d8")
+#set(LIBRESSL_VER "v4.4.1-1-gee624d8")
+set(LIBRESSL_VER "origin/master")
 ExternalProject_Add(libressl
   PREFIX ${PROJECT_NAME}/libressl
   GIT_REPOSITORY https://github.com/OneLuaPro/libressl.git
