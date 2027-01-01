@@ -1,5 +1,5 @@
 -- Packs the measurement into three text formats. Each JSON text is read by
--- another module than the one that wrote it.
+-- another module than the one that wrote it, the XML text by two modules.
 
 local compare = require "roundtrip.compare"
 local check = compare.check
@@ -61,7 +61,9 @@ end
 local TARGET = "Zeile 1"
 
 return {
-   modules = { "cjson", "dkjson", "lyaml", "pl.xml", "mime", "openssl" },
+   modules = {
+      "cjson", "dkjson", "lyaml", "lxp.lom", "pl.xml", "mime", "openssl",
+   },
    input = "measurement",
    output = "measurement",
 
@@ -90,7 +92,13 @@ return {
       compare.same("lyaml", value, known)
 
       text = xml.tostring(toXml(xml, "measurement", withoutBinary(value)))
-      text = trip:handover("XML", text, TARGET)
-      return withBinary(fromXml(xml.parse(text)))
+      -- Penlight reads XML with LuaExpat, and with true as third parameter
+      -- with a parser of its own
+      local document = trip:handover("XML for LuaExpat", text, TARGET)
+      value = withBinary(fromXml(check(xml.parse(document))))
+      compare.same("LuaExpat", value, known)
+
+      text = trip:handover("XML for Penlight", text, TARGET)
+      return withBinary(fromXml(xml.parse(text, false, true)))
    end,
 }

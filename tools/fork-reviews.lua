@@ -16,6 +16,7 @@ return {
    ["OneLuaPro/lua_cliargs"] = "2026-12-29",
    ["OneLuaPro/luacheck"] = "2026-12-24",
    ["OneLuaPro/luacom"] = "2026-12-24",
+   ["OneLuaPro/luaexpat"] = "2027-01-01",
    ["OneLuaPro/luassert"] = "2026-12-29",
    ["OneLuaPro/luautf8"] = "2026-12-29",
    ["OneLuaPro/lunit"] = "2026-12-29",

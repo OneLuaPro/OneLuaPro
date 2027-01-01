@@ -58,7 +58,9 @@ OneLuaPro is a complete Lua distribution for 64-bit Windows: Lua @LUA_VERSION@, 
 | Amazon S3, Azure and Google cloud storage | `lcloud` |
 | Is a computer reachable? | `luaping` |
 | JSON | `cjson` (fast), `cjson.safe` returns `nil, message` instead of raising an error |
-| YAML, INI, simple XML | `lyaml`, `inifile`, `pl.xml` |
+| YAML, INI | `lyaml`, `inifile` |
+| Read XML | `lxp.totable`, `lxp.lom` (whole document as a table), `lxp` (callbacks, for large files), `lxp.threat` for files from unknown sources |
+| Write XML | `pl.xml` |
 | Folders and files | `lfs`, more convenient: `pl.dir`, `pl.path`, `pl.file` |
 | Text with a grammar, complex patterns | `lpeg`, `re` |
 | Hashes, encryption, certificates | `openssl` |
