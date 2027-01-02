@@ -1,6 +1,6 @@
 # OneLuaPro
 
-[![Latest release](https://img.shields.io/github/v/release/OneLuaPro/OneLuaPro)](https://github.com/OneLuaPro/OneLuaPro/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt)
+[![Latest release](https://img.shields.io/github/v/release/OneLuaPro/OneLuaPro)](https://github.com/OneLuaPro/OneLuaPro/releases/latest) [![winget package](https://img.shields.io/winget/v/OneLuaPro.OneLuaPro)](https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OneLuaPro/OneLuaPro) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/OneLuaPro/OneLuaPro/blob/main/LICENSE.txt)
 
 **OneLuaPro** is a batteries-included Lua distribution for Windows: Lua 5.5 with more than @OLP_LIBRARY_COUNT@ curated libraries, IDE integration and complete offline documentation. Every executable and DLL is code-signed, and it is ready to use without a package manager or Internet access.
 
@@ -16,7 +16,13 @@
 
 ## Quick Start
 
-Download the latest release from [GitHub Releases](https://github.com/OneLuaPro/OneLuaPro/releases/latest) and choose one of three packages:
+On Windows 10 and 11, install OneLuaPro with the Windows Package Manager:
+
+```cmd
+winget install OneLuaPro
+```
+
+This installs the MSI package. Or download the latest release from [GitHub Releases](https://github.com/OneLuaPro/OneLuaPro/releases/latest) and choose one of three packages:
 
 | Package       | Admin rights | Start menu and PATH | Best for                            |
 | ------------- | ------------ | ------------------- | ----------------------------------- |

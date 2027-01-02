@@ -2,6 +2,16 @@
 
 This is the head repository of [OneLuaPro](https://github.com/OneLuaPro). For more information on the **OneLuaPro** distribution visit https://github.com/OneLuaPro.
 
+## Installation
+
+On Windows 10 and 11, install the latest release with the Windows Package Manager:
+
+```cmd
+winget install OneLuaPro
+```
+
+This installs the MSI package and asks for admin rights. Setup program and ZIP archive, which do not need them, are on the [releases page](https://github.com/OneLuaPro/OneLuaPro/releases/latest).
+
 ## Change Log
 
 The changes of every release are described in its [release notes](https://github.com/OneLuaPro/OneLuaPro/releases). The old change log up to release 5.5.1.0 is in [CHANGELOG-legacy.md](CHANGELOG-legacy.md).

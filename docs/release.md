@@ -8,7 +8,8 @@ The steps from the last package update to the published release, in this order. 
 - [ ] [4. Set the tag](#4-set-the-tag)
 - [ ] [5. Publish on GitHub](#5-publish-on-github)
 - [ ] [6. Update the project page](#6-update-the-project-page)
-- [ ] [7. Prepare the next version](#7-prepare-the-next-version)
+- [ ] [7. Update the winget package](#7-update-the-winget-package)
+- [ ] [8. Prepare the next version](#8-prepare-the-next-version)
 
 ## 1. Set tags and version
 
@@ -95,6 +96,58 @@ The numbers of downloads are shown later by `lua tools\downloads.lua`, see [tool
 
 Do this after the release is online, because the page describes the new version. Generate it into the clone of `OneLuaPro/.github`, check it, commit and push, see [project-page.md](project-page.md).
 
-## 7. Prepare the next version
+## 7. Update the winget package
+
+`winget install OneLuaPro` installs the MSI from the release on GitHub. The package `OneLuaPro.OneLuaPro` is described by three files in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/tree/master/manifests/o/OneLuaPro/OneLuaPro), and every new version needs a pull request there. Until it is merged, winget installs the previous version.
+
+This needs the tool [Winget-Create](https://github.com/microsoft/winget-create), installed with `winget install wingetcreate`. Never replace the MSI of a release afterwards, because then its checksum no longer matches and winget refuses to install it.
+
+1. Create the files for the new version from those of the previous one, in one line:
+
+   ```cmd
+   wingetcreate update OneLuaPro.OneLuaPro -v 5.5.1.1 -u https://github.com/OneLuaPro/OneLuaPro/releases/download/v5.5.1.1/OneLuaPro-5.5.1.1-x64.msi --release-notes-url https://github.com/OneLuaPro/OneLuaPro/releases/tag/v5.5.1.1 -o C:\Temp\winget
+   ```
+
+2. The files are in `C:\Temp\winget\manifests\o\OneLuaPro\OneLuaPro\5.5.1.1`. Go to this folder and check these fields, all others stay as they are:
+
+   | File | Field | Value |
+   | --- | --- | --- |
+   | all three | `PackageVersion` | New version |
+   | `.installer.yaml` | `InstallerUrl`, `InstallerSha256` | The new MSI. GitHub shows the SHA256 on the page of the release. |
+   | `.installer.yaml` | `ProductCode` (twice) | Different from the previous version, the same in both places |
+   | `.installer.yaml` | `DisplayName` | `OneLuaPro-5.5.1.1-x64` |
+   | `.installer.yaml` | `UpgradeCode` | Never changes, `CPACK_WIX_UPGRADE_GUID` in `CMakeLists.txt` |
+   | `.locale.en-US.yaml` | `ReleaseNotesUrl` | New version |
+   | `.locale.en-US.yaml` | `LicenseUrl` | New version. Winget-Create does not change it, so edit it by hand. |
+
+3. Check the files and install from them. The first line is needed only once, in a command prompt with admin rights:
+
+   ```cmd
+   winget settings --enable LocalManifestFiles
+   winget validate .
+   winget install --manifest .
+   ```
+
+   Then `lua -v` in a new command prompt must show the new version.
+
+4. Submit the files. The first command opens GitHub in the browser to sign in:
+
+   ```cmd
+   wingetcreate token -s
+   wingetcreate submit .
+   ```
+
+   Winget-Create asks for access to all repositories. Do not grant it access to organizations. After the submission, delete the token with `wingetcreate token -c` and revoke the access on GitHub under *Settings > Applications > Authorized OAuth Apps*.
+
+5. Watch the pull request until it is merged, which took about a day for 5.5.1.1. Microsoft tests the package and a moderator approves it; questions must be answered within a few days. If the label `Needs-CLA` appears, post the comment that the bot asks for. Keep the fork `winget-pkgs` in your account until the merge, then it can be deleted.
+
+6. Some time after the merge, this must show the new version:
+
+   ```cmd
+   winget source update
+   winget show OneLuaPro
+   ```
+
+## 8. Prepare the next version
 
 Increase `ONELUAPRO_RELEASE` in `CMakeLists.txt`, set `ONELUAPRO_CANDIDATE` to `"-RC1"` and commit. This way a test build can never be mistaken for the published release.

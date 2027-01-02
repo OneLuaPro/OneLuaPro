@@ -34,3 +34,22 @@ Two things to know:
 
 - `Warning: built from a branch` names packages whose version is a branch, such as `origin/main`. The page would show the name of the branch as version, so set a tag before publishing the page.
 - A build directory with `BUILD_ONLY` cannot create the page, because it only knows some of the packages.
+
+## Changing the text between two releases
+
+The page describes the latest release, but the packages on `main` may already be newer. So generate it with the packages of the release and the template of `main`. This is done in a temporary working tree, so that the normal build directory stays as it is. In the *Developer Command Prompt for VS 2022*, after the change of the template is committed:
+
+```cmd
+"C:\Program Files (x86)\Intel\oneAPI\setvars.bat"
+git worktree add C:\Temp\olp-page v5.5.1.1
+cd /d C:\Temp\olp-page
+git checkout main -- cmake/doc-gen/profile
+cmake -G "Ninja" -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icx -DOLP_PROFILE_DIR=C:\Temp\.github\profile
+cmake --build build --target profile
+```
+
+Check, commit and push the page as above. Then remove the working tree, in the directory of the repository:
+
+```cmd
+git worktree remove --force C:\Temp\olp-page
+```
