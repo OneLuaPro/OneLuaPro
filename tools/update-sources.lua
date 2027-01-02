@@ -50,6 +50,7 @@ return {
    ["vscode-lua-cmake"] = { releases = "LuaLS/vscode-lua" },
 
    -- not on GitHub
+   bzip2 = { page = "https://sourceware.org/bzip2/" },
    ["ca-bundle"] = { page = "https://curl.se/docs/caextract.html" },
    dkjson = { page = "https://luarocks.org/modules/dhkolf/dkjson" },
    ["instantclient-sdk"] = {
