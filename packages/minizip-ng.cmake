@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------------------
 # minizip-ng - zip library, static, without encryption
-# Needed by duckdb's excel extension: find_package(minizip-ng CONFIG) and
-# target MINIZIP::minizip-ng
+# Needed by luazipfile and by duckdb's excel extension: find_package(minizip-ng
+# CONFIG) and target MINIZIP::minizip-ng
 if(WIN32)
   # Windows 7: with the default (newest) target, minizip-ng calls CreateFile2(),
   # which Windows 7 does not have; with 0x0601 it uses CreateFileW()
@@ -21,9 +21,10 @@ ExternalProject_Add(minizip-ng
   "-DCMAKE_INSTALL_PREFIX=${ONELUAPRO_BUILDROOT}"
 
   "-DBUILD_SHARED_LIBS=OFF"
-  # No encryption, like DuckDB's own builds: duckdb-excel does not use it. This
-  # also leaves out the check of hash fields, which has a stack overflow in 4.2.2
-  # (issue 1023) that a crafted .xlsx file reaches through read_xlsx()
+  # No encryption, like DuckDB's own builds: duckdb-excel does not use it, and
+  # luazipfile refuses encrypted entries. This also leaves out the check of hash
+  # fields, which has a stack overflow in 4.2.2 (issue 1023) that a crafted .xlsx
+  # file reaches through read_xlsx()
   "-DMZ_PKCRYPT=OFF"
   "-DMZ_WZAES=OFF"
   "-DMZ_OPENSSL=OFF"

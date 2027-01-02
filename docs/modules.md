@@ -1,6 +1,6 @@
 # Tests of single modules
 
-`tests/modules.lua` tests what cannot take part in the [round trip](roundtrip.md): modules that transport no data, programs and the extensions for editors. It also loads every module of the distribution and reports packages without a test.
+`tests/modules.lua` tests what cannot take part in the [round trip](roundtrip.md): modules that transport no data, programs, the extensions for editors, and `luazipfile`, which packs whole folders. It also loads every module of the distribution and reports packages without a test.
 
 - [Running it](#running-it)
 - [Tests](#tests)
@@ -31,6 +31,7 @@ No device, driver or server is necessary. Temporary files are in a folder `olp-m
 | `lua` | `lua.exe`, `luac.exe` and `wlua.exe`, with umlauts and emoji in parameters and file names |
 | `luacheck`, `ldoc`, `busted` | The programs work on small files; `luacheck` and `busted` also have to report an error, `luacheck` must know the syntax of Lua 5.5 |
 | `luassert`, `lunit`, `cliargs` | A right and a wrong case each |
+| `luazipfile` | A folder with umlauts and emoji in its names is packed, listed, read and extracted again. The checksums in the archive are compared with those of lua-zlib. Existing files are not replaced, and a misspelled option is an error. |
 | `distro` | Version of the distribution; if there is a `chksum.dll`, its checksums can be read and it does not list itself. DistroCheck compares them with the files. |
 | `wxlua` | An invisible window with text and a picture. A thread of Lanes sends it a message through wxLanesBridge. A message to the closed window is refused. |
 | `luaping` | `127.0.0.1` answers and has a round trip time, a name that does not exist is an error |

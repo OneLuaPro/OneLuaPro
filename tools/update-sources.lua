@@ -36,6 +36,7 @@ return {
    luacrc32c = { own = true },
    luadaqmx = { own = true },
    luaping = { own = true },
+   luazipfile = { own = true },
    wxLanesBridge = { own = true },
 
    -- repositories of OneLuaPro that are not a fork on GitHub

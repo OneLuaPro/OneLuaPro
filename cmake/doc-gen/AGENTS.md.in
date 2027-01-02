@@ -61,6 +61,7 @@ OneLuaPro is a complete Lua distribution for 64-bit Windows: Lua @LUA_VERSION@, 
 | YAML, INI | `lyaml`, `inifile` |
 | Read XML | `lxp.totable`, `lxp.lom` (whole document as a table), `lxp` (callbacks, for large files), `lxp.threat` for files from unknown sources |
 | Write XML | `pl.xml` |
+| ZIP archives | `luazipfile`: `pack(archive, folder)`, `extract(archive, folder)`, `open` for single entries; no passwords |
 | Folders and files | `lfs`, more convenient: `pl.dir`, `pl.path`, `pl.file` |
 | Text with a grammar, complex patterns | `lpeg`, `re` |
 | Hashes, encryption, certificates | `openssl` |
@@ -72,7 +73,7 @@ OneLuaPro is a complete Lua distribution for 64-bit Windows: Lua @LUA_VERSION@, 
 | Options on the command line | `argparse` |
 | Tests | `busted` with `luassert` |
 
-There is no module for PDF files, ZIP archives, images or plots. Diagrams: draw them with `wx`, let Excel create them with `luacom`, or write an SVG or HTML file.
+There is no module for PDF files, images or plots. Diagrams: draw them with `wx`, let Excel create them with `luacom`, or write an SVG or HTML file.
 
 ### If a module is missing
 

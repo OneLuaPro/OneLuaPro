@@ -17,8 +17,8 @@ local lfs = require "lfs"
 -- the tests in their order, files in the folder modules
 local TESTS = {
    "coverage", "loading", "lua", "luacheck", "ldoc", "busted", "luassert",
-   "lunit", "cliargs", "distro", "wxlua", "luaping", "moonusb", "lua4882",
-   "luadaqmx", "editors",
+   "lunit", "cliargs", "luazipfile", "distro", "wxlua", "luaping", "moonusb",
+   "lua4882", "luadaqmx", "editors",
 }
 
 local here = arg[0]:match("^(.*)[/\\]") or "."
